@@ -53,6 +53,8 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | `site/t/` | Base map tiles, 2048 px WebP, `{zoom}_{x}_{y}` |
 | `tools/1_places.py`, `2_secrets.py`, `3_vehicles.py` | Regenerate all JSON. **Always run all three, in order**: each builds on the last. Checked: they reproduce the current files exactly |
 | `site/photos.json`, `site/p/` | Photos and tips. `pins` by pin key: `[file, tip, near?]`, `models`, `spots`, `marks` (landmark buildings). From `tools/4_photos.py` |
+| `tools/sharpen.py` | Enlarges the small 320x180 photos four times. Run it before `4_photos.py`, which takes its output folder as third argument. Takes about an hour, can be stopped and started again. **The photos now in `site/p/` are not sharpened yet** |
+| `sources/photo-review.json` | What reviewers said about each photo. `4_photos.py` never uses `drop`, `wrong` and `adult`, prefers `star` and avoids `weak`. `game` marks photos fit for a guessing game |
 | `site/tips.json` | Hand-written tips: `types` by pin type, `names` by vehicle or pin name, `vehicle` for any locked car. Only facts that guides agree on |
 | `site/roads.json`, `site/route-worker.js` | Road network and the route finder. From `tools/5_roads.py`; add `--trace` to redo `sources/openmap/links.json` from `sources/day.npy` (about 70 s) |
 | `site/g/` | Second map style, close to the in-game look. From `tools/6_game_tiles.py` |

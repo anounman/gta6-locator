@@ -1,12 +1,13 @@
 """Give pins and vehicles a photo and a finder's note. Run after 3_vehicles.py. Writes site/photos.json and site/p/.
-python3 tools/4_photos.py <Leonida-Map>/public/screenshots <gtadb.org>/map/photos/6        Needs: pip install pillow
+python3 tools/4_photos.py <Leonida-Map>/public/screenshots <gtadb.org>/map/photos/6 <sharpened photos from tools/sharpen.py>        Needs: pip install pillow
+sources/photo-review.json: what people saw when they looked at every picture: star, weak, drop, wrong (not that vehicle), game, adult. drop, wrong and adult are never used.
 Notes and which photo belongs where: Open GTA 6 Map (CC BY 4.0) and GTADB (CC BY 4.0). The pictures show game footage of Rockstar Games.
 photos.json: pins {key: [file, note, near?]}, models {name: [file, kind]}, spots {vehicle key: [file, note]}, marks [[x, y, name, file]]
 near: the photo shows this building next to the pin. kind: 0 the vehicle, 1 its regular version, 2 a customised one."""
 import collections, json, math, os, re, sys, unicodedata
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image, ImageStat
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SHOTS, BUILD = sys.argv[1:3]; OUT = ROOT + '/site/p/'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SHOTS, BUILD, SHARP = sys.argv[1:4]; OUT = ROOT + '/site/p/'
 load = lambda f: json.load(open(ROOT + '/' + f))
 def norm(s):
     s = unicodedata.normalize('NFD', s.replace('Ü', 'U')).encode('ascii', 'ignore').decode().lower().replace("'", '').replace('.', '')
@@ -43,16 +44,22 @@ def note(c, title=''):
     if len(t) > 260: t = t[:260].rsplit(' ', 1)[0] + '…'
     return t if t[-1] in '.!?…' else t + '.'
 os.makedirs(OUT, exist_ok=True); used = {}; stat = {}
+REV = load('sources/photo-review.json') if os.path.exists(ROOT + '/sources/photo-review.json') else {}; STAR = set(REV.get('star', [])); WEAK = set(REV.get('weak', [])); NO = set(REV.get('drop', []) + REV.get('adult', [])); WRONG = set(REV.get('wrong', []))
+out_name = lambda s: s.rsplit('.', 1)[0].replace('gta6-', 'g-') + '.webp'
+usable = lambda c: bool(c['shot']) and out_name(c['shot']) not in NO
 def keep(src, name, side): used[name] = (src, side); return name       # written at the end, on all processors
 def write(job):
-    name, (src, side) = job; im = Image.open(src)
-    if max(im.size) <= side and src.endswith('.webp'): open(OUT + name, 'wb').write(open(src, 'rb').read())
-    else: im = im.convert('RGB'); im.thumbnail((side, side), Image.LANCZOS); im.save(OUT + name, quality=62, method=4)
-def shot(c): return keep(f"{SHOTS}/{c['shot']}", c['shot'].rsplit('.', 1)[0].replace('gta6-', 'g-') + '.webp', 560)
+    name, (src, side) = job; big = f'{SHARP}/{name}'; im = Image.open(big if os.path.exists(big) else src).convert('RGB')
+    box = im.convert('L').point(lambda v: 255 if v > 14 else 0).getbbox()          # cut off black borders
+    if box and (box[2] - box[0]) * (box[3] - box[1]) > im.width * im.height * .4: im = im.crop(box)
+    im.thumbnail((side, side), Image.LANCZOS); m = ImageStat.Stat(im.convert('L')).mean[0]
+    if m < 74: g = max(.62, math.log(.29) / math.log(max(m, 8) / 255) ); im = im.point([round(255 * (i / 255) ** g) for i in range(256)] * 3)   # lift dark ones a little
+    im.save(OUT + name, quality=64, method=6)
+def shot(c, side=960): return keep(f"{SHOTS}/{c['shot']}", out_name(c['shot']), side)
 def clear(name):   # how clear a picture is: studio shots first, dark ones last
     im = Image.open(f"{SHOTS}/{name}"); tall = im.height > im.width; im = im.convert('RGB').resize((64, 36)); m = ImageStat.Stat(im); s = m.mean; e = [im.getpixel(p) for p in ((1, 1), (62, 1), (1, 34), (62, 34))]
     studio = all(min(p) > 120 and max(p) - min(p) < 50 for p in e) and max(map(sum, e)) - min(map(sum, e)) < 160
-    b = sum(s) / 3; return 100 if studio else min(b, 110) / 2 + min(m.stddev[0], 60) / 4 - (30 if b < 45 else 0) - (15 if tall else 0)
+    b = sum(s) / 3; return 100 if studio else min(b, 110) / 2 + min(m.stddev[0], 60) / 4 - (30 if b < 45 else 0) - (15 if tall else 0) + (22 if out_name(name) in STAR else -18 if out_name(name) in WEAK else 0)
 def look(c): return stat[c['shot']]
 # ---- buildings with an in-game photo
 B = []
@@ -61,7 +68,7 @@ for k, v in load('sources/openmap/gtadb-landmarks.json').items():
     if v[1] and os.path.exists(f):
         # Only full-size pictures made after the game came out (19 November 2026). GTADB also holds pictures from trailers and
         # from leaked development footage (tags l1 to l8). NEVER use those.
-        if v[8][1] >= 1795046400 and len(v[2]) == 2 and v[2][0] >= 1900 and v[2][1] >= 1000: B.append((v[1][0], v[1][1], v[0].split(',')[0].strip(' "').replace('?', ''), k, f, v[6]))
+        if v[8][1] >= 1795046400 and len(v[2]) == 2 and v[2][0] >= 1900 and v[2][1] >= 1000 and f'b-{k}.webp' not in NO | WRONG: B.append((v[1][0], v[1][1], v[0].split(',')[0].strip(' "').replace('?', ''), k, f, v[6]))
 bgrid = collections.defaultdict(list)
 for b in B: bgrid[int(b[0] // 200), int(b[1] // 200)].append(b)
 def building(x, y, r):
@@ -78,22 +85,22 @@ for p in P:
     cat = META['cats'][p[1]][0]; key = p[6] if len(p) > 6 and p[6] else f'{cat}:{p[2]}:{p[3]}'; tot[cat] += 1; f = n = ''; near = 0
     if cat == 'landmark' or META['cats'][p[1]][2] == 'build':
         b = building(p[2], p[3], 12)
-        if b: f = keep(b[1][4], 'b-' + b[1][3] + '.webp', 480)
+        if b: f = keep(b[1][4], 'b-' + b[1][3] + '.webp', 1280)
     if not f and cat in TYPES:
         q = [c for d, c in around(p[2], p[3], WIDE.get(cat, 40)) if c['type'] in TYPES[cat]]
         if cat.startswith('cards-'): who = set(norm(p[0]).split()); q.sort(key=lambda c: -len(who & set(norm(c['name']).split())))
         if q:
-            n = next((t for t in (note(c, p[0]) for c in q[:1]) if t), ''); s = next((c for c in q[:3] if c['shot'] and place_shot(c, cat)), None)
+            n = next((t for t in (note(c, p[0]) for c in q[:1]) if t), ''); s = next((c for c in q[:3] if usable(c) and out_name(c['shot']) not in WRONG and place_shot(c, cat)), None)
             if s: f = shot(s)
     if f: own[cat] += 1
     else:
         b = building(p[2], p[3], 70)
-        if b and b[1][2] and 'nnamed' not in b[1][2]: f = keep(b[1][4], 'b-' + b[1][3] + '.webp', 480); near = b[1][2]
+        if b and b[1][2] and 'nnamed' not in b[1][2]: f = keep(b[1][4], 'b-' + b[1][3] + '.webp', 1280); near = b[1][2]
     if f or n: pins[key] = [f, n] + ([near] if near else [])
 print('pins', len(P), 'own photo', sum(own.values()), 'photo of the building next to it', sum(len(v) > 2 for v in pins.values()), 'notes', sum(bool(v[1]) for v in pins.values()))
 print('few photos:', {k: f'{own[k]}/{v}' for k, v in tot.items() if own[k] < v * .5})
 # ---- vehicles
-cars = [c for c in C if c['type'] in VEH and c['shot']]
+cars = [c for c in C if c['type'] in VEH and usable(c)]
 for c in cars: c['w'] = set(norm(re.sub(r'\bS(c?)hyster', 'Schyster', c['name'])).split())
 pool = ProcessPoolExecutor(); names = sorted({c['shot'] for c in cars}); stat.update(zip(names, pool.map(clear, names, chunksize=20)))
 BAD = {("'74 Declasse Vamos", 'gta6-vehicle-request-001.webp'), ('Del Perro Scorcher', 'gta6-vehicle-spawn-489.webp')}   # looked at: the vehicle is not in the picture
@@ -105,7 +112,7 @@ regular = {norm(v[0]): v[0] for v in V if not v[8]}
 for i, v in enumerate(V):
     w = set(norm(v[0]).split()); yr = {t for t in w if YEAR.match(t)}; core = w - yr; best = None
     for c in cars:
-        if (v[0], c['shot']) in BAD: continue
+        if (v[0], c['shot']) in BAD or out_name(c['shot']) in WRONG: continue
         if not core <= c['w']: continue
         extra = c['w'] - w - SKIP; cy = {t for t in c['w'] if YEAR.match(t)}
         if yr and cy and yr != cy: continue
@@ -115,7 +122,7 @@ for i, v in enumerate(V):
         for q in at[i]:
             for d, c in around(q[1], q[2], 45):
                 if c in cars and (c['w'] & core) - MAKES: best = (0, c, 0); break
-    if best: models[v[0]] = [shot(best[1]), best[2]]
+    if best: models[v[0]] = [shot(best[1], 1280), best[2]]
 for v in V:                              # still nothing: the regular version of a one-off, or its closest relative
     if v[0] in models: continue
     w = [t for t in norm(v[0]).split() if not YEAR.match(t)]; tail = w[-1]; make = w[0]; cand = []
@@ -129,13 +136,13 @@ spots = {}
 for q in VP['pts']:
     v = V[q[0]]; core = {t for t in norm(v[0]).split() if not YEAR.match(t)} - MAKES
     for d, c in around(q[1], q[2], 40):
-        if c in cars and c['w'] & core:
+        if c in cars and c['w'] & core and out_name(c['shot']) not in WRONG:
             spots[f"veh:{norm(v[0]).replace(' ', '-')}:{q[1]}:{q[2]}"] = [shot(c), note(c, v[0])]; break
 # ---- buildings to steer by: named, with a photo, thinned to one per 220 m
 marks = []; BIG = {'stadium', 'airport', 'bridge', 'hotel', 'casino', 'tower', 'church', 'lighthouse', 'mall', 'museum', 'theater', 'monument', 'hospital', 'prison', 'marina', 'park', 'attraction', 'landmark', 'gas', 'restaurant', 'motel'}
 for b in sorted(B, key=lambda b: -len(BIG & set(b[5]))):
     if not b[2] or 'nnamed' in b[2] or b[2].lower().startswith('unknown') or any(math.hypot(b[0] - m[0], b[1] - m[1]) < 220 for m in marks): continue
-    marks.append([round(b[0]), round(b[1]), b[2], keep(b[4], 'b-' + b[3] + '.webp', 480)])
+    marks.append([round(b[0]), round(b[1]), b[2], keep(b[4], 'b-' + b[3] + '.webp', 1280)])
 json.dump(dict(pins=pins, models=models, spots=spots, marks=marks), open(ROOT + '/site/photos.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 list(pool.map(write, used.items(), chunksize=40))
 for f in os.listdir(OUT):
