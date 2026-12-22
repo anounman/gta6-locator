@@ -8,8 +8,8 @@ const host=()=>/^(localhost|127\.|0\.0\.0\.0|\[::1\])|^$/.test(location.host)?'g
 const TRACK={N:['None','#1f9d57','#fff'],S:['Standard','#e39a08','#1a1200'],A:['Advanced','#e0243c','#fff'],V:['Varies','#8460e6','#fff'],M:['Military','#7d879c','#fff'],'?':['Not known yet','#5b6582','#fff']};
 
 /* ---------- pictures and fonts ---------- */
-const pics=new Map();
-function load(p){if(!p)return Promise.resolve(null);let q=pics.get(p);if(!q){q=new Promise(r=>{const i=new Image();i.decoding='async';i.onload=()=>r(i);i.onerror=()=>{pics.delete(p);r(null)};i.src=url(p)});pics.set(p,q);if(pics.size>14)pics.delete(pics.keys().next().value)}return q}
+const pics=new Map();let lost=0; // pictures that did not come, so the page can say so
+function load(p){if(!p)return Promise.resolve(null);let q=pics.get(p);if(!q){q=new Promise(r=>{const i=new Image(),end=v=>{clearTimeout(t);if(!v&&pics.get(p)===q)pics.delete(p);r(v)},t=setTimeout(end,8000,null);i.decoding='async';i.onload=()=>end(i);i.onerror=()=>end(null);i.src=url(p)});pics.set(p,q);if(pics.size>14)pics.delete(pics.keys().next().value)}return q.then(i=>{if(!i)lost++;return i})}
 const fonts=()=>Promise.race([wait(4000),Promise.all(['900 80px "Big Shoulders"','800 80px "Big Shoulders"','700 80px "Big Shoulders"','500 20px Barlow','600 20px Barlow'].map(f=>document.fonts.load(f,'Aa1'))).catch(()=>{})]);
 
 /* ---------- drawing tools ---------- */
@@ -73,7 +73,7 @@ const RATED=['Sunburn, shouting and one alligator','Loud shirts and poor decisio
 const THE=/^(Church|Lighthouse|Train Bridge|Christmas House|Containers|Blanco Memorial|Dock Ring|Bobcat Key|Wiener Club|City Hall$|Hamlet Water|Bocamar|Emerald Bridge|Pelican Valley|Wonder Whale|Hoffman|Tisha|Swampy Sal's Sign|Emerald Springs Sign|Imperial|Stone Hills|St\. Lucia|Wild Hog|Hollow Earth|Vercetti|Genesis Motel|Pearl Hotel|Sahara)/,thePlace=n=>/^The /.test(n)?'the '+n.slice(4):n!=='City Hall'&&THE.test(n)?'the '+n:n;
 function shortName(n){const w=n.split(' ');if(w.length<2)return n;let t=w.pop();while(w.length&&(t.length<4||/^[\w-]*\d[\w-]*$/.test(t)||t==='Retro'||t==='Custom'))t=w.pop()+' '+t;return t}
 async function drawFilm(g,H,o){const S=H>1700,P=!S&&H<1500,T=S?150:0,Y=S?{st:262,t:300,th:560,hz:1170,b:1360,tag:1484}:P?{st:104,t:140,th:430,hz:830,b:968,tag:1068}:{st:112,t:152,th:580,hz:1000,b:1190,tag:1306};
-  const c=o.car,own=!c.cut&&c.photo&&!o.picked,[bd,im]=await Promise.all([load('p/'+(own?c.photo:o.place.f)),c.cut?load('car/'+c.cut[0]+'.webp'):null,fonts()]);
+  const c=o.car,[bd,im]=await Promise.all([load('p/'+o.place.f),c.cut?load('car/'+c.cut[0]+'.webp'):null,fonts()]);
   g.fillStyle=INK;g.fillRect(0,0,W,H);stage(g,H,bd,im?Y.hz:Y.b-60,o.time,im?4:1);
   g.fillStyle='#fff';spaced(g,(o.star||'You').toUpperCase(),60,Y.st,60,11,960);
   const ls=TITLES[o.t%TITLES.length](shortName(c.n),o.town),br=ls.map((l,i)=>ls.slice(0,i+1).join(' ').split(' ').length),t=plan(g,ls.join(' ').toUpperCase().split(' '),W-112,im?Y.th:Y.b-Y.t,im?430:560,2.6,br);shadowed(g,()=>t.draw(60,im?Y.t:Y.b-t.h));
@@ -85,19 +85,29 @@ async function drawFilm(g,H,o){const S=H>1700,P=!S&&H<1500,T=S?150:0,Y=S?{st:262
   // the made-up age rating
   const rw=258,rx=W-60-rw,r=RATED[(o.t+o.g)%RATED.length].split(' ');g.strokeStyle='#ffffffb0';g.lineWidth=3;g.strokeRect(rx,fy-6,rw,72);g.fillStyle='#ffffffb0';g.fillRect(rx,fy-6,60,72);say(g,'S',rx+30,fy+52,62,INK,{wt:900,al:'center'});const k=r.map((_,i)=>i).slice(1).sort((p,q)=>Math.abs(r.slice(0,p).join(' ').length-r.slice(p).join(' ').length)-Math.abs(r.slice(0,q).join(' ').length-r.slice(q).join(' ').length))[0],a=r.slice(0,k).join(' '),b=r.slice(k).join(' ');say(g,a,rx+72,fy+23,22,'#fff',{wt:600,fam:B,max:rw-82});say(g,b,rx+72,fy+51,22,'#fff',{wt:600,fam:B,max:rw-82});grain(g,W,H)}
 
+/* ---------- names that do not give the place away ---------- */
+const COLOUR=/^((deep|light|dark|navy|dusty|hot) )?(standard|gold|silver|bronze|pink|purple|red|blue|white|black|green|teal|maroon|orange|yellow|grey|gray)$|^\d+\/\d+$/i,VAGUE=/^(landmarks|curiosities|sculptures|buildings|marina|airport)$/i,
+  SECRET={'Portal to 2002 Vice City':'Portal to 2002 Vice City','Marbelle Hotel':'The abandoned hotel','Ocean View Hotel':'The rooftop','Vercetti Estate':'The old mansion','Hyde Island manhunt':'The manhunt','Capri pentagram':'The pentagram'};
+// The last part after a dash, and anything in brackets, is nearly always the place. Every other part with a town in it goes too.
+function clean(n){n=String(n||'').trim();const town=new RegExp('\\b('+[...api.towns.map(t=>t[0]),'Lummox','Vice-Dale','Gellhorn'].map(t=>t.replace(/[^\w ]/g,'\\$&')).join('|')+')\\b','i'),end=/^(.*\S)\s+-\s+(.*)$/.exec(n);if(end&&COLOUR.test(end[2])&&!town.test(end[1]))return n;
+  let l=n.replace(/\s+(in|at|near|on) [^:]*$/,(m)=>town.test(m)?'':m).replace(/\s*\([^)]*\)/g,'').replace(/\s+-\s+[^:]*$/,'').replace(/^(Racing Challenge): .*/,'$1').split(/:\s+|\s+-\s+/).filter(q=>q&&!town.test(q));
+  l=l.filter((q,i)=>!l.some((p,k)=>k>i&&p.toLowerCase().startsWith(q.toLowerCase().replace(/s$/,''))));const t=l.join(': ');return/[a-z\d]{3}/i.test(t)&&!VAGUE.test(t)?t:''}
+
 /* ---------- 2. one picture for a vehicle, place, card or secret ---------- */
 function strip(g,y,h,small,big,more){g.fillStyle=SIG;shape(g,[[0,y],[W-60,y],[W-60-h*.28,y+h],[0,y+h]]);g.fill();const base=y+h*.5+h*.24,ink='#1a1400';if(!small)return say(g,big,60,base+h*.03,h*.68,ink,{wt:900,max:W-190});const s=h*.38,a=say(g,small,60,base-h*.02,s,ink,{wt:600,fam:B});const mw=more?wide(g,more,`600 ${s*.82}px ${B}`)+30:0,b=say(g,big,60+a+18,base+h*.03,h*.7,ink,{wt:900,max:W-60-a-18-90-mw});if(more)say(g,more,60+a+18+b+22,base-h*.02,s*.82,ink,{wt:600,fam:B})}
 function facts(g,y,h,c){const L=[];if(c.spd!=null)L.push(['Speed out of 10',c.spd.toFixed(1),1.35]);L.push(['Tracker',...TRACK[c.tr]||TRACK['?']]);if(c.reg)L.push(['To register','$'+num(c.reg)]);if(L.length<3&&c.han!=null)L.push(['Handling',c.han.toFixed(1)]);if(L.length<3&&c.spots>1)L.push(['Places to look',num(c.spots)]);
   const n=L.length,w=(W-120-(n-1)*24)/n;L.forEach((q,i)=>{const x=60+i*(w+24),tr=q[0]==='Tracker';g.fillStyle=tr?q[2]:'#ffffff40';g.fillRect(x,y,w,6);say(g,q[0],x,y+46,29,SOFT,{wt:500,fam:B,max:w});if(tr){const ph=h-66;g.fillStyle=q[2];cut(g,x,y+64,w,ph,18);g.fill();say(g,q[1],x+18,y+64+ph*.5+Math.min(72,ph*.62)*.36,Math.min(72,ph*.62),q[3],{wt:900,max:w-42})}else say(g,q[1],x,y+h,i===0&&q[2]?(h-56)*1.24:Math.min(100,(h-56)*1.1),'#fff',{wt:900,max:w})})}
-const mark=p=>p.mark!=null||/build|landmark|^place/i.test(p.kind||'')||api.marks.some(m=>m.f===p.f&&m.n===p.n);
+const mark=p=>p.mark!=null||/build|landmark|^place|station|terminal|airport|marina|golf/i.test(p.kind||'')&&!/gas/i.test(p.kind)||api.marks.some(m=>m.f===p.f&&m.n===p.n);
 async function drawCard(g,H,o){const S=H>1700,T=S?170:0,F=S?H-250:H-92,c=o.car,p=o.place,s=o.secret,q=c||p||s,x=c?c.x:p?.x??s?.x,y=c?c.y:p?.y??s?.y,where=!o.hide&&findIt(x,y);
-  const stripH=112,sy=F-stripH-34,info=c&&(c.tr!=='?'||c.spd!=null),fh=info?172:0,fy=sy-fh-(info?32:0);let hide1='I found it. Can you?',nm=q.n;if(p&&o.hide&&mark(p))nm='Where is this?';if(s)hide1='I know how. Do you?';
+  const stripH=112,sy=F-stripH-34,info=c&&(c.tr!=='?'||c.spd!=null),fh=info?172:0,fy=sy-fh-(info?32:0);const hide1=s?'I know how. Do you?':'I found it. Can you?',kind=p&&/^(.*\S)\s+-\s+(.*)$/.exec(o.name),tint=kind&&COLOUR.test(kind[2]),nm=(tint?kind[1]:o.name).replace(/\s+-\s+/g,' ');
   g.fillStyle=INK;g.fillRect(0,0,W,H);
   const bar=()=>where?strip(g,sy,stripH,where[0],where[1],c&&c.spots>1&&`and ${num(c.spots-1)} more ${c.spots===2?'spot':'spots'}`):strip(g,sy,stripH,'',hide1);
-  const kick=(c?one(c.cn):s?'Secret':mark(p)?'Place':p.kind||'Place')+' in GTA 6';
-  if(c?.cut){const[bd,im]=await Promise.all([load('p/'+backdrop(c,o.hide?null:x,y).f),load('car/'+c.cut[0]+'.webp'),fonts()]);const b=fy-34,hz=b-60;stage(g,H,bd,hz,'dusk',4);
-    say(g,kick,60,T+86,40,'#fff',{wt:600,fam:B});const nt=T+116,tall=im&&im.width/im.height<1.35,bh=(b-nt)*(tall?.5:.62),t=name(g,c.n,W-112,bh,430);shadowed(g,()=>t.draw(60,nt));
-    if(im)vehicle(g,im,b,1010,tall?(b-nt)*.74:b-nt-t.h+t.last*.3,{air:air(c),sea:sea(c),mirror:30});info&&facts(g,fy,fh,c);bar()}
+  const kick=(c?one(c.cn):s?'Secret':mark(p)?'Place':(p.kind||'Place')+(tint?', '+kind[2].toLowerCase().replace('/',' of ')+',':''))+' in GTA 6';
+  // without the car's own picture (none, or it did not load) the photo, the map or big type takes over
+  const[bd,car]=c?.cut?await Promise.all([load('p/'+backdrop(c,o.hide?null:x,y).f),load('car/'+c.cut[0]+'.webp'),fonts()]):[];
+  if(car){const im=car,b=fy-34,hz=b-60;stage(g,H,bd,hz,'dusk',4);
+    say(g,kick,60,T+86,40,'#fff',{wt:600,fam:B});const nt=T+116,tall=im.width/im.height<1.35,bh=(b-nt)*(tall?.5:.62),t=name(g,c.n,W-112,bh,430);shadowed(g,()=>t.draw(60,nt));
+    vehicle(g,im,b,1010,tall?(b-nt)*.74:b-nt-t.h+t.last*.3,{air:air(c),sea:sea(c),mirror:30});info&&facts(g,fy,fh,c);bar()}
   else{const f=c?c.photo:q.f,im=await load(f&&'p/'+f);await fonts();const low=c?fy:sy,ph=low-(c?30:20);
     if(im){const big=.5;const small=im.width<700&&!(s&&o.hide);soft(g,im,0,0,W,ph,s&&o.hide?9:small?26:1,big);
       if(small){g.fillStyle='#0b0f2a70';g.fillRect(0,0,W,ph);const y0=S?T-10:0,h=640;g.save();shape(g,[[0,y0],[W,y0],[W,y0+h-70],[0,y0+h]]);g.clip();cover(g,im,0,y0,W,h);g.restore()}g.globalCompositeOperation=s?'screen':'soft-light';g.globalAlpha=s?.62:.6;g.fillStyle=grad(g,0,0,0,ph,s?[[0,'#1c2a8a'],[.45,'#8a2a86'],[.8,'#e2466a'],[1,'#ff8a4a']]:[[0,'#8a7cff'],[.4,'#ff92bc'],[.8,'#ffc27a'],[1,'#ffa860']]);g.fillRect(0,0,W,ph);g.globalAlpha=1;g.globalCompositeOperation='source-over';
@@ -143,51 +153,65 @@ async function drawGame(g,H,o){await fonts();const S=H>1700,T=S?190:0,F=S?H-250:
     const t=num(p);if(inside)say(g,t,x+16,y+84,74,'#12142a',{wt:900,max:w-50});else{g.save();g.shadowColor='#1a0a33';g.shadowBlur=14;say(g,t,x+4,y-16,74,'#fff',{wt:900,max:w-10});g.restore()}});
   g.fillStyle=INK;g.fillRect(0,g0,W,H-g0);const y0=g0+(S?150:118);say(g,'Where in Leonida?',60,y0,S?140:118,'#fff',{wt:900,max:W-120});
   const tot=num(o.total),ty=y0+(S?300:252),a=say(g,tot,50,ty,S?330:280,SIG,{wt:900,max:620}),tx=50+a+36;say(g,o.rank||'',tx,ty-(S?120:100),76,'#fff',{wt:800,max:W-60-tx});say(g,`out of ${num((P.length||5)*1000)}`,tx,ty-(S?70:54),38,SOFT,{wt:500,fam:B,max:W-60-tx});if(o.streak>1)say(g,`${o.streak} days in a row`,tx,ty-4,38,SIG,{wt:600,fam:B,max:W-60-tx});
-  const d=typeof o.day==='number'?`Photo set ${o.day}. `:'';say(g,d+'Same photos for everyone. Beat me.',60,ty+(S?88:72),40,'#fff',{wt:600,fam:B,max:W-120});foot(g,F);grain(g,W,H)}
+  const d=typeof o.day==='number'?`Photo set ${o.day}. `:'';say(g,d+'Same photos for everyone. Beat me.',60,ty+(S?88:94),40,'#fff',{wt:600,fam:B,max:W-120});foot(g,F);grain(g,W,H)}
 
 /* ---------- the layer ---------- */
 const IC={x:'M5 5L19 19M19 5L5 19',share:'M12 15V3M7 8L12 3L17 8M5 12V21H19V12',save:'M12 3V15M7 10L12 15L17 10M4 20H20',link:'M10 7H4V17H10M14 7H20V17H14M8 12H16',mix:'M3 7H7L16 17H21M3 17H7L16 7H21M18 4L21 7L18 10M18 14L21 17L18 20'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 let css,cur=null;
-const style=()=>css||(css=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href=url('share.css');l.onload=ok;l.onerror=()=>{css=null;l.remove();no(new Error('share.css'))};document.head.append(l)}));
+const style=()=>css||(css=new Promise((ok,no)=>{const l=document.createElement('link'),bad=()=>{css=null;l.remove();no(new Error('share.css'))},t=setTimeout(bad,12000);l.rel='stylesheet';l.href=url('share.css');l.onload=()=>{clearTimeout(t);ok()};l.onerror=()=>{clearTimeout(t);bad()};document.head.append(l)}));
+// side by side: desktop, and a phone held sideways (the same words stand in share.css)
+const WIDE='(min-width:900px),(min-width:600px) and (max-height:520px) and (orientation:landscape)';
 const SIZES={poster:['Poster',1620],post:['Post',1350],story:['Story',1920]};
-function shut(){const c=cur;if(!c)return null;cur=null;clearTimeout(c.enc);removeEventListener('keydown',c.key,true);c.ro.disconnect();c.off.forEach(e=>e.inert=false);c.el.remove();if(c.back?.isConnected)c.back.focus({preventScroll:true});return c}
-export function close(){shut()?.api.close?.()}
+function shut(){const c=cur;if(!c)return null;cur=null;for(const t of[c.enc,c.soon,c.slow])clearTimeout(t);removeEventListener('keydown',c.key,true);c.ro.disconnect();c.off.forEach(e=>e.inert=false);c.el.remove();if(c.back?.isConnected)c.back.focus({preventScroll:true});return c}
+let ask=0,due=null; // a layer that is still waiting for its style can be closed too
+export function close(){ask++;const w=due;due=null;(shut()?.api||w)?.close?.()}
 
-export async function open(what,arg,a){await style();shut();api=a;const esc=a.esc||(s=>s),J=setup(what,arg||{},a,esc);if(!J)return;
+export async function open(what,arg,a){const my=++ask;due=a;try{await style()}catch(e){if(my!==ask)return;due=null;throw e}if(my!==ask)return;due=null;shut();api=a;const esc=a.esc||(s=>s),J=setup(what,arg||{},a,esc);if(!J)return a.close?.();
   const el=document.createElement('div');el.className='ov';el.id='ov-share';el.dataset.what=what;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','sh-t');
-  el.innerHTML=`<div class="sh-h"><h2 id="sh-t">${J.title}</h2><button class="sq" data-x aria-label="Close">${ic('x')}</button></div><div class="sh-m"><div class="sh-p"><canvas role="img"></canvas></div><div class="sh-c">${J.html||''}<div class="pick sh-z" role="group" aria-label="Size of the picture">${J.sizes.map(z=>`<button data-z="${z}" aria-pressed="${z===J.sizes[0]}">${SIZES[z][0]}</button>`).join('')}${J.hide!=null?`<button class="sh-t" data-h role="switch" aria-checked="${J.hide}"><i aria-hidden="true"></i>${J.hideLabel||'Hide the place'}</button>`:''}</div></div></div><div class="sh-f"><button class="btn" data-s>${ic('share')}<span>Share</span></button><button class="ic" data-d>${ic('save')}Save</button><button class="ic" data-l>${ic('link')}Link</button></div>`;
+  el.innerHTML=`<div class="sh-h"><h2 id="sh-t">${J.title}</h2><button class="sq" data-x aria-label="Close">${ic('x')}</button></div><div class="sh-m"><div class="sh-p"><canvas role="img" aria-label="Your picture"></canvas><p class="sh-w" role="status"></p></div><div class="sh-c">${J.html||''}<div class="pick sh-z" role="group" aria-label="Size of the picture">${J.sizes.map(z=>`<button data-z="${z}" aria-pressed="${z===J.sizes[0]}">${SIZES[z][0]}</button>`).join('')}${J.hide!=null?`<button class="sh-t" data-h role="switch" aria-checked="${J.hide}"><i aria-hidden="true"></i>${J.hideLabel||'Hide the place'}</button>`:''}</div></div></div><div class="sh-f"><button class="btn" data-s>${ic('share')}<span>Share</span></button><button class="ic" data-d>${ic('save')}Save</button><button class="ic" data-l>${ic('link')}Link</button></div>`;
   const me=cur={api:a,el,back:document.activeElement,off:[...document.body.children].filter(e=>!e.inert&&e.id!=='toast'&&!/SCRIPT|STYLE|LINK/.test(e.tagName))};me.off.forEach(e=>e.inert=true);document.body.append(el);
-  const $=q=>el.querySelector(q),$$=q=>[...el.querySelectorAll(q)],cv=$('canvas'),pv=$('.sh-p');let size=J.sizes[0],turn=0,ready=null;
-  const place=()=>{const H=SIZES[size][1],wide=innerWidth>=900,w=pv.clientWidth,film=what==='film'&&!wide,h=film?Math.max(260,innerHeight*.5):Math.max(wide?300:220,pv.clientHeight),k=Math.min(w/W,h/H);cv.style.width=Math.floor(W*k)+'px';cv.style.height=Math.floor(H*k)+'px'};
+  const $=q=>el.querySelector(q),$$=q=>[...el.querySelectorAll(q)],cv=$('canvas'),pv=$('.sh-p');let size=J.sizes[0],turn=0,ready=null,fail=false,busy=null,told=false;
+  const place=()=>{const H=SIZES[size][1],wide=matchMedia(WIDE).matches,w=pv.clientWidth,film=what==='film'&&!wide,h=film?Math.max(260,innerHeight*.5):Math.max(wide?200:220,pv.clientHeight),k=Math.min(w/W,h/H);cv.style.width=Math.floor(W*k)+'px';cv.style.height=Math.floor(H*k)+'px'};
   const encode=()=>new Promise(r=>cv.toBlob(b=>r(b&&new File([b],J.file()+'.jpg',{type:'image/jpeg'})),'image/jpeg',.92));
-  const paint=me.paint=async()=>{const n=++turn,H=SIZES[size][1];ready=null;clearTimeout(me.enc);place();const[c,g]=board(W,H);g.textBaseline='alphabetic';const t0=performance.now();await J.draw(g,H);if(n!==turn||cur!==me)return;cv.width=W;cv.height=H;cv.getContext('2d').drawImage(c,0,0);cv.setAttribute('aria-label',J.alt());cv.dataset.ok=n;cv.dataset.ms=Math.round(performance.now()-t0);
+  const note=on=>{if(!on){clearTimeout(me.slow);me.slow=0}$('.sh-w').textContent=on?'Drawing your picture':'';cv.setAttribute('aria-busy',on)};
+  const paint=()=>me.job=(async()=>{if(cur!==me)return;const n=++turn,H=SIZES[size][1],t0=performance.now(),l0=lost;ready=null;fail=false;clearTimeout(me.enc);clearTimeout(me.soon);me.soon=0;me.slow||=setTimeout(note,250,true);place();let c,g;
+    try{[c,g]=board(W,H);g.textBaseline='alphabetic';await J.draw(g,H)}catch(e){if(n!==turn||cur!==me)return;console.warn('Picture:',e);fail=true;note(false);return a.toast('That picture did not work.','Try again',paint)}
+    if(n!==turn||cur!==me)return;note(false);cv.width=W;cv.height=H;cv.getContext('2d').drawImage(c,0,0);cv.setAttribute('aria-label',J.alt());cv.dataset.ok=n;cv.dataset.ms=Math.round(performance.now()-t0);
+    if(lost===l0)told=false;else if(!told){told=true;a.toast('A picture did not load.','Try again',()=>{told=false;paint()})}
     // The file is made ready in advance: phones only allow sharing right after the press.
-    me.enc=setTimeout(async()=>{const f=await encode();if(n===turn)ready=f},260)};
-  const file=async()=>ready||await encode();
-  const save=async()=>{const f=await file();if(!f)return a.toast('That did not work. Take a screenshot instead.');const l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),9000);a.toast('Picture saved')};
-  $('[data-x]').onclick=close;$('[data-d]').onclick=save;
-  $('[data-s]').onclick=async()=>{const f=await file(),[t]=J.link();if(f&&navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f],text:t+' '+J.link()[1]})}catch(e){if(e.name==='AbortError')return}save()};
-  $('[data-l]').onclick=async()=>{const[t,u]=J.link();if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({text:t,url:u})}catch(e){if(e.name==='AbortError')return}
+    me.enc=setTimeout(async()=>{const f=await encode();if(n===turn&&!me.soon)ready=f},260)})();
+  paint.later=()=>{ready=null;clearTimeout(me.soon);me.soon=setTimeout(paint,180)};
+  // Always the file of the newest picture. null: there is none. undefined: the layer was closed while waiting.
+  const file=async()=>{for(;;){if(me.soon)paint();const j=me.job,old=()=>j!==me.job||me.soon;await j;if(cur!==me)return;if(old())continue;if(fail||!cv.dataset.ok)return null;const f=ready||await encode();if(cur!==me)return;if(old())continue;return ready=f}};
+  const put=f=>{const l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),9000);a.toast('Picture saved')};
+  // One thing at a time. A share sheet that never answers gives the buttons back after a while.
+  const run=async(b,fn)=>{if(busy||cur!==me)return;const mine=busy={},free=()=>{if(busy===mine)busy=null;b.removeAttribute('aria-busy')},t=setTimeout(free,15000);b.setAttribute('aria-busy','true');try{await fn()}finally{clearTimeout(t);free()}};
+  const got=async fn=>{const f=await file();if(f)return fn(f);if(f===null)a.toast('The picture is not ready.','Try again',paint)};
+  const send=again=>got(async f=>{const[t,u]=J.link();if(!navigator.canShare?.({files:[f]}))return put(f);try{await navigator.share({files:[f],text:t+' '+u})}catch(e){if(/Abort|InvalidState/.test(e.name))return;if(e.name==='NotAllowedError'&&!again)return a.toast('Picture ready.','Share',()=>run(sb,()=>send(true)));put(f)}});
+  const link=async()=>{const[t,u]=J.link();if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({text:t,url:u})}catch(e){if(/Abort|InvalidState/.test(e.name))return}
     try{await navigator.clipboard.writeText(t+' '+u);a.toast('Link copied. Paste it to a friend.')}catch{const x=document.createElement('textarea');x.value=t+' '+u;x.className='sr';el.append(x);x.select();let ok;try{ok=document.execCommand('copy')}catch{}x.remove();$('[data-l]').focus();a.toast(ok?'Link copied. Paste it to a friend.':u)}};
+  const sb=$('[data-s]'),db=$('[data-d]'),lb=$('[data-l]');$('[data-x]').onclick=close;sb.onclick=()=>run(sb,()=>send());db.onclick=()=>run(db,()=>got(put));lb.onclick=()=>run(lb,link);
   $$('[data-z]').forEach(b=>b.onclick=()=>{size=b.dataset.z;$$('[data-z]').forEach(x=>x.setAttribute('aria-pressed',x===b));paint()});
   if($('[data-h]'))$('[data-h]').onclick=e=>{J.hide=!J.hide;e.currentTarget.setAttribute('aria-checked',J.hide);paint()};
   J.wire?.(el,paint);
   me.key=e=>{if(cur!==me)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}};addEventListener('keydown',me.key,true);
-  me.ro=new ResizeObserver(place);me.ro.observe(pv);$('[data-x]').focus({preventScroll:true});await paint()}
+  me.ro=new ResizeObserver(place);me.ro.observe(pv);$('[data-x]').focus({preventScroll:true});paint()}
 
-function setup(what,arg,a,esc){const car=s=>a.cars.find(c=>c.slug===s);
+function setup(what,arg,a,esc){const car=s=>{s=s?.slug||s;return s?a.cars.find(c=>c.slug===s):null};
   if(what==='lights')return{title:'My map in lights',sizes:['post','story'],draw:drawLights,file:()=>'my-leonida-in-lights',alt:()=>`Map of the island at night. ${num(a.lights().length)} places found, each one a light.`,link:()=>[`I found ${num(a.lights().length)} places in GTA 6. How many have you got?`,a.link('')]};
   if(what==='gamecard')return{title:'My result',sizes:['post','story'],draw:(g,H)=>drawGame(g,H,arg),file:()=>'where-in-leonida',alt:()=>`Where in Leonida? ${num(arg.total)} points. ${arg.rank||''}`,link:()=>[`I got ${num(arg.total)} points in "Where in Leonida?". Same photos for everyone. Beat me:`,a.link('play')]};
-  if(what==='card'){const c=arg.car&&car(typeof arg.car==='string'?arg.car:arg.car.slug),p=arg.place,s=arg.secret,q=c||p||s;if(!q)return null;const xy=c||p||(s.x!=null&&s);
-    const J={title:c?'Show it off':s?'Share this secret':'Share this place',sizes:['post','story'],hide:xy&&(c||p).x!=null||s&&s.x!=null?!!s||!!arg.hide:null,draw:(g,H)=>drawCard(g,H,{car:c,place:p,secret:s,hide:J.hide==null?true:J.hide}),file:()=>'leonida-'+(J.hide&&p?'spot':q.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')),alt:()=>c?`${c.n}. ${J.hide?'I found it. Can you?':'With speed, tracker and where to find it.'}`:J.hide!==false?'I found it. Can you?':q.n,
-      link:()=>c?[J.hide?`I found the ${c.n} in GTA 6. Can you?`:`${c.n} in GTA 6${c.spd!=null?', speed '+c.spd.toFixed(1):''}. Here is where to find it:`,a.link('car/'+c.slug)]:s?[`I know the secret "${s.n}" in GTA 6. Do you?`,a.link(arg.hash||'secrets')]:[J.hide?'I found this place in GTA 6. Can you?':`${p.n} in GTA 6. Here is where it is:`,a.link(J.hide?'':arg.hash||p.hash||'')]};return J}
+  if(what==='card'){const at=q=>{const ok=Number.isFinite(q.x)&&Number.isFinite(q.y);return{...q,n:String(q.n||'').trim(),x:ok?q.x:null,y:ok?q.y:null}},c=car(arg.car),p=!c&&arg.place?at(arg.place):null,s=!c&&!p&&arg.secret?at(arg.secret):null,q=c||p||s;if(!q)return null;
+    const J={title:c?'Show it off':s?'Share this secret':'Share this place',sizes:['post','story'],hide:q.x!=null?!!s||!!arg.hide:null,draw:(g,H)=>drawCard(g,H,{car:c,place:p,secret:s,hide:hid(),name:label()}),file:()=>'leonida-'+(hid()&&p?'spot':label().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'picture'),alt:()=>c?`${c.n}. ${hid()?'I found it. Can you?':'With speed, tracker and where to find it.'}`:label()+(hid()?s?'. I know how. Do you?':'. I found it. Can you?':''),
+      link:()=>c?[hid()?`I found the ${c.n} in GTA 6. Can you?`:`${c.n} in GTA 6${c.spd!=null?', speed '+c.spd.toFixed(1):''}. Here is where to find it:`,a.link('car/'+c.slug)]:s?[s.n?`I know the secret "${label()}" in GTA 6. Do you?`:'I know a secret in GTA 6. Do you?',a.link(arg.hash||'secrets')]:hid()||!p.n?['I found this place in GTA 6. Can you?',a.link('')]:[`${p.n} in GTA 6. Here is where it is:`,a.link(arg.hash||p.hash||'')]},
+      hid=()=>J.hide??!!s,label=()=>c?c.n:s?(hid()?SECRET[s.n]||clean(s.n):s.n)||'A secret spot':(hid()?!mark(p)&&clean(p.n):p.n)||'Where is this?';return J}
   if(what!=='film')return null;
-  const S={t:0,g:0,time:'dusk',star:a.store('name')||'',...a.store('film')||{}};delete S.picked;if(arg.t!=null)S.t=+arg.t||0;if(arg.g!=null)S.g=+arg.g||0;if(LIGHT[arg.time])S.time=arg.time;if(arg.star)S.star=String(arg.star).slice(0,18);
-  const cuts=a.cars.filter(c=>c.cut);let C=car(arg.car)||cuts.find(c=>c.slug===S.car)||car('mojito-tempesta')||cuts[0]||a.cars[0];if(arg.car&&arg.car!==S.car||S.place==null)S.place=null;if(arg.place!=null)S.place=+arg.place;
-  const home=()=>backdrop(C,C.x,C.y);let M=a.marks.find(m=>m.i===S.place)||home();const town=()=>near(towns(90),M.x,M.y)[0]?.n||'Leonida',keep=()=>{a.store('film',{t:S.t,g:S.g,time:S.time,car:C.slug,place:S.picked?M.i:null})};
-  const o=()=>({car:C,place:M,town:town(),picked:S.picked,t:S.t,g:S.g,time:S.time,star:S.star.trim()});
-  const cb=c=>`<button data-c="${c.slug}" aria-pressed="${c===C}" aria-label="${esc(c.n)}" title="${esc(c.n)}" tabindex="${c===C?0:-1}"><img loading="lazy" decoding="async" src="${url(c.cut?'car/'+c.cut[0]+'.webp':'p/'+c.photo)}" alt=""></button>`,
+  // stored or passed values may be old or broken
+  const old=a.store('film'),S={time:'dusk',star:a.store('name'),...old&&typeof old==='object'?old:{}},ix=(v,n)=>{v=Math.trunc(+v)||0;return(v%n+n)%n};S.t=ix(arg.t??S.t,TITLES.length);S.g=ix(arg.g??S.g,TAGS.length);if(LIGHT[arg.time])S.time=arg.time;if(!LIGHT[S.time])S.time='dusk';S.star=String(arg.star||S.star||'').slice(0,18);
+  const cuts=a.cars.filter(c=>c.cut),want=car(arg.car),was=cuts.find(c=>c.slug===S.car);let C=want?.cut?want:was||cuts.find(c=>c.slug==='mojito-tempesta')||cuts[0];if(!C)return null;if(want?.cut&&C!==was)S.place=null;if(arg.place!=null)S.place=+arg.place;
+  const home=()=>backdrop(C,C.x,C.y);let M=S.place!=null&&a.marks.find(m=>m.i===S.place);S.picked=!!M;M=M||home();const town=()=>near(towns(90),M.x,M.y)[0]?.n||'Leonida',keep=()=>{a.store('film',{t:S.t,g:S.g,time:S.time,car:C.slug,place:S.picked?M.i:null})};
+  const o=()=>({car:C,place:M,town:town(),t:S.t,g:S.g,time:S.time,star:S.star.trim()});
+  const cb=c=>`<button data-c="${c.slug}" aria-pressed="${c===C}" aria-label="${esc(c.n)}" title="${esc(c.n)}" tabindex="${c===C?0:-1}"><img loading="lazy" decoding="async" src="${url('car/'+c.cut[0]+'.webp')}" alt=""></button>`,
     pb=m=>`<button class="ph" data-m="${m.i}" aria-pressed="${m===M}" aria-label="${esc(m.n)}" title="${esc(m.n)}" tabindex="${m===M?0:-1}"><img loading="lazy" decoding="async" src="${url('th/'+m.f)}" alt=""></button>`;
   const first=GROUND.map(n=>a.marks.find(m=>m.n===n)).filter(Boolean),places=[...new Set([M,...first,...a.marks])];
   return{title:'Your film poster',sizes:['poster','post','story'],draw:(g,H)=>drawFilm(g,H,o()),file:()=>'leonida-film',alt:()=>`Film poster. ${TITLES[S.t%TITLES.length](shortName(C.n),town()).join(' ')}. Starring ${S.star.trim()||'you'}.`,
@@ -195,10 +219,12 @@ function setup(what,arg,a,esc){const car=s=>a.cars.find(c=>c.slug===s);
     html:`<div class="sh-n"><label><span>Starring</span><input id="sh-n" maxlength="18" placeholder="Your name" autocomplete="off" autocapitalize="words" enterkeyhint="done" value="${esc(S.star)}"></label><button class="btn two" data-mix>${ic('mix')}<span>Another title</span></button></div>
 <h3>With <em data-cn></em></h3><div class="sh-s" data-cars role="group" aria-label="Choose the car">${[C].map(cb).join('')}</div><h3>Filmed at <em data-mn></em></h3><div class="sh-s" data-pl role="group" aria-label="Choose the place">${places.map(pb).join('')}</div><h3>Light</h3><div class="pick" role="group" aria-label="Light">${[['day','Day'],['dusk','Sunset'],['night','Night']].map(t=>`<button data-t="${t[0]}" aria-pressed="${S.time===t[0]}">${t[1]}</button>`).join('')}</div><h3>Size</h3>`,
     wire(el,paint){const $=q=>el.querySelector(q),names=()=>{$('[data-cn]').textContent=C.n;$('[data-mn]').textContent=M.n},press=(box,b)=>box.querySelectorAll('button').forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);x.tabIndex=on?0:-1});names();keep();
-      const cars=$('[data-cars]'),pl=$('[data-pl]');fetch(url('cuts.json')).then(r=>r.json()).catch(()=>({})).then(j=>{const best=j.best||[],rank=c=>{const i=best.indexOf(c.n);return i<0?999:i};const l=cuts.filter(c=>c!==C).sort((p,q)=>rank(p)-rank(q));cars.insertAdjacentHTML('beforeend',l.map(cb).join(''))});
+      const cars=$('[data-cars]'),pl=$('[data-pl]');if(want&&!want.cut)a.toast(`No poster picture of the ${want.n} yet. Pick another car.`);
+      for(const box of[cars,pl])box.addEventListener('error',e=>{const b=e.target.closest('button');if(!b)return;b.textContent=b.title;b.classList.add('tx')},true);
+      fetch(url('cuts.json')).then(r=>r.json()).catch(()=>({})).then(j=>{const best=j.best||[],rank=c=>{const i=best.indexOf(c.n);return i<0?999:i};const l=cuts.filter(c=>c!==C).sort((p,q)=>rank(p)-rank(q));cars.insertAdjacentHTML('beforeend',l.map(cb).join(''))});
       cars.onclick=e=>{const b=e.target.closest('button');if(!b)return;C=car(b.dataset.c);if(!S.picked){M=home();press(pl,pl.querySelector(`[data-m="${M.i}"]`))}press(cars,b);names();keep();paint()};
       pl.onclick=e=>{const b=e.target.closest('button');if(!b)return;M=a.marks.find(m=>m.i===+b.dataset.m);S.picked=true;press(pl,b);names();keep();paint()};
       for(const box of[cars,pl])box.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;const l=[...box.children],n=l[(l.indexOf(document.activeElement)+d+l.length)%l.length];e.preventDefault();n.focus();n.scrollIntoView({block:'nearest',inline:'center'})};
       $('[data-mix]').onclick=()=>{S.t=(S.t+1)%TITLES.length;S.g=(S.g+5)%TAGS.length;keep();paint()};
       el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.time=b.dataset.t;el.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));keep();paint()});
-      let w;const n=$('#sh-n');n.oninput=()=>{clearTimeout(w);w=setTimeout(()=>{S.star=n.value;a.store('name',n.value.trim());paint()},180)};n.onkeydown=e=>{if(e.key==='Enter')n.blur()}}}}
+      const n=$('#sh-n');n.oninput=()=>{S.star=n.value;a.store('name',n.value.trim());paint.later()};n.onkeydown=e=>{if(e.key==='Enter')n.blur()}}}}
