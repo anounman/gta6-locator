@@ -32,6 +32,7 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | 10 | Photo of the player's own map, with an interactive route drawn on it | Done: by road, step by step, also on the big map without a photo |
 | 11 | Photos everywhere, not text only | 5,894 of 8,440 pins and 368 of 439 vehicles have one. The rest still need a source |
 | 12 | Tips for cards, secrets and so on, hidden until a button is pressed | Done: about 3,400 tips from open map data, plus break-in and robbery tips from guide sites in `site/tips.json`. Not from Reddit, see below |
+| 14 | Show what a robbery, heist or car pays | **Partly.** Robberies, safes and hidden cash: done, from open map data. Car sale prices and heist payouts are being gathered from guides |
 | 13 | Host it on Vercel and keep updating it | Done: https://gta6-locator.vercel.app, updated by every push to the publishing branch |
 
 ## What to do next
@@ -63,6 +64,7 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | `tools/sharpen.py` | Enlarges the small 320x180 photos four times. Run it before `4_photos.py`, which takes its output folder as third argument. Takes about an hour, can be stopped and started again. **The photos now in `site/p/` are not sharpened yet** |
 | `sources/photo-review.json` | What reviewers said about each photo. `4_photos.py` never uses `drop`, `wrong` and `adult`, prefers `star` and avoids `weak`. `game` marks photos fit for a guessing game |
 | `site/tips.json` | Hand-written tips: `types` by pin type, `names` by vehicle or pin name, `vehicle` for any locked car. Only facts that guides agree on |
+| `site/money.json` | What places pay: `pins` by pin key `[least, most, how, security]`, `more` = 40 places with money that `places.json` does not have (hidden cash, two banks, some safes). From `tools/9_money.py`, which also explains the codes. The page adds `more` to its pins as it loads |
 | `site/roads.json`, `site/route-worker.js` | Road network and the route finder. From `tools/5_roads.py`; add `--trace` to redo `sources/openmap/links.json` from `sources/day.npy` (about 70 s) |
 | `site/g/` | Second map style, close to the in-game look. From `tools/6_game_tiles.py` |
 | `sources/openmap/` | Roads, land and place list from Leonida-Map, landmarks from GTADB |

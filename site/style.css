@@ -129,6 +129,9 @@ input[type=checkbox]{appearance:none;width:26px;height:26px;margin:0;border:2px 
 .stamp{position:absolute;z-index:8;right:18px;top:52px;padding:8px 14px 6px;border:5px solid var(--sig);color:var(--sig);background:#080b1866;font:900 40px/.9 var(--disp);text-transform:uppercase;transform:rotate(-9deg);animation:thump .38s cubic-bezier(.3,1.5,.5,1) both;pointer-events:none}@keyframes thump{from{transform:rotate(-9deg) scale(2.4);opacity:0}}
 .f3{display:grid;grid-template-columns:.8fr 1.15fr 1.05fr;gap:3px;margin:0 -16px;background:var(--page)}.f3>div{background:var(--panel);padding:12px 8px 11px 14px;border-top:5px solid var(--c,var(--raise));min-height:88px}
 .f3 small{display:block;font-size:14px;line-height:1.2;color:var(--dim)}.f3 b{display:block;font:800 25px/.95 var(--disp);text-transform:uppercase;margin-top:7px}.f3 .sp b{font-size:46px;font-weight:900;line-height:.86;margin-top:5px}.f3 b.w{font-size:21px}
+.f3.f4{grid-template-columns:.72fr 1fr 1.05fr 1.05fr}.f3.f4>div{padding:12px 4px 11px 11px}.f3.f4 .sp b{font-size:42px}.f3.f4 b.w{font-size:20px}
+.f3.pay{display:flex}.f3.pay>div{flex:1 1 0}.f3.pay>.sp{flex:1.9 1 0}.f3.pay .sp b{font-size:40px;white-space:nowrap}
+@media (max-width:379px){.f3.f4{grid-template-columns:1fr 1.3fr}.f3.f4>div{min-height:0}}
 .sts{display:grid;gap:10px;margin-top:20px}.st{display:grid;grid-template-columns:104px 1fr 48px;align-items:center;gap:12px}.st .seg{height:16px;display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
 .st s{background:var(--raise);transform:skewX(-14deg);position:relative;overflow:hidden}.st s::after{content:"";position:absolute;inset:0;background:var(--rasp);transform:scaleX(var(--f));transform-origin:0 0}.st b{font:900 27px/1 var(--disp);text-align:right}
 /* the sealed tip */

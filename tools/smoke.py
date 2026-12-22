@@ -11,8 +11,8 @@ assert base64.b64decode(json.load(open(os.path.join(SITE, 'ref.json')))['base64'
 for f in ('locate-worker.js', 'loc.wasm'):
     assert open(os.path.join(SITE, f), 'rb').read() == open(os.path.join(SITE, '..', 'locator', f), 'rb').read(), f'site/{f} differs from locator/{f}: copy it over'
 # every picture and tile the page can ask for is there
-PH = json.load(open(os.path.join(SITE, 'photos.json'))); have = set(os.listdir(os.path.join(SITE, 'p')))
-want = {v[0] for k in ('pins', 'models', 'spots') for v in PH[k].values() if v[0]} | {m[3] for m in PH['marks']}; assert want == have, (len(want - have), len(have - want))
+MONEY = json.load(open(os.path.join(SITE, 'money.json'))); PH = json.load(open(os.path.join(SITE, 'photos.json'))); have = set(os.listdir(os.path.join(SITE, 'p')))
+want = {v[0] for k in ('pins', 'models', 'spots') for v in PH[k].values() if v[0]} | {m[3] for m in PH['marks']} | {q[9] for q in MONEY['more'] if q[9]}; assert want == have, (len(want - have), len(have - want))
 page = open(os.path.join(SITE, 'index.html')).read(); css = open(os.path.join(SITE, 'style.css')).read()
 # square-cut everywhere: no circles, no pills
 assert not re.search(r'border-radius:(?!0)', css + page) and '.arc(' not in page and '<circle' not in page
@@ -71,6 +71,8 @@ async def pages(s):
     pg = s.pg; await s.fresh(); shut = lambda: pg.get_attribute('.tip', 'aria-expanded')
     await s.find('ratface'); await pg.wait_for_selector('#body .hero img'); await s.full(); assert await shut() == 'false'; await pg.click('.tip'); assert await shut() == 'true'
     await pg.wait_for_function("document.querySelectorAll('#hl li').length > 1"); await pg.evaluate("document.getElementById('body').scrollTop = 0"); await pg.click('#body .hero'); assert await pg.is_visible('#big img'); await pg.click('#big')
+    # What a robbery pays, and a place that only money.json has
+    await pg.goto('about:blank'); await pg.goto(URL + '#pin/banks:-6934:272'); await pg.wait_for_selector('.f3.pay'); assert '$10k–30k' in await pg.text_content('.f3.pay') and await s.title() == 'Gibson Brothers Bank'; await s.close()
     # Break-in tips: closed at first, on vehicles and robbery targets
     for q, word in (("andrew node's thrax", '8554013'), ('kowalski', 'Snap Gun')):
         await s.find(q); await s.full(); assert await shut() == 'false', q; assert await pg.get_attribute('.tip .tx span', 'aria-hidden') == 'true'; await pg.click('.tip'); assert word in await pg.text_content('.tip'), q
