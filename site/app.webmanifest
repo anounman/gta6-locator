@@ -1,0 +1,21 @@
+{
+ "name": "GTA 6 Locator",
+ "short_name": "GTA 6 Locator",
+ "description": "Unofficial fan map",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#080b18",
+ "theme_color": "#080b18",
+ "icons": [
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

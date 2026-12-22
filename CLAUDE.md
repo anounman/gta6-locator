@@ -62,6 +62,7 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | `site/t/` | Base map tiles, 2048 px WebP, `{zoom}_{x}_{y}` |
 | `tools/1_places.py`, `2_secrets.py`, `3_vehicles.py` | Regenerate all JSON. **Always run all three, in order**: each builds on the last. Checked: they reproduce the current files exactly |
 | `site/photos.json`, `site/p/` | Photos and tips. `pins` by pin key: `[file, tip, near?]`, `models`, `spots`, `marks` (landmark buildings). From `tools/4_photos.py` |
+| `site/og.jpg`, `icon-*.png`, `app.webmanifest` | Preview picture for shared links, home screen icon. From `tools/10_preview.py`. The address of `og.jpg` in `index.html` is fixed: change it if the site moves |
 | `tools/sharpen.py` | Enlarges the small 320x180 photos four times. Run it before `4_photos.py`, which takes its output folder as third argument. Takes about an hour, can be stopped and started again. **The photos now in `site/p/` are not sharpened yet** |
 | `sources/photo-review.json` | What reviewers said about each photo. `4_photos.py` never uses `drop`, `wrong` and `adult`, prefers `star` and avoids `weak`. `game` marks photos fit for a guessing game |
 | `site/tips.json` | Hand-written tips: `types` by pin type, `names` by vehicle or pin name, `vehicle` for any locked car. Only facts that guides agree on |
