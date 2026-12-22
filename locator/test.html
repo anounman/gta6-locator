@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Locator test</title><p>Pick a photo or screenshot of the in-game map.</p><input type="file" id="f" accept="image/*"><pre id="o"></pre>
+<script>
+const w=new Worker('locate-worker.js');let size;
+w.onmessage=e=>{const d=e.data;if(d.H){const[a,b,c,g,h,i,j,k,l]=d.H,x=size[0]/2,y=size[1]/2,z=j*x+k*y+l;d.centre={x:Math.round((a*x+b*y+c)/z-12288),y:Math.round(12288-(g*x+h*y+i)/z)};window.result=d}document.getElementById('o').textContent=JSON.stringify(d,null,1)};
+document.getElementById('f').onchange=async e=>{window.result=null;const b=await createImageBitmap(e.target.files[0]),k=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height);size=[c.width,c.height];w.postMessage({rgba:d.data.buffer,w:c.width,h:c.height},[d.data.buffer])};
+</script>

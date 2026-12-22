@@ -1,0 +1,119 @@
+# Leonida Finder: handoff
+
+An unofficial, fan-made interactive GTA 6 map. Type any name (town, card, car, shop, secret) and the map flies there. This folder is the full project, moved here from a Claude chat. Read this file first, then continue from "What to do next". Do not rebuild from scratch.
+
+- Live page (private to the owner): https://claude.ai/artifact/RJukX1zuWyxs6MUsxYABSp
+- Main user device: a phone, used beside the game. Design for about 390 px wide first, then desktop.
+- How the user likes to work: ship early, then keep adding features. They name things by voice or from YouTube, so spelling is often off.
+
+## Run it
+
+```
+python3 -m http.server 8000 -d site        # open http://localhost:8000
+python3 -m http.server 8001 -d locator     # open http://localhost:8001/test.html (photo locator test page)
+pip install playwright && playwright install chromium && python3 tools/smoke.py    # quick check of the main flows
+```
+
+`site/` is plain static files: no build step, no framework, no API keys. It must be served over http because it uses fetch().
+
+## Everything the user asked for, and its status
+
+| # | Request | Status |
+|---|---|---|
+| 1 | Interactive GTA 6 map with search: enter a name, see where it is | Done |
+| 2 | Find all collectible cards (Capri construction site was only an example) | Done: all 18 sets, 480 cards |
+| 3 | Add other hidden things from the internet | Done: 19 step-by-step secrets, plus treasure, scans, keypad codes, unique weapons and more |
+| 4 | Publish the basic locator first, then keep adding features | Done, three versions so far |
+| 5 | **Top priority:** find cars, including those with advanced trackers | Done: 439 vehicles, 8,753 spots |
+| 6 | Filter vehicles by tracker, speed, bikes and so on, "as many filters as we can" | Done: tracker, 21 types, one-offs, minimum speed, 7 sort orders, 9 presets. More filters are welcome |
+| 7 | Take information from Reddit and X | **Partly.** Data came from open datasets and guide sites. Reddit and X threads were not read directly |
+| 8 | **Lowest priority:** "Where am I": take or upload a photo of the in-game map and find the position. No API, no LLM, in the browser with WebAssembly. Must cope with players who have not opened the whole map | **Engine done and tested, not yet in the page.** See below |
+
+## What to do next
+
+1. **Put the photo locator in the page** (request 8). Copy `loc.wasm`, `ref.bin` and `locate-worker.js` into `site/`, then add the button and sheet. Suggested flow:
+   - A "Where am I?" button in `#tools`. Use `<input type="file" accept="image/*">`, which offers camera or gallery on phones. Load the files only on first use (3 MB).
+   - Scale the photo to 1280 px on its longest side, send it to the worker, show progress.
+   - If `ok`, show the photo with "Tap your arrow on the photo". Default to the photo's centre. Convert the tapped pixel with `H`, fly there, draw a "You are here" pin and the outline of the photographed area, and list the nearest cards, secrets and cars.
+   - If not `ok`, say so plainly and give tips: fill the frame with the map, avoid glare, zoom the game map out a little. Never show a guess as if it were certain.
+   - Keep it on the device and say so: the photo is never uploaded.
+2. Test the locator with **real** photos. So far it has only seen simulated ones (details below). Ask the user for two or three.
+3. Read Reddit and X for vehicle spots, trackers and corrections (request 7), and fill the 219 vehicles whose tracker is unknown. Most of those are boats, work vehicles and one-offs.
+4. More vehicle filters if data allows: number of seats, trunk slots, drivetrain, Key Cloner needed, chapter available, sell price.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `site/index.html` | The whole app: CSS, HTML and one script. **Edit this file directly**, it is not generated |
+| `site/meta.json` | Pin groups, pin types, area names, towns |
+| `site/places.json` | 8,440 pins: `[name, typeIndex, x, y, areaIndex, note, key?]` |
+| `site/guide.json` | Secrets guide: `t` title, `w` when, `h` steps, `r` reward, `p` pin keys, `o` 1 if the stops have an order |
+| `site/vehicle-models.json` | `[name, class, speed, accel, handling, offroad, tracker, registerCost, oneOff, ratingsAreFromBaseModel]` |
+| `site/vehicles.json` | `areas`, and `pts`: `[modelIndex, x, y, areaIndex, flag?]`. Flag 1 Randy's Wish List, 2 Moses, 3 approximate |
+| `site/t/` | Base map tiles, 2048 px WebP, `{zoom}_{x}_{y}` |
+| `tools/1_places.py`, `2_secrets.py`, `3_vehicles.py` | Regenerate all JSON. **Always run all three, in order**: each builds on the last. Checked: they reproduce the current files exactly |
+| `tools/stitch_base_map.py`, `cut_tiles.py` | Regenerate the tiles. Needs the GTADB repo, see below. Rarely needed |
+| `sources/` | Raw input data |
+| `locator/` | The photo locator |
+
+Tracker codes: `N` none, `S` standard, `A` advanced, `V` varies or guides disagree, `M` military, `?` unknown.
+
+## How the app works
+
+- **Coordinates:** the game's own metres, x east, y north. The tiles cover x -12288..4096 and y 12288..-9216. Zoom 4 is 1 px per metre.
+- **Map:** a small custom canvas engine (pan, pinch, wheel, inertia, tile cache, pins). No Leaflet. Small pins are drawn in batches by colour so thousands stay smooth.
+- **Search:** `search()` matches word starts across name, type, group and area, then falls back to edit distance for misspellings, then to partial matches. A town in the query boosts pins in that town.
+- **What is drawn:** `vlist` (vehicle view) wins over `hits` (search or guide), which wins over `on` (chosen pin types).
+- **Sheets:** one bottom sheet (left panel on desktop) driven by `show(mode, ...)`. `back` holds what the close button returns to.
+- **Found list:** on claude.ai it is saved to the viewer's private database through `window.claude.use('db')`. Anywhere else it falls back to localStorage without any change. If you host it elsewhere and want syncing, replace that one block. Keys look like `type:x:y` and `veh:name:x:y`: **do not change them**, or people lose their ticks.
+
+## Photo locator
+
+- `loc.cpp`: SIFT-style features, brute-force matching with SIMD, then a vote for scale, rotation and position, then a homography. No libraries.
+- `ref.bin`: 45,000 features from the map, 70 bytes each. Made from GTADB "day" tiles.
+- It works on local features, so hidden, unexplored or covered parts are ignored, and it needs only some of the map to be visible.
+- **Tested:** 40 of 40 right in the native build and 12 of 12 in a browser, about 1 to 2 seconds each on a desktop CPU. Test photos were simulated: tilt, rotation, glare, screen pattern, blur, JPEG, random pins, HUD panels, day and night map styles, and up to 55% of the map hidden. One random non-map image was correctly refused.
+- **Not tested:** real photos, real phones, the look of the game's own unexplored areas, or the round minimap. It is meant for the full pause-menu map.
+- `ok` means at least 10 agreeing features in at least 7 parts of the photo. Tune this once there are real photos, and test it on more non-map pictures.
+- Rebuild the module:
+
+```
+pip install ziglang
+cd locator && python3 -m ziglang c++ -target wasm32-wasi -mexec-model=reactor -O3 -msimd128 -ffast-math -fno-finite-math-only -fno-exceptions -fno-rtti \
+ -Wl,--export=alloc,--export=release,--export=load_ref,--export=features,--export=match_begin,--export=match_step,--export=locate,--export=out -Wl,--strip-all -o loc.wasm loc.cpp
+```
+
+- `sim.py` and `test_native.py` make fake photos and rebuild `ref.bin`. They need `sources/day.npy` and `sources/night.npy`, 0.5 px per metre BGR images covering the same area as the tiles. They are left out because of their size. Make them by stitching zoom 4 tiles, columns 8 to 39 and rows 8 to 49, from GTADB (`maps/tiles/6/day`) and from https://github.com/M2AF/Leonida-Map (`public/tiles/night`). Native build: `g++ -O3 -march=native -ffast-math -fno-finite-math-only -shared -fPIC -o loc.so loc.cpp`.
+
+## Sources and credit
+
+Keep the credits in the page ("Fan map, sources").
+
+| Data | Source | Terms |
+|---|---|---|
+| Base map (YANIS v18 community map), buildings | https://map.gtadb.org, repo github.com/rolux/gtadb.org | CC BY 4.0 |
+| Collectibles, vehicles, weapons, loot boxes | https://jeanropke.github.io/GTAVIMap/ | Its data may be reused, its source code may not |
+| Stores, notes, sorting | https://gta6help.com/map/data/ | CC BY 4.0 |
+| Ratings | https://meowdb.com/gta6/best-cars and guide sites | Facts, credited in the page |
+| Trackers and fees | gtacarclub.app, conquestcapped.com, howtovideogame.com | Facts, credited in the page |
+| Secret steps | sixshore.com, strategyguides.app, rarethief.com, grandtheft.fyi | Rewritten in our own words |
+
+To fetch the base map repo without its 5 GB: `git clone --depth 1 --filter=blob:none --no-checkout https://github.com/rolux/gtadb.org sources/gtadb`, then use sparse checkout for `maps/tiles/6/yanis,18/*`.
+
+## Known limits
+
+- The base map is drawn by the community, so some streets differ from the game. Pin positions are the game's.
+- Eight one-off cars have approximate spots (flag 3): Black Widow Emerus, Splattered Vitello, Status RSX, Tsunami Zorrusso, Valiant Tempesta, Gold Rope Infernus, Enforcer Coquette, Class Act Comet.
+- Lustrous Toros and Cheetah 1010 have ratings but no position, so they are missing.
+- Regular cars are possible spawn points, not guaranteed.
+- Guides disagree on some trackers and ratings. The '96 Infernus is listed at both 7.1 and 8.6 speed; the page uses 7.1.
+- The secrets came from guides, not from playing.
+
+## Design rules used
+
+Barlow and Barlow Condensed. White or deep sea-blue panels over the map, raspberry (#d4124f) as the only accent, soft yellow for notes. Light and dark both work. Touch targets are at least 44 px. Plain words, no jargon.
+
+## If you republish to claude.ai
+
+Artifact slug `c4db7aff-5639-431c-a94f-4ec2af3af8f9`. It declares `db` and `user`. Files load only from the artifact itself, cdnjs, jsDelivr, unpkg and Google Fonts. Remote images are blocked, which is why the tiles are included. Check that `.wasm` and `.bin` files are accepted before relying on them. If they are not, store them as base64 in JSON.

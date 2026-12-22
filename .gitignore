@@ -1,0 +1,5 @@
+__pycache__/
+*.so
+sources/gtadb/
+sources/*.npy
+sources/full.bmp
