@@ -40,6 +40,9 @@ async def main():
         # Photos, hidden tips and hints on a card
         await pg.click('#cls'); await pg.fill('#q', 'ratface'); await pg.press('#q', 'Enter'); await pg.wait_for_selector('#body .hero img'); assert not await pg.is_visible('.tip p'); await pg.click('.tip summary'); assert await pg.is_visible('.tip p')
         await pg.wait_for_function("document.querySelectorAll('#hl li').length > 1"); await pg.click('#body .hero'); assert await pg.is_visible('#big img'); await pg.click('#big')
+        # Break-in tips: closed at first, on vehicles and robbery targets
+        for q, word in (("andrew node's thrax", '8554013'), ('kowalski', 'Snap Gun')):
+            await pg.click('#cls'); await pg.fill('#q', q); await pg.press('#q', 'Enter'); await pg.wait_for_selector('.tip'); assert not await pg.is_visible('.tip p'), q; await pg.click('.tip summary'); assert word in await pg.inner_text('.tip'), q
         # Route on the player's own photo, then on the big map
         await pg.fill('#q', 'mojito tempesta'); await pg.press('#q', 'Enter'); await pg.click('#rt1'); await pg.set_input_files('#ph', os.path.join(here, 'photo-map.jpg')); await pg.wait_for_selector('#rv', timeout=60000)
         await pg.mouse.click(195, 420); await pg.wait_for_selector('#s1'); assert 'by road' in await pg.inner_text('#rb'); await pg.click('#s1'); assert '1 of' in await pg.inner_text('#rb')

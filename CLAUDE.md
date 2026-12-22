@@ -31,13 +31,13 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | 9 | Hints on where to look when that part of the in-game map is still locked | Done: whole-map view as locked, unlocked close-up, highway, coast and landmark hints |
 | 10 | Photo of the player's own map, with an interactive route drawn on it | Done: by road, step by step, also on the big map without a photo |
 | 11 | Photos everywhere, not text only | 5,894 of 8,440 pins and 368 of 439 vehicles have one. The rest still need a source |
-| 12 | Tips for cards, secrets and so on, hidden until a button is pressed | Button done, about 3,400 tips from open map data. **Reddit tips not added yet** |
+| 12 | Tips for cards, secrets and so on, hidden until a button is pressed | Done: about 3,400 tips from open map data, plus break-in and robbery tips from guide sites in `site/tips.json`. Not from Reddit, see below |
 | 13 | Host it on Vercel and keep updating it | Done: https://gta6-locator.vercel.app, updated by every push to the publishing branch |
 
 ## What to do next
 
 1. Test the locator with **real** photos. So far it has only seen simulated ones (details below). Ask the user for two or three.
-2. Read Reddit and X for vehicle spots, trackers and corrections (request 7), and fill the 219 vehicles whose tracker is unknown. Most of those are boats, work vehicles and one-offs.
+2. Reddit refuses Claude's web tools, so its tips can only come from threads or screenshots the user shares. Use guide sites otherwise, for vehicle spots, trackers and corrections (request 7), and fill the 219 vehicles whose tracker is unknown. Most of those are boats, work vehicles and one-offs.
 3. More vehicle filters if data allows: number of seats, trunk slots, drivetrain, Key Cloner needed, chapter available, sell price.
 
 ## Files
@@ -53,6 +53,7 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | `site/t/` | Base map tiles, 2048 px WebP, `{zoom}_{x}_{y}` |
 | `tools/1_places.py`, `2_secrets.py`, `3_vehicles.py` | Regenerate all JSON. **Always run all three, in order**: each builds on the last. Checked: they reproduce the current files exactly |
 | `site/photos.json`, `site/p/` | Photos and tips. `pins` by pin key: `[file, tip, near?]`, `models`, `spots`, `marks` (landmark buildings). From `tools/4_photos.py` |
+| `site/tips.json` | Hand-written tips: `types` by pin type, `names` by vehicle or pin name, `vehicle` for any locked car. Only facts that guides agree on |
 | `site/roads.json`, `site/route-worker.js` | Road network and the route finder. From `tools/5_roads.py`; add `--trace` to redo `sources/openmap/links.json` from `sources/day.npy` (about 70 s) |
 | `site/g/` | Second map style, close to the in-game look. From `tools/6_game_tiles.py` |
 | `sources/openmap/` | Roads, land and place list from Leonida-Map, landmarks from GTADB |

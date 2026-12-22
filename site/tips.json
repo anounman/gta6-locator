@@ -1,0 +1,20 @@
+{
+ "types": {
+  "banks": ["Small banks: first get the dye pack jammer from the Chapter 3 mission Credit Check. Without it the dye ruins the marked bills.", "Large vaults: you cannot open them yourself. Follow a Gruppe Sechs van to the bank, stay well back and drive calmly, then go in while the guard has the vault open. If you scare the driver, the delivery is called off."],
+  "payday-loans": ["Get the dye pack jammer first, from the Chapter 3 mission Credit Check. Without it the dye ruins the marked bills."],
+  "jewelry-stores": ["Wear a mask and go round the back. The Snap Gun, which Yasmani gives you, opens the rear door without the alarm. Kicking it in sets the alarm off.", "Inside, switch off the alarm, destroy the camera recording and empty the safe. Smash the display cases last.", "The safe code changes every time. Look for a sticky note, or make a member of staff tell you."],
+  "safes": ["Look for the code on a note, a wall or a screen nearby. Type every digit, including zeros at the front.", "In shops the code changes with every robbery, so make a member of staff tell you. If one refuses, try another."],
+  "criminal-compounds": ["Bring a gun with a suppressor, stay crouched and switch off the alarm panel before you take anything.", "Search the room for the safe code: walls, screens and guards. Blowing the safe open is loud and brings people running."],
+  "illegal-operations": ["Bring a gun with a suppressor, stay crouched and switch off the alarm panel before you take anything.", "Search the room for the safe code: walls, screens and guards. Blowing the safe open is loud and brings people running."],
+  "scoop-containers": ["You need the cut-off tool to open these. You get it in the Chapter 3 mission Meet the Heders."],
+  "effigies": ["Kirk's Skunk Ape job needs only three of the nine. Use Focus Mode, because they blend in with the trees. A boat is the quickest way around."],
+  "cards": ["No exact tip for this card yet. Cards are often on tables, counters, shelves and corkboards indoors, or on phone boxes and toolboxes outside."]
+ },
+ "names": {
+  "Andrew Node's Thrax": ["Scan 10 of the 15 No Flusher toilet tags in Vice Beach with the WAiNK app. Do this first: guides say the garage stays shut if you skip it.", "At the No Flushers hideout, turn over the note beside the keypad. The code is 8554013.", "Then go to Andrew Node's house on Starfish Island. The car is unlocked and has no tracker."],
+  "Black Widow Emerus": ["It is in a yellow SCOOP container on the east side of Port Vice City. Look for D-38 painted on the ground.", "You need the cut-off tool from the Chapter 3 mission Meet the Heders. Security reacts quickly, so cut the lock, get in and drive straight out."],
+  "Seaspray Emerus": ["It is in a garage, and you need the Key Cloner to drive it away."],
+  "Tsunami Zorrusso": ["It is in a mansion garage in the south of Peacock Estates, and you need the Key Cloner."]
+ },
+ "vehicle": "If it is locked: the Slim Jim, from Lucia's visit to Moses in Chapter 2, opens ordinary cars without the alarm. Keyless cars need the Key Cloner, from Randy's Chapter 3 mission Clonin' Keys, Makin' Gs. A WAiNK scan shows which kind it is."
+}
