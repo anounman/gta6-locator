@@ -1,5 +1,5 @@
 """Quick check of the main flows on a phone-size screen. Start with: python3 tools/smoke.py"""
-import asyncio, base64, functools, http.server, json, os, threading
+import asyncio, base64, functools, http.server, json, os, re, threading
 from playwright.async_api import async_playwright
 SITE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site')
 class H(http.server.SimpleHTTPRequestHandler):
@@ -10,6 +10,11 @@ LOC = os.path.join(SITE, '..', 'locator')
 assert base64.b64decode(json.load(open(os.path.join(SITE, 'ref.json')))['base64']) == open(os.path.join(LOC, 'ref.bin'), 'rb').read(), 'site/ref.json differs from locator/ref.bin: see CLAUDE.md'
 for f in ('locate-worker.js', 'loc.wasm'):
     assert open(os.path.join(SITE, f), 'rb').read() == open(os.path.join(SITE, '..', 'locator', f), 'rb').read(), f'site/{f} differs from locator/{f}: copy it over'
+# every picture and tile the page can ask for is there
+PH = json.load(open(os.path.join(SITE, 'photos.json'))); have = set(os.listdir(os.path.join(SITE, 'p')))
+want = {v[0] for k in ('pins', 'models', 'spots') for v in PH[k].values() if v[0]} | {m[3] for m in PH['marks']}; assert want == have, (len(want - have), len(have - want))
+page = open(os.path.join(SITE, 'index.html')).read()
+for d in 'tg': assert set(re.search(d + r":new Set\('([^']+)'", page)[1].split()) == {f[:-5] for f in os.listdir(os.path.join(SITE, d))} - {'1_0_0'}, d
 async def main():
     errors = []
     async with async_playwright() as p:
@@ -32,6 +37,15 @@ async def main():
         await pg.click('#ml .row >> nth=0'); await pg.click('#cls'); assert await title() == 'You are here'
         await pg.set_input_files('#ph', os.path.join(here, 'photo-not-map.jpg')); await pg.wait_for_selector('#pk', timeout=60000); assert 'could not find' in await title()
         await pg.set_input_files('#ph', __file__); await pg.wait_for_function("document.getElementById('ttl').textContent === 'That file did not open'")
+        # Photos, hidden tips and hints on a card
+        await pg.click('#cls'); await pg.fill('#q', 'ratface'); await pg.press('#q', 'Enter'); await pg.wait_for_selector('#body .hero img'); assert not await pg.is_visible('.tip p'); await pg.click('.tip summary'); assert await pg.is_visible('.tip p')
+        await pg.wait_for_function("document.querySelectorAll('#hl li').length > 1"); await pg.click('#body .hero'); assert await pg.is_visible('#big img'); await pg.click('#big')
+        # Route on the player's own photo, then on the big map
+        await pg.fill('#q', 'mojito tempesta'); await pg.press('#q', 'Enter'); await pg.click('#rt1'); await pg.set_input_files('#ph', os.path.join(here, 'photo-map.jpg')); await pg.wait_for_selector('#rv', timeout=60000)
+        await pg.mouse.click(195, 420); await pg.wait_for_selector('#s1'); assert 'by road' in await pg.inner_text('#rb'); await pg.click('#s1'); assert '1 of' in await pg.inner_text('#rb')
+        await pg.click('#vo'); assert await title() == 'To Mojito Tempesta'; await pg.click('#tp'); assert await pg.is_visible('#rv'); await pg.click('#rx'); assert await title() == 'Mojito Tempesta'
+        # No photo: tap the start on the map
+        await pg.reload(); await pg.wait_for_selector('#chips .chip'); await pg.fill('#q', 'skunk ape'); await pg.press('#q', 'Enter'); await pg.click('#rte'); await pg.click('#np'); await pg.wait_for_timeout(1300); await pg.mouse.click(200, 300); await pg.wait_for_selector('#s1'); await pg.click('#cls')
         await b.close()
     assert not errors, errors; print('All good')
 asyncio.run(main())

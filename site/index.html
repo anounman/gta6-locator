@@ -79,7 +79,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
 #body{overflow-y:auto;padding:0 18px 20px;overscroll-behavior:contain}
 .row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:7px 0;border:0;border-top:1px solid var(--line);background:none;text-align:start}
 .row b{display:block;font-weight:600;line-height:1.25}.row small{font-size:14px;color:var(--dim);display:block;line-height:1.3}
-.row>span:not(.dot){flex:1}
+.row>span:not(.dot,.th){flex:1}
 .row:first-child{border-top:0}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
 .btn{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--acc);color:var(--on);font-weight:600;display:inline-flex;align-items:center;text-decoration:none}
@@ -95,6 +95,30 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
 .shot>canvas{display:block;max-width:100%;max-height:min(44dvh,420px);border-radius:10px}
 .shot i{position:absolute;width:26px;height:26px;margin:-13px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #0d2230,inset 0 0 0 2px #0d2230;pointer-events:none}
 .shot .loupe{position:fixed;z-index:9;width:130px;height:130px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 14px #0b2540aa;pointer-events:none;max-width:none}
+/* photos */
+.hero{display:block;position:relative;width:100%;margin:2px 0 12px;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--line);height:clamp(150px,25dvh,230px)}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.cap{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);background:#0d2230d9;color:#fff;border-radius:8px;padding:3px 9px;font-size:14px;text-align:start}
+.th{position:relative;flex:none;width:76px;height:54px}.th img{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block;background:var(--line)}
+.th .dot{position:absolute;left:-5px;bottom:-5px;width:24px;height:24px;border:2px solid var(--bg)}.th .dot svg{width:13px;height:13px}
+.strip{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 6px;padding:2px 18px 8px}.strip .hero{flex:none;width:min(78%,290px);height:160px;margin:0}
+.tip{background:var(--hi);border-radius:12px;padding:0 14px;margin:0 0 12px}#body .tip summary{color:var(--ink)}.tip p{margin:0 0 12px}
+.maps{display:grid;grid-template-columns:5fr 8fr;gap:8px;margin:10px 0 4px}.maps figure{margin:0}.maps canvas{width:100%;height:190px;display:block;border-radius:12px;background:#2f90b0}.maps figcaption{font-size:14px;color:var(--dim);margin-top:4px;line-height:1.3}
+.lk{border:0;background:none;color:var(--acc);font-weight:600;padding:6px 0;min-height:44px;text-align:start}
+#hl{margin:4px 0 0;padding-inline-start:20px;min-height:72px}
+#big{border:0;padding:0;background:none;max-width:100vw;max-height:100dvh;color:#fff}#big::backdrop{background:#081722ee}
+#big img{display:block;max-width:100vw;max-height:calc(100dvh - 120px);min-width:min(100vw,900px);object-fit:contain}#big p{margin:0;padding:12px 16px;text-align:center}
+#big button{position:fixed;right:10px;top:10px;background:#0d2230d9;color:#fff}
+/* route on the player's own photo */
+#rv{position:fixed;inset:0;z-index:8;background:#081722;color:#fff}
+#rc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#rt{position:absolute;left:10px;right:10px;top:10px;display:flex;align-items:center;gap:8px;background:var(--bg);color:var(--ink);border-radius:14px;padding:6px 4px 6px 14px;max-width:560px;box-shadow:0 2px 12px #0008}
+#rt div{flex:1}#rt h2{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rt p{margin:0;font-size:14px;color:var(--dim);line-height:1.3}
+#rb{position:absolute;left:0;right:0;bottom:0;background:var(--bg);color:var(--ink);border-radius:18px 18px 0 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -3px 18px #0008}
+.step{display:flex;align-items:center;gap:8px}.step>div{flex:1;text-align:center;min-height:50px;display:grid;align-content:center}.step b{font-size:18px;line-height:1.2}.step small{font-size:14px;color:var(--dim)}
+.step button{width:50px;height:50px;border-radius:14px;border:0;background:var(--line);display:grid;place-items:center;flex:none}.step button:disabled{opacity:.35}
+#rb .act{margin:10px 0 0}#rb .act .btn{flex:1;justify-content:center;padding:0 10px}
+@media(min-width:820px){#rb{left:12px;right:auto;bottom:12px;width:430px;border-radius:18px}}
 @media(max-width:819px){body:has(#sheet:not([hidden])) #tools{display:none}}
 @media(min-width:820px){#sheet{left:12px;right:auto;width:400px;top:128px;bottom:12px;max-height:none;border-radius:18px}#zoom{bottom:20px!important}#cred{left:auto;right:70px;bottom:20px!important}#tools{left:auto;right:70px;bottom:58px!important;justify-items:end}#chips{max-width:none}}
 @media(min-width:820px){#sheet.fit{bottom:auto;max-height:calc(100dvh - 140px)}}
@@ -112,12 +136,19 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
   <div id="body"></div>
 </section>
 
+<dialog id="big" aria-label="Photo"><img alt=""><p></p><button class="ib" aria-label="Close photo"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<section id="rv" aria-label="Route on your photo" hidden>
+  <canvas id="rc" tabindex="0" aria-label="Your photo with the route. Drag to move, pinch to zoom, tap where you are."></canvas>
+  <div id="rt"><div><h2 id="rh"></h2><p id="rs" aria-live="polite"></p></div><button class="ib" id="rx" aria-label="Close the route"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="rb"></div>
+</section>
+
 <script>
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-const TILES=new Set('2_0_0 2_0_1 2_0_2 2_1_0 2_1_1 2_1_2 3_0_1 3_0_2 3_0_3 3_0_4 3_1_0 3_1_1 3_1_2 3_1_3 3_1_4 3_2_0 3_2_1 3_2_2 3_2_3 3_2_4 3_2_5 3_3_1 3_3_2 3_3_3 4_1_3 4_1_4 4_1_5 4_1_6 4_1_8 4_1_9 4_2_2 4_2_3 4_2_4 4_2_5 4_2_6 4_2_7 4_2_8 4_2_9 4_3_1 4_3_10 4_3_2 4_3_3 4_3_4 4_3_5 4_3_6 4_3_7 4_3_8 4_3_9 4_4_1 4_4_10 4_4_2 4_4_3 4_4_4 4_4_5 4_4_6 4_4_7 4_4_8 4_4_9 4_5_1 4_5_2 4_5_3 4_5_4 4_5_5 4_5_6 4_5_7 4_5_8 4_5_9 4_6_2 4_6_3 4_6_4 4_6_5 4_6_6 4_6_7 4_6_9 4_7_4 4_7_5 4_7_6'.split(' '));
+const TILES={t:new Set('2_0_0 2_0_1 2_0_2 2_1_0 2_1_1 2_1_2 3_0_1 3_0_2 3_0_3 3_0_4 3_1_0 3_1_1 3_1_2 3_1_3 3_1_4 3_2_0 3_2_1 3_2_2 3_2_3 3_2_4 3_2_5 3_3_1 3_3_2 3_3_3 4_1_3 4_1_4 4_1_5 4_1_6 4_1_8 4_1_9 4_2_2 4_2_3 4_2_4 4_2_5 4_2_6 4_2_7 4_2_8 4_2_9 4_3_1 4_3_10 4_3_2 4_3_3 4_3_4 4_3_5 4_3_6 4_3_7 4_3_8 4_3_9 4_4_1 4_4_10 4_4_2 4_4_3 4_4_4 4_4_5 4_4_6 4_4_7 4_4_8 4_4_9 4_5_1 4_5_2 4_5_3 4_5_4 4_5_5 4_5_6 4_5_7 4_5_8 4_5_9 4_6_2 4_6_3 4_6_4 4_6_5 4_6_6 4_6_7 4_6_9 4_7_4 4_7_5 4_7_6'.split(' ')),g:new Set('4_3_1 4_4_1 4_5_1 4_2_2 4_3_2 4_4_2 4_5_2 4_6_2 4_1_3 4_2_3 4_3_3 4_4_3 4_5_3 4_6_3 4_1_4 4_2_4 4_3_4 4_4_4 4_5_4 4_6_4 4_7_4 4_1_5 4_2_5 4_3_5 4_4_5 4_5_5 4_6_5 4_7_5 4_1_6 4_2_6 4_3_6 4_4_6 4_5_6 4_6_6 4_7_6 4_2_7 4_3_7 4_4_7 4_5_7 4_6_7 4_1_8 4_2_8 4_3_8 4_4_8 4_5_8 4_1_9 4_2_9 4_3_9 4_4_9 3_1_0 3_2_0 3_0_1 3_1_1 3_2_1 3_3_1 3_0_2 3_1_2 3_2_2 3_3_2 3_0_3 3_1_3 3_2_3 3_3_3 3_0_4 3_1_4 3_2_4 2_0_0 2_1_0 2_0_1 2_1_1 2_0_2 2_1_2'.split(' '))},SEAS={t:'#2c68a6',g:'#2f90b0'};
 const LOOK={cards:['#d4124f','M7 4h10v16H7z'],hidden:['#6a2bd9','M12 3l2.6 5.9 6.4.6-4.8 4.2 1.4 6.3L12 16.7 6.4 20l1.4-6.3L3 9.5l6.4-.6z'],collect:['#e06000','M12 3l8 9-8 9-8-9z'],loot:['#17212b','M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3h-2V8a2 2 0 0 0-4 0v3z'],cars:['#0a5bc4','M4 17v-5l2-5h12l2 5v5h-3v2h-2v-2H9v2H7v-2z'],stunt:['#00795a','M3 19h18V6z'],fun:['#a0309c','M12 5a7 7 0 1 0 .01 0z'],shop:['#7d5300','M5 9h14l-1 11H6zM8 9V7a4 4 0 0 1 8 0v2h-2V7a2 2 0 0 0-4 0v2z'],food:['#b53a10','M6 4h12l-2 16H8z'],build:['#4c5964','M6 20V5h12v15h-4v-4h-4v4z'],town:['#0d2230','M12 3a6.5 6.5 0 0 0-6.5 6.5C5.5 14 12 21 12 21s6.5-7 6.5-11.5A6.5 6.5 0 0 0 12 3z']};
 const icon=g=>`<span class="dot" style="background:${LOOK[g][0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${LOOK[g][1]}"/></svg></span>`;
 LOOK.bike=['','M6 11a4 4 0 1 0 .01 0zM18 11a4 4 0 1 0 .01 0zM8 6h4l5 8h-2.6L12.500 11 9 14.500 7.500 13l3.500-3.500L10 8H8z'];LOOK.boat=['','M3 13h18l-3 6H6zM11 4l7 7.500h-7zM9.500 6v5.500H5.500z'];LOOK.air=['','M12 2.500l1.600 6.500 7.400 4v2l-7.400-2-.8 5 2.200 1.700V21L12 20l-3 1v-1.300L11.200 18l-.8-5L3 15v-2l7.400-4z'];
@@ -127,10 +158,10 @@ const TR={N:['No tracker','#1f8a4c'],S:['Standard','#b97a00'],A:['Advanced','#c8
 const VIC=c=>/Motorb|Quad|Bicyc/.test(c)?'bike':c==='Boats'?'boat':/Planes|Heli/.test(c)?'air':'cars';
 const colOf=p=>p.col||LOOK[p.g][0],pathOf=p=>PATH[p.ic||p.g];
 const vicon=m=>`<span class="dot" style="background:${TR[m.tr][1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${LOOK[m.ic][1]}"/></svg></span>`;
-let M=[],VP=[],vlist=null;
+let M=[],VP=[],vlist=null,me=null,shot=null,dest=null,trip=null,pick=null;
 
 /* ---------- map engine: world metres, x east, y north ---------- */
-const cv=$('map'),cx=cv.getContext('2d'),WX=-12288,WY=12288,WW=16384,WH=21504,SEA='#2c68a6';
+const cv=$('map'),cx=cv.getContext('2d'),WX=-12288,WY=12288,WW=16384,WH=21504;let look='t';
 let W=0,H=0,D=1,cam={x:-4200,y:600,s:.04},dirty=true,anim=null;
 const cache=new Map();
 const wide=()=>innerWidth>=820;
@@ -142,15 +173,15 @@ function tile(k){
   if(t){cache.delete(k);cache.set(k,t);return t.ok?t.im:null}
   t={im:new Image(),ok:false};cache.set(k,t);t.im.decoding='async';
   t.im.onload=()=>{t.ok=true;dirty=true};t.im.onerror=()=>{setTimeout(()=>cache.delete(k),4000)};
-  t.im.src='t/'+k+'.webp';
+  t.im.src=k+'.webp';
   const cap=wide()?26:14;
-  if(cache.size>cap)for(const q of cache.keys()){if(q!=='1_0_0'){cache.delete(q);if(cache.size<=cap)break}}
+  if(cache.size>cap)for(const q of cache.keys()){if(!q.endsWith('/1_0_0')){cache.delete(q);if(cache.size<=cap)break}}
   return null;
 }
 function level(z){
   const m=2048*2**(4-z);let all=true;
   const x0=Math.floor((cam.x-W/2/cam.s-WX)/m),x1=Math.floor((cam.x+W/2/cam.s-WX)/m),y0=Math.floor((WY-cam.y-H/2/cam.s)/m),y1=Math.floor((WY-cam.y+H/2/cam.s)/m);
-  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=z+'_'+x+'_'+y;if(!TILES.has(k))continue;const im=tile(k);if(!im){all=false;continue}
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=z+'_'+x+'_'+y;if(!TILES[look].has(k))continue;const im=tile(look+'/'+k);if(!im){all=false;continue}
     const l=sx(WX+x*m),t=sy(WY-y*m),r=sx(WX+(x+1)*m),b=sy(WY-(y+1)*m);cx.drawImage(im,l,t,r-l+.6,b-t+.6)}
   return all;
 }
@@ -159,7 +190,7 @@ const visible=p=>hits?hits.has(p):on.has(p.c);
 /* ---------- found list: private to the viewer, saved in the page's database, mirrored in the browser ---------- */
 let found=new Set(),hideF=false,route=null,GUIDE=[],pend={},col=null,ready=false,cloud=false,writing=false;
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
-found=new Set(ls('lf-found')||[]);pend=ls('lf-pend')||{};hideF=!!ls('lf-hide');
+found=new Set(ls('lf-found')||[]);look=ls('lf-look')==='g'?'g':'t';pend=ls('lf-pend')||{};hideF=!!ls('lf-hide');
 const catOf=k=>k.split(':')[0];
 function mark(k,v){v?found.add(k):found.delete(k);pend[k]=v;ls('lf-found',[...found]);ls('lf-pend',pend);dirty=true;flush()}
 async function flush(){
@@ -177,8 +208,8 @@ async function flush(){
     ready=true;cloud=true;dirty=true;flush();if(mode==='prog')progress()},()=>{cloud=false});
 }catch{}})();
 function draw(){
-  dirty=false;cx.setTransform(D,0,0,D,0,0);cx.fillStyle=SEA;cx.fillRect(0,0,W,H);cx.imageSmoothingQuality='high';
-  const b=tile('1_0_0');if(b)cx.drawImage(b,sx(WX),sy(WY),WW*cam.s,WH*cam.s);
+  dirty=false;cx.setTransform(D,0,0,D,0,0);cx.fillStyle=SEAS[look];cx.fillRect(0,0,W,H);cx.imageSmoothingQuality='high';
+  const b=tile(look+'/1_0_0');if(b)cx.drawImage(b,sx(WX),sy(WY),WW*cam.s,WH*cam.s);
   const z=Math.max(1,Math.min(4,Math.ceil(Math.log2(cam.s*Math.min(D,2))+3.75)));
   if(z>1){const missing=[...Array(z-1)].map((_,i)=>i+2).filter(q=>q<z);if(missing.length)level(missing[missing.length-1]);level(z)}
   const s=cam.s,r=s<.09?3.2:s<.2?5:s<.5?8:s<1.2?11:14,m=24;
@@ -191,6 +222,7 @@ function draw(){
     for(const[p,X,Y]of labels){const w=cx.measureText(p.n).width,a=[X+r+4,Y-8,X+r+6+w,Y+8];if(used.some(u=>a[0]<u[2]&&a[2]>u[0]&&a[1]<u[3]&&a[3]>u[1]))continue;used.push(a);
       cx.lineWidth=4;cx.strokeStyle='#fff';cx.strokeText(p.n,X+r+5,Y);cx.fillStyle='#0d2230';cx.fillText(p.n,X+r+5,Y)}}
   if(route)route.forEach((p,i)=>{const X=sx(p.x),Y=sy(p.y);cx.beginPath();cx.arc(X,Y,12,0,7);cx.fillStyle=LOOK.hidden[0];cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke();cx.fillStyle='#fff';cx.font='700 14px "Barlow Condensed",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(i+1,X,Y+.5);cx.textAlign='start'});
+  if(trip)drawTrip();
   if(me)drawMe();
   if(sel){const X=sx(sel.x),Y=sy(sel.y);cx.save();cx.translate(X,Y);cx.beginPath();cx.moveTo(0,0);cx.bezierCurveTo(-6,-14,-21,-20,-21,-36);cx.arc(0,-36,21,Math.PI,0);cx.bezierCurveTo(21,-20,6,-14,0,0);cx.shadowColor='#0007';cx.shadowBlur=8;cx.fillStyle=colOf(sel);cx.fill();cx.shadowBlur=0;cx.lineWidth=3;cx.strokeStyle='#fff';cx.stroke();cx.translate(-12,-49);cx.scale(1.05,1.05);cx.fillStyle='#fff';cx.fill(pathOf(sel));cx.restore()}
 }
@@ -225,7 +257,7 @@ const up=e=>{if(!pts.delete(e.pointerId)||pts.size)return;
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();anim=null;zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0022)),e.clientX,e.clientY)},{passive:false});
 cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(k){cam.x+=k[0]*80/cam.s;cam.y+=k[1]*80/cam.s;dirty=true;e.preventDefault()}else if(e.key==='+'||e.key==='=')zoomAt(1.5,W/2,H/2);else if(e.key==='-')zoomAt(1/1.5,W/2,H/2)});
-function tap(X,Y){if(mode!=='pin'&&mode!=='gd'&&mode!=='set'&&mode!=='me'&&!hits)back=null;let b=null,bd=24;for(const p of vlist||P)if(vlist||visible(p)){const d=Math.hypot(sx(p.x)-X,sy(p.y)-Y);if(d<bd){bd=d;b=p}}if(me&&Math.hypot(sx(me.x)-X,sy(me.y)-Y)<bd)meSheet();else if(b)open(b,false);else if(sel){sel=null;hide()}}
+function tap(X,Y){if(pick){const f=pick;pick=null;f({x:cam.x+(X-W/2)/cam.s,y:cam.y-(Y-H/2)/cam.s});return}if(mode!=='pin'&&mode!=='gd'&&mode!=='set'&&mode!=='me'&&!hits)back=null;let b=null,bd=24;for(const p of vlist||P)if(vlist||visible(p)){const d=Math.hypot(sx(p.x)-X,sy(p.y)-Y);if(d<bd){bd=d;b=p}}if(me&&Math.hypot(sx(me.x)-X,sy(me.y)-Y)<bd)meSheet();else if(b)open(b,false);else if(sel){sel=null;hide()}}
 $('zi').onclick=()=>fly2(1.9);$('zo').onclick=()=>fly2(1/1.9);$('zf').onclick=()=>{fly(-4000,900,minS()/.6)};
 function fly2(f){const i=inset();fly(cam.x-i.x/cam.s,cam.y+i.y/cam.s,cam.s*f)}
 
@@ -234,20 +266,66 @@ let mode='',back=null;
 function show(m,t,sub,html,small){mode=m;$('ttl').textContent=t;$('sub').textContent=sub;$('body').innerHTML=html;$('sheet').hidden=false;$('sheet').className=small?'fit':'';$('body').scrollTop=0;lift()}
 function hide(){mode='';$('sheet').hidden=true;dirty=true;setTimeout(lift);lift()}
 function lift(){$('bx').hidden=!(vlist||hits&&!$('q').value);document.documentElement.style.setProperty('--sh',$('sheet').hidden||wide()?'0px':$('sheet').offsetHeight+'px')}
-$('cls').onclick=()=>{sel=null;dirty=true;if(mode==='vm')return vehs();if(mode==='pin'&&back)return back();if(mode==='pin'&&hits&&$('q').value)results();else{if(!$('q').value)hits=null;route=null;back=null;vlist=null;if(mode==='res')clear();hide()}};
-const rowOf=(p,x='')=>p.mod?vrow(p):`<button class="row${found.has(p.key)?' done':''}" data-i="${p.i}">${p.m?vicon(p.m):icon(p.g)}<span><b>${esc(p.n)}</b><small>${esc(x||p.cn+(p.a?' · '+p.a:''))}</small></span></button>`;
+$('cls').onclick=()=>{pick=null;if(mode==='trip'||(mode==='ask'||mode==='wait')&&dest||mode==='pick'){const d=dest;trip=null;dest=null;dirty=true;if(d)return open(d,true)}sel=null;dirty=true;if(mode==='vm')return vehs();if(mode==='pin'&&back)return back();if(mode==='pin'&&hits&&$('q').value)results();else{if(!$('q').value)hits=null;route=null;back=null;vlist=null;if(mode==='res')clear();hide()}};
+/* ---------- photos ---------- */
+let PH={pins:{},models:{},spots:{},marks:[]};
+/* [file, caption] for anything on the map. near: also accept a picture of the building next to it */
+function photo(p,near){
+  if(!p)return null;
+  if(p.mod||p.m){const n=p.n,s=p.m&&PH.spots[p.key];if(s)return[s[0],p.m.st?'':'Seen at this spot'];const m=PH.models[n];return m?[m[0],m[1]===1?'The regular version':m[1]===2?'This model, customised':p.m?'What it looks like':'']:null}
+  if(p.g==='town'){let b=null,d=Math.min(p.r,900);for(const m of PH.marks){const q=Math.hypot(m[0]-p.x,m[1]-p.y);if(q<d){d=q;b=m}}return b?[b[3],b[2]]:null}
+  const q=PH.pins[p.key];return q&&q[0]&&(!q[2]||near)?[q[0],q[2]?'Next to it: '+q[2]:'']:null}
+const tip=p=>(p.m?PH.spots[p.key]:PH.pins[p.key])?.[1]||'';
+function hero(p){const f=photo(p,true);return f?`<button class="hero" data-ph="${esc(f[0])}" data-pt="${esc(p.n+(f[1]?'. '+f[1]:''))}" aria-label="Enlarge the photo of ${esc(p.n)}"><img src="p/${esc(f[0])}" alt="${esc(p.n)}">${f[1]?`<span class="cap">${esc(f[1])}</span>`:''}</button>`:''}
+function lead(p){const d=p.mod?vicon(p):p.m?vicon(p.m):icon(p.g),f=photo(p);return f?`<span class="th"><img src="p/${esc(f[0])}" alt="" loading="lazy" decoding="async">${d}</span>`:d}
+/* a photo that does not load leaves the plain icon behind */
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;const h=i.closest('.hero'),t=i.closest('.th');if(h){h.remove();lift()}else if(t)t.replaceWith(t.querySelector('.dot'))},true);
+document.addEventListener('click',e=>{const h=e.target.closest('[data-ph]');if(h){const b=$('big');b.querySelector('img').src='p/'+h.dataset.ph;b.querySelector('p').textContent=h.dataset.pt;b.showModal()}});
+$('big').onclick=()=>$('big').close();
+const rowOf=(p,x='')=>p.mod?vrow(p):`<button class="row${found.has(p.key)?' done':''}" data-i="${p.i}">${lead(p)}<span><b>${esc(p.n)}</b><small>${esc(x||p.cn+(p.a?' · '+p.a:''))}</small></span></button>`;
 $('body').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r){const k=r.dataset.i,z=+k.slice(1),p=k[0]==='t'?T[z]:k[0]==='m'?M[z]:k[0]==='v'?VP[z]:P[+k];open(p,true)}const q=e.target.closest('[data-gi]');if(q)guide(+q.dataset.gi);const c=e.target.closest('[data-set]');if(c)setView(+c.dataset.set)});
 const dir=(dx,dy)=>['east','north-east','north','north-west','west','south-west','south','south-east'][Math.round(Math.atan2(dy,dx)/(Math.PI/4)+8)%8];
 const dist=m=>m<950?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
 function where(p){let b=null,bd=1e9;for(const t of T){if(t.county)continue;const d=Math.hypot(t.x-p.x,t.y-p.y);if(d<bd){bd=d;b=t}}return b?(bd<120?'In the middle of '+b.n:dist(bd)+' '+dir(p.x-b.x,p.y-b.y)+' of central '+b.n):''}
+/* ---------- hints that work when the map is still locked: shape, coast, highways, landmarks ---------- */
+let rw=null,rn=0;const asks=new Map();
+function ask(q){if(!rw){rw=new Worker('route-worker.js');rw.onmessage=({data:d})=>{const f=asks.get(d.id);asks.delete(d.id);d.error?f?.[1](new Error(d.error)):f?.[0](d)};rw.onerror=e=>{e.preventDefault?.();rw=null;for(const f of asks.values())f[1](e);asks.clear()}}
+  return new Promise((a,b)=>{const id=++rn;asks.set(id,[a,b]);rw.postMessage({id,...q})})}
+function spotOn(p){const x=(p.x+9700)/12100,y=(9500-p.y)/17000,h=x<.2?'far left':x<.42?'left of the middle':x<.58?'centre':x<.8?'right of the middle':'far right',v=y<.12?'at the very top':y<.33?'in the upper part':y<.45?'a little above the middle':y<.56?'halfway down':y<.7?'a little below the middle':y<.88?'in the lower part':'at the very bottom';return h==='centre'?'In the centre, '+v:h.replace(/^./,c=>c.toUpperCase())+', '+v}
+/* tips say exactly where to look or how to get in, so they stay closed until asked for */
+const SPOIL=p=>/^(cards|hidden|collect|loot|cars|stunt|fun)$/.test(p.g)&&!/^(Approximate|Search area)/.test(p.note||'');
+const finder=p=>{const l=[SPOIL(p)&&!p.m?p.note:'',tip(p)].filter((t,i,a)=>t&&a.findIndex(u=>u&&norm(u).includes(norm(t)))===i);return`${l.length?`<details class="tip"><summary>Show the tip</summary>${l.map(t=>`<p>${esc(t)}</p>`).join('')}</details>`:''}<h3>How to find it</h3><p style="margin:4px 0 0">${esc(where(p))}</p><div class="maps"><figure><canvas id="m1" role="img" aria-label="Where it is on the whole map"></canvas><figcaption>Whole map, as it looks locked</figcaption></figure><figure><canvas id="m2" role="img" aria-label="The area around it on the game map"></canvas><figcaption>Same place, unlocked. ${look==='g'?'':'<button class="lk" id="lk">Use this look for the big map</button>'}</figcaption></figure></div><h3>If that part is still locked</h3><ul id="hl"><li>${esc(spotOn(p))} of the full map.</li></ul>`};
+const pic=src=>new Promise((a,b)=>{const i=new Image();i.onload=()=>a(i);i.onerror=b;i.src=src});
+let ways=null;
+function sized(c){const k=Math.min(2.5,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;c.width=w*k;c.height=h*k;const g=c.getContext('2d');g.scale(k,k);return[g,w,h]}
+const dotAt=(g,x,y,r)=>{g.beginPath();g.arc(x,y,r+3,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#d4124f';g.fill()};
+async function hints(p){
+  $('rte').onclick=()=>wayTo(p);const lk=$('lk');if(lk)lk.onclick=()=>{setLook('g');lk.remove()};
+  const here=()=>sel===p&&$('m1');
+  ask({facts:[p.x,p.y]}).then(f=>{if(!here())return;const o=[],h=f.highway,c=f.coast;
+    if(h&&h.d<2500)o.push(h.d<45?`Right by ${h.name?'highway '+h.name:'a highway'}. Highways stay visible as white lines on a locked map.`:`${dist(h.d)} ${dir(h.dx,h.dy)} of ${h.name?'highway '+h.name:'the nearest highway'}. Highways stay visible as white lines on a locked map.`);
+    if(c&&c.d<900)o.push(c.inland?`${dist(c.d)} from the water, which is to the ${dir(-c.dx,-c.dy)}.`:`In the water, ${dist(c.d)} ${dir(c.dx,c.dy)} of the shore.`);
+    if(f.road&&f.road.d>60)o.push(`Not on a road: the closest one is ${dist(f.road.d)} away.`);
+    $('hl').insertAdjacentHTML('beforeend',o.map(t=>`<li>${esc(t)}</li>`).join(''));
+    const m=PH.marks.map(m=>[m,Math.hypot(m[0]-p.x,m[1]-p.y)]).filter(q=>q[1]>25&&q[1]<1500&&q[0][2]!==p.n).sort((a,b)=>a[1]-b[1])[0];
+    if(m)$('hl').insertAdjacentHTML('afterend',`<button class="row" data-ph="${esc(m[0][3])}" data-pt="${esc(m[0][2])}"><span class="th"><img src="p/${esc(m[0][3])}" alt="" loading="lazy"></span><span><b>${esc(m[0][2])}</b><small>Find this building. The spot is ${dist(m[1])} ${dir(p.x-m[0][0],p.y-m[0][1])} of it.</small></span></button>`);lift()}).catch(e=>console.warn('Hints:',e));
+  try{const[im,w]=await Promise.all([pic('g/1_0_0.webp'),ways??=ask({ways:1}).then(d=>d.ways).catch(()=>{ways=null;return[]})]);if(!here())return;
+    let[g,cw,ch]=sized($('m1'));const k=Math.min(cw/12600,ch/17400),X=x=>cw/2+(x+3650)*k,Y=y=>ch/2-(y-1000)*k;
+    g.fillStyle='#17455c';g.fillRect(0,0,cw,ch);g.drawImage(im,X(WX),Y(WY),WW*k,WH*k);g.fillStyle='#04101fb8';g.fillRect(0,0,cw,ch);
+    g.beginPath();for(const l of w)for(let i=0;i<l.length;i+=2)g[i?'lineTo':'moveTo'](X(l[i]),Y(l[i+1]));g.strokeStyle='#fffc';g.lineWidth=1;g.stroke();dotAt(g,X(p.x),Y(p.y),5);
+    [g,cw,ch]=sized($('m2'));const s=cw/1500,z=3,m=4096,x0=p.x-750,y0=p.y+ch/2/s,D=(q,l,t,e)=>g.drawImage(q,(l-x0)*s,(y0-t)*s,e*s+.5,e*s+.5);g.fillStyle=SEAS.g;g.fillRect(0,0,cw,ch);
+    g.drawImage(im,(WX-x0)*s,(y0-WY)*s,WW*s,WH*s);dotAt(g,cw/2,ch/2,7);
+    const need=[];for(let x=Math.floor((x0-WX)/m);x<=Math.floor((x0+1500-WX)/m);x++)for(let y=Math.floor((WY-y0)/m);y<=Math.floor((WY-y0+ch/s)/m);y++)if(TILES.g.has(z+'_'+x+'_'+y))need.push(pic(`g/${z}_${x}_${y}.webp`).then(q=>[q,x,y]));
+    for(const[q,x,y]of await Promise.all(need))D(q,WX+x*m,WY-y*m,m);dotAt(g,cw/2,ch/2,7)}catch(e){console.warn('Small maps:',e)}}
+function setLook(v){look=v;ls('lf-look',v);dirty=true}
 function open(p,move){
-  sel=p;$('q').blur();
+  sel=p;trip=null;dest=null;pick=null;$('q').blur();
   if(p.g==='town')return town(p,move);if(p.mod)return vmodel(p);if(p.m)return vspot(p,move);
   const near=P.filter(q=>q!==p&&q.g!=='build'&&Math.abs(q.x-p.x)<260&&Math.abs(q.y-p.y)<260).map(q=>[q,Math.hypot(q.x-p.x,q.y-p.y)]).sort((a,b)=>a[1]-b[1]).slice(0,8);
   const yt='https://www.youtube.com/results?search_query='+encodeURIComponent('GTA 6 '+p.n+' '+(p.g==='cards'?'card ':'')+p.a.split(',')[0]+' location');
-  show('pin',p.n,p.cn+(p.a?' · '+p.a:''),`${p.note?`<p class="note">${esc(p.note)}</p>`:''}<p style="margin:4px 0 8px">${esc(where(p))}</p><div class="act">${p.g==='build'?'':`<button class="btn" id="fnd"></button>`}<button class="btn two" id="go">Zoom in</button><a class="btn two" href="${esc(yt)}" target="_blank" rel="noopener">Find a video</a></div>${p.gi!==undefined?`<button class="row" data-gi="${p.gi}">${icon('hidden')}<span><b>How to do it: ${esc(GUIDE[p.gi].t)}</b><small>Step by step, with spoilers</small></span></button>`:''}${near.length?'<h3>Close by</h3>'+near.map(([q,d])=>rowOf(q,q.cn+' · '+dist(d)+' '+dir(q.x-p.x,q.y-p.y))).join(''):''}`,true);
-  const fb=$('fnd');if(fb){const L=()=>{const f=found.has(p.key);fb.textContent=f?'Found. Undo':'Mark as found';fb.className=f?'btn two':'btn'};L();fb.onclick=()=>{mark(p.key,!found.has(p.key));L()}}
-  $('go').onclick=()=>fly(p.x,p.y,Math.max(2.2,cam.s*1.6));
+  show('pin',p.n,p.cn+(p.a?' · '+p.a:''),`${hero(p)}${p.note&&!SPOIL(p)?`<p class="note">${esc(p.note)}</p>`:''}<div class="act"><button class="btn" id="rte">Route on my map photo</button>${p.g==='build'?'':`<button class="btn two" id="fnd"></button>`}<button class="btn two" id="go">Zoom in</button><a class="btn two" href="${esc(yt)}" target="_blank" rel="noopener">Find a video</a></div>${finder(p)}${p.gi!==undefined?`<button class="row" data-gi="${p.gi}">${icon('hidden')}<span><b>How to do it: ${esc(GUIDE[p.gi].t)}</b><small>Step by step, with spoilers</small></span></button>`:''}${near.length?'<h3>Close by</h3>'+near.map(([q,d])=>rowOf(q,q.cn+' · '+dist(d)+' '+dir(q.x-p.x,q.y-p.y))).join(''):''}`,true);
+  const fb=$('fnd');if(fb){const L=()=>{const f=found.has(p.key);fb.textContent=f?'Found. Undo':'Mark as found';};L();fb.onclick=()=>{mark(p.key,!found.has(p.key));L()}}
+  hints(p);$('go').onclick=()=>fly(p.x,p.y,Math.max(2.2,cam.s*1.6));
   if(move)fly(p.x,p.y,Math.max(1.1,Math.min(cam.s,3)));else{const X=sx(p.x),Y=sy(p.y),sh=$('sheet').offsetHeight;if(!wide()&&Y>H-sh-20||Y<150||wide()&&X<430)fly(p.x,p.y,cam.s)}
   dirty=true;
 }
@@ -255,7 +333,7 @@ function town(t,move){
   const R=t.r,inn=P.filter(p=>p.g!=='build'&&Math.hypot(p.x-t.x,p.y-t.y)<R),by=g=>inn.filter(p=>p.g===g);
   const part=(g,h)=>{const l=by(g);return l.length?`<h3>${h} (${l.length})</h3>`+l.map(p=>rowOf(p,p.cn)).join(''):''};
   const c=by('cards').length,s=by('hidden').length;
-  show('town',t.n,c||s?`${c} card${c===1?'':'s'} and ${s} secret${s===1?'':'s'} around here`:'Nothing hidden is listed right here',part('cards','Cards')+part('hidden','Secrets')+part('collect','Other collectibles')||'<p>Zoom out to see what is nearby.</p>');
+  show('town',t.n,c||s?`${c} card${c===1?'':'s'} and ${s} secret${s===1?'':'s'} around here`:'Nothing hidden is listed right here',hero(t)+part('cards','Cards')+part('hidden','Secrets')+part('collect','Other collectibles')||'<p>Zoom out to see what is nearby.</p>');
   if(move)fly(t.x,t.y,Math.min(.9,(wide()?560:330)/R/1.6));dirty=true;
 }
 
@@ -282,7 +360,7 @@ function results(){back=null;route=null;vlist=null;
   show('res',list.length===1?'1 match':list.length+' matches',loose?'No exact match, so these are the closest names':'Tap one to jump to it',(hits.size>1?`<div class="act"><button class="btn" id="allp">See all ${hits.size} on the map</button></div>`:'')+list.slice(0,cap).map(p=>rowOf(p)).join('')+(list.length>cap?`<p class="sub" style="color:var(--dim)">Showing the first ${cap}. Add a town or set name to narrow it.</p>`:''));
   if($('allp'))$('allp').onclick=()=>{const l=[...hits];hide();fit(l)};
 }
-function clear(){back=null;route=null;vlist=null;$('q').value='';hits=null;$('clr').hidden=true;dirty=true}
+function clear(){back=null;route=null;trip=null;pick=null;vlist=null;$('q').value='';hits=null;$('clr').hidden=true;dirty=true}
 $('q').addEventListener('input',()=>{clearTimeout(tick);tick=setTimeout(results,110)});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(tick);results();if(last.length)open(last[0],true)}else if(e.key==='Escape'){clear();hide()}});
 $('q').addEventListener('focus',()=>{if($('q').value&&mode!=='res')results()});
@@ -293,11 +371,11 @@ const save=()=>{try{localStorage.setItem('lf-on',JSON.stringify([...on].map(i=>M
 function chips(){$('chips').innerHTML=META.groups.map(([g,n])=>{const c=META.cats.map((c,i)=>i).filter(i=>META.cats[i][2]===g),k=c.some(i=>on.has(i));return`<button class="chip" data-g="${g}" aria-pressed="${k}">${icon(g)}${esc(n)}</button>`}).join('')}
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;if(hits){clear();sel=null;hide()}const c=META.cats.map((c,i)=>i).filter(i=>META.cats[i][2]===b.dataset.g),k=c.some(i=>on.has(i));c.forEach(i=>k?on.delete(i):on.add(i));b.setAttribute('aria-pressed',!k);save();dirty=true;if(mode==='lay')layers()});
 function layers(){const st=mode==='lay'?$('body').scrollTop:0;
-  show('lay','What to show',on.size+' of '+META.cats.length+' pin types are on',META.groups.map(([g,n])=>{const c=META.cats.map((c,i)=>[c,i]).filter(q=>q[0][2]===g),k=c.some(q=>on.has(q[1]));return`<div class="gh">${icon(g)}<h3>${esc(n)}</h3><button data-ga="${g}">${k?'Hide all':'Show all'}</button></div>`+c.map(([q,i])=>`<label class="cat"><input type="checkbox" id="cat-${q[0]}" data-c="${i}" ${on.has(i)?'checked':''}><span>${esc(q[1])}</span><em>${q[3]}</em></label>`).join('')}).join(''));$('body').scrollTop=st}
+  show('lay','What to show',on.size+' of '+META.cats.length+' pin types are on',`<h3>Map style</h3><div class="pick"><button data-look="t" aria-pressed="${look==='t'}">Drawn map</button><button data-look="g" aria-pressed="${look==='g'}">Like in the game</button></div>`+META.groups.map(([g,n])=>{const c=META.cats.map((c,i)=>[c,i]).filter(q=>q[0][2]===g),k=c.some(q=>on.has(q[1]));return`<div class="gh">${icon(g)}<h3>${esc(n)}</h3><button data-ga="${g}">${k?'Hide all':'Show all'}</button></div>`+c.map(([q,i])=>`<label class="cat"><input type="checkbox" id="cat-${q[0]}" data-c="${i}" ${on.has(i)?'checked':''}><span>${esc(q[1])}</span><em>${q[3]}</em></label>`).join('')}).join(''));$('body').scrollTop=st}
 $('lay').onclick=()=>{if(mode==='lay')return hide();clear();sel=null;layers()};
 $('body').addEventListener('change',e=>{const c=e.target.dataset.c;if(c===undefined)return;e.target.checked?on.add(+c):on.delete(+c);save();chips();$('sub').textContent=on.size+' of '+META.cats.length+' pin types are on';dirty=true});
-$('body').addEventListener('click',e=>{const b=e.target.closest('[data-ga]');if(!b)return;const c=META.cats.map((c,i)=>i).filter(i=>META.cats[i][2]===b.dataset.ga),k=c.some(i=>on.has(i));c.forEach(i=>k?on.delete(i):on.add(i));save();chips();layers();dirty=true});
-$('cred').onclick=()=>{clear();sel=null;show('src','About this map','Unofficial fan project, not affiliated with Rockstar Games or Take-Two',`<p>The base map was drawn by the community, so a few streets and buildings differ from the map in the game. Pin positions use the game's own coordinates.</p><p>Base map: GTA VI Map Tiles, the YANIS v18 community map, by <a href="https://map.gtadb.org">GTADB.org and contributors</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: re-cut, compressed, side legend removed.</p><p>Buildings: GTA VI Landmarks Data, map.gtadb.org, CC BY 4.0.</p><p>Collectible positions: <a href="https://jeanropke.github.io/GTAVIMap/">GTAVIMap by jeanropke</a>.</p><p>Stores, notes and sorting: <a href="https://gta6help.com/map/data/">GTA6Help</a>, CC BY 4.0. Changes: regrouped, unnamed buildings left out, area names tidied.</p><p>Secret steps were put together from published guides by <a href="https://sixshore.com/gta-6/guides/easter-eggs/">SixShore</a>, <a href="https://www.strategyguides.app/guides/gta-6/gta-6-easter-eggs-secrets">Strategy Guides</a>, <a href="https://rarethief.com/gta-vi-skyline-gt-r-r33-location-annis-pixel-elegy/">Rare Thief</a> and <a href="https://grandtheft.fyi/gta-6-collectibles-guide/">grandtheft.fyi</a>. Some details are still disputed between guides.</p><p>Vehicle, weapon and loot box positions: GTAVIMap. Speed and other ratings: <a href="https://meowdb.com/gta6/best-cars">MeowDB</a>. Trackers and fees: <a href="https://gtacarclub.app/cars-with-advanced-trackers">GTA Car Club</a>, <a href="https://conquestcapped.com/guides/gta-6/fastest-cars/">ConquestCapped</a> and <a href="https://howtovideogame.com/gta-6-standard-tracker-cars/">How To Video Game</a>.</p>`)};
+$('body').addEventListener('click',e=>{const l=e.target.closest('[data-look]');if(l){setLook(l.dataset.look);layers();return}const b=e.target.closest('[data-ga]');if(!b)return;const c=META.cats.map((c,i)=>i).filter(i=>META.cats[i][2]===b.dataset.ga),k=c.some(i=>on.has(i));c.forEach(i=>k?on.delete(i):on.add(i));save();chips();layers();dirty=true});
+$('cred').onclick=()=>{clear();sel=null;show('src','About this map','Unofficial fan project, not affiliated with Rockstar Games or Take-Two',`<p>The base map was drawn by the community, so a few streets and buildings differ from the map in the game. Pin positions use the game's own coordinates.</p><p>Base map: GTA VI Map Tiles, the YANIS v18 community map, by <a href="https://map.gtadb.org">GTADB.org and contributors</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: re-cut, compressed, side legend removed.</p><p>Buildings: GTA VI Landmarks Data, map.gtadb.org, CC BY 4.0.</p><p>In-game map look: GTA VI Map Tiles by GTADB.org, CC BY 4.0. Changes: joined, re-cut, compressed.</p><p>Roads, coast, finder's notes and the match between photos and places: <a href="https://github.com/M2AF/Leonida-Map">Open GTA 6 Map</a> (fbritoferreira and contributors), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: roads joined into a network, notes shortened.</p><p>Photos are pictures of the released game, taken by players and collected by Open GTA 6 Map and GTADB.org. The game and everything shown in it belong to Rockstar Games and Take-Two.</p><p>Collectible positions: <a href="https://jeanropke.github.io/GTAVIMap/">GTAVIMap by jeanropke</a>.</p><p>Stores, notes and sorting: <a href="https://gta6help.com/map/data/">GTA6Help</a>, CC BY 4.0. Changes: regrouped, unnamed buildings left out, area names tidied.</p><p>Secret steps were put together from published guides by <a href="https://sixshore.com/gta-6/guides/easter-eggs/">SixShore</a>, <a href="https://www.strategyguides.app/guides/gta-6/gta-6-easter-eggs-secrets">Strategy Guides</a>, <a href="https://rarethief.com/gta-vi-skyline-gt-r-r33-location-annis-pixel-elegy/">Rare Thief</a> and <a href="https://grandtheft.fyi/gta-6-collectibles-guide/">grandtheft.fyi</a>. Some details are still disputed between guides.</p><p>Vehicle, weapon and loot box positions: GTAVIMap. Speed and other ratings: <a href="https://meowdb.com/gta6/best-cars">MeowDB</a>. Trackers and fees: <a href="https://gtacarclub.app/cars-with-advanced-trackers">GTA Car Club</a>, <a href="https://conquestcapped.com/guides/gta-6/fastest-cars/">ConquestCapped</a> and <a href="https://howtovideogame.com/gta-6-standard-tracker-cars/">How To Video Game</a>.</p>`)};
 
 /* ---------- vehicle finder ---------- */
 const TYPES=['Supercars','Sports cars','Muscle cars','Sedans','Coupes & compacts','SUVs','Pickups','Off-road','Luxury','Electric','Classics','Vans','Motorbikes','Quad bikes','Bicycles & scooters','Boats','Planes','Helicopters','Trucks & buses','Police & military','Work vehicles'];
@@ -308,7 +386,7 @@ function vmatch(){const f=VF,l=M.filter(m=>(!f.ty.length||f.ty.includes(m.cn))&&
   const k=f.sort;return l.sort((a,b)=>k==='az'?a.n.localeCompare(b.n):k==='cnt'?b.pts.length-a.pts.length:k==='reg'?(a.reg??1e9)-(b.reg??1e9):(b[k]??-1)-(a[k]??-1)||a.n.localeCompare(b.n))}
 const spdT=m=>m.spd==null?'':'speed '+(m.est?'about ':'')+m.spd.toFixed(1);
 function vrow(m,rank){const k=VF.sort,ex=k==='off'&&m.off?'off-road '+m.off:k==='acc'&&m.acc?'acceleration '+m.acc:k==='han'&&m.han?'handling '+m.han:k==='reg'&&m.reg?'$'+m.reg.toLocaleString('en-US'):spdT(m);
-  return`<button class="row" data-i="${m.i}">${vicon(m)}<span><b>${rank?rank+'. ':''}${esc(m.n)}</b><small>${esc([m.cn,ex,m.tr==='N'?'no tracker':m.tr==='?'?'':m.tr==='V'?'tracker varies':TR[m.tr][0].toLowerCase()+(m.tr==='M'?'':' tracker')].filter(Boolean).join(' · '))}</small></span><u>${m.pts.length} spot${m.pts.length===1?'':'s'}</u></button>`}
+  return`<button class="row" data-i="${m.i}">${lead(m)}<span><b>${rank?rank+'. ':''}${esc(m.n)}</b><small>${esc([m.cn,ex,m.tr==='N'?'no tracker':m.tr==='?'?'':m.tr==='V'?'tracker varies':TR[m.tr][0].toLowerCase()+(m.tr==='M'?'':' tracker')].filter(Boolean).join(' · '))}</small></span><u>${m.pts.length} spot${m.pts.length===1?'':'s'}</u></button>`}
 function vehs(keep){const top=keep?$('body').scrollTop:0,l=vmatch(),n=l.reduce((a,m)=>a+m.pts.length,0);if(!keep){$('q').value='';$('clr').hidden=true;hits=null}back=null;route=null;sel=null;vlist=l.flatMap(m=>m.pts);dirty=true;ls('lf-veh',VF);
   const pk=(a,k,f)=>a.map(v=>`<button data-f="${k}" data-v="${esc(v)}" aria-pressed="${VF[k].includes(v)}">${f(v)}</button>`).join('');
   show('veh','Find a vehicle',`${l.length} models, ${n.toLocaleString('en-US')} spots on the map`,`<div class="pre">${PRE.map((q,i)=>`<button data-pre="${i}">${q[0]}</button>`).join('')}</div>
@@ -327,22 +405,23 @@ const NOTE=[,"Randy's Wish List car",'Moses wants this one','Approximate positio
 function vmodel(m){sel=null;hits=null;route=null;vlist=m.pts;dirty=true;back=()=>vmodel(m);
   const bar=(t,v,x)=>v==null?'':`<div class="st"><span>${t}</span><div class="bar"><i style="width:${Math.min(100,v/x*100)}%"></i></div><b>${x>10?v:v.toFixed(1)}</b></div>`;
   const by=new Map();m.pts.forEach(p=>by.set(p.a,[...(by.get(p.a)||[]),p]));const gr=[...by].sort((a,b)=>b[1].length-a[1].length);
-  show('vm',m.n,m.cn+(m.st?' · One-off special':''),`${bar('Speed',m.spd,10)}${bar('Acceleration',m.acc,10)}${bar('Handling',m.han,10)}${bar('Off-road',m.off,800)}${m.est?'<p class="sub">Ratings are for the regular version. This one is usually a little faster.</p>':''}
+  show('vm',m.n,m.cn+(m.st?' · One-off special':''),`${hero(m)}${bar('Speed',m.spd,10)}${bar('Acceleration',m.acc,10)}${bar('Handling',m.han,10)}${bar('Off-road',m.off,800)}${m.est?'<p class="sub">Ratings are for the regular version. This one is usually a little faster.</p>':''}
   <p class="note"><b style="color:inherit">${TR[m.tr][0]}${m.tr==='A'||m.tr==='S'?' tracker':''}.</b> ${esc(TRX[m.tr].replace(/^[^.]*tracker\. /,''))}${m.reg?' Costs about $'+m.reg.toLocaleString('en-US')+' to register.':''}</p>
-  <h3>${m.pts.length===1?'Where it is':m.pts.length+' places it can be'}</h3>${m.st?'':'<p class="sub" style="margin:0 0 6px">Regular models are not always there. Come back later or try the next spot.</p>'}${gr.slice(0,40).map(([a,l])=>l.slice(0,l.length>6&&gr.length>3?2:6).map(p=>`<button class="row${found.has(p.key)?' done':''}" data-i="${p.i}">${vicon(m)}<span><b>${esc(p.a)}</b><small>${esc((NOTE[p.f]?NOTE[p.f]+' · ':'')+where(p))}</small></span></button>`).join('')).join('')}`);
-  fit(m.pts)}
+  <h3>${m.pts.length===1?'Where it is':m.pts.length+' places it can be'}</h3>${m.pts.length===1?'<div class="act"><button class="btn" id="rt1">Route on my map photo</button></div>':''}${m.st?'':'<p class="sub" style="margin:0 0 6px">Regular models are not always there. Come back later or try the next spot.</p>'}${gr.slice(0,40).map(([a,l])=>l.slice(0,l.length>6&&gr.length>3?2:6).map(p=>`<button class="row${found.has(p.key)?' done':''}" data-i="${p.i}">${PH.spots[p.key]?lead(p):vicon(m)}<span><b>${esc(p.a)}</b><small>${esc((NOTE[p.f]?NOTE[p.f]+' · ':'')+where(p))}</small></span></button>`).join('')).join('')}`);
+  if($('rt1'))$('rt1').onclick=()=>wayTo(m.pts[0]);fit(m.pts)}
 function vspot(p,move){const m=p.m,yt='https://www.youtube.com/results?search_query='+encodeURIComponent('GTA 6 '+m.n+' location '+p.a.split(',')[0]);
-  show('pin',m.n,p.a,`${p.f?`<p class="note">${NOTE[p.f]}</p>`:''}<p style="margin:4px 0 8px">${esc(where(p))}. ${esc([spdT(m),m.tr==='N'?'no tracker':TR[m.tr][0].toLowerCase()+(m.tr==='A'||m.tr==='S'?' tracker':'')].filter(Boolean).join(', '))}.</p><div class="act"><button class="btn" id="fnd"></button><button class="btn two" id="go">Zoom in</button><a class="btn two" href="${esc(yt)}" target="_blank" rel="noopener">Find a video</a></div><button class="row" data-i="${m.i}">${vicon(m)}<span><b>All spots and ratings</b><small>${m.pts.length} spot${m.pts.length===1?'':'s'} for this vehicle</small></span></button>`,true);
-  const L=()=>{const f=found.has(p.key);$('fnd').textContent=f?'Found. Undo':'Mark as found';$('fnd').className=f?'btn two':'btn'};L();$('fnd').onclick=()=>{mark(p.key,!found.has(p.key));L()};
-  $('go').onclick=()=>fly(p.x,p.y,Math.max(2.4,cam.s*1.6));if(!vlist)vlist=m.pts;back??=()=>vehs();
+  show('pin',m.n,p.a,`${hero(p)}${p.f?`<p class="note">${NOTE[p.f]}</p>`:''}<p style="margin:4px 0 8px">${esc([spdT(m),m.tr==='N'?'no tracker':TR[m.tr][0].toLowerCase()+(m.tr==='A'||m.tr==='S'?' tracker':'')].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase()))}.</p><div class="act"><button class="btn" id="rte">Route on my map photo</button><button class="btn two" id="fnd"></button><button class="btn two" id="go">Zoom in</button><a class="btn two" href="${esc(yt)}" target="_blank" rel="noopener">Find a video</a></div>${finder(p)}<button class="row" data-i="${m.i}">${lead(m)}<span><b>All spots and ratings</b><small>${m.pts.length} spot${m.pts.length===1?'':'s'} for this vehicle</small></span></button>`,true);
+  const L=()=>{const f=found.has(p.key);$('fnd').textContent=f?'Found. Undo':'Mark as found'};L();$('fnd').onclick=()=>{mark(p.key,!found.has(p.key));L()};
+  hints(p);$('go').onclick=()=>fly(p.x,p.y,Math.max(2.4,cam.s*1.6));if(!vlist)vlist=m.pts;back??=()=>vehs();
   if(move)fly(p.x,p.y,Math.max(1.3,Math.min(cam.s,3)));else{const Y=sy(p.y),X=sx(p.x);if(!wide()&&Y>H-$('sheet').offsetHeight-20||Y<150||wide()&&X<430)fly(p.x,p.y,cam.s)}dirty=true}
 $('bx').onclick=()=>{clear();sel=null;hide()};
 $('bv').onclick=()=>{if(M.length)vehs()};
 
 /* ---------- secrets guide and progress ---------- */
-function guides(){clear();sel=null;dirty=true;show('guide','Secrets guide','Each one opens its steps, so expect spoilers',GUIDE.map((g,i)=>{const d=g.pins.every(p=>found.has(p.key));return`<button class="row${d?' done':''}" data-gi="${i}">${icon('hidden')}<span><b>${esc(g.t)}</b><small>${esc(g.w)} · ${esc(g.r)}</small></span></button>`}).join(''))}
+function guides(){clear();sel=null;dirty=true;show('guide','Secrets guide','Each one opens its steps, so expect spoilers',GUIDE.map((g,i)=>{const d=g.pins.every(p=>found.has(p.key));return`<button class="row${d?' done':''}" data-gi="${i}">${lead(g.pins.find(p=>photo(p))||{g:'hidden'})}<span><b>${esc(g.t)}</b><small>${esc(g.w)} · ${esc(g.r)}</small></span></button>`}).join(''))}
 function guide(i){const g=GUIDE[i];if($('q').value)$('q').value='';$('clr').hidden=true;sel=null;hits=new Set(g.pins);route=g.o?g.pins:null;back=()=>guide(i);
-  show('gd',g.t,g.w,`<p class="kv"><b>You get:</b> ${esc(g.r)}</p><ol>${g.h.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="act"><button class="btn two" id="allg">All secrets</button></div><h3>${g.o?'Stops, in order':'On the map'}</h3>${g.pins.map((p,j)=>rowOf(p,(g.o?'Stop '+(j+1)+' · ':'')+p.a+(p.note?' · '+p.note:''))).join('')}`);
+  const pics=[...new Map(g.pins.map(p=>[photo(p,true)?.[0],p])).entries()].filter(e=>e[0]).map(e=>hero(e[1]));
+  show('gd',g.t,g.w,`${pics.length>1?`<div class="strip">${pics.join('')}</div>`:pics.join('')}<p class="kv"><b>You get:</b> ${esc(g.r)}</p><ol>${g.h.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="act"><button class="btn two" id="allg">All secrets</button></div><h3>${g.o?'Stops, in order':'On the map'}</h3>${g.pins.map((p,j)=>rowOf(p,(g.o?'Stop '+(j+1)+' · ':'')+p.a+(p.note?' · '+p.note:''))).join('')}`);
   $('allg').onclick=guides;$('cls').focus?.({preventScroll:true});fit(g.pins)}
 const uniq=l=>{const a=new Map();l.forEach(p=>a.set(p.n,(a.get(p.n)||found.has(p.key))));return[[...a.values()].filter(Boolean).length,a.size]};
 const NEED={'underwater':33,'waink-scans':100,'cocaine-flamingos':100,'kenton-treasures':5};
@@ -360,22 +439,22 @@ $('bg').onclick=()=>{if(META)guides()};$('bp').onclick=()=>{if(META){clear();sel
 
 /* ---------- where am I: match a photo of the game map, all on this device ---------- */
 const PX=1280,TIPS='<h3>For a good match</h3><ul><li>Open the full map in the pause menu, not the small round one.</li><li>Fill the photo with the map and hold the phone straight.</li><li>Zoom the game map out a little, so roads and coast show.</li><li>Avoid reflections and glare on the screen.</li></ul><p>Areas you have not opened yet are fine, as long as some of the map shows.</p>';
-let me=null,shot=null,job=0,wk=null;
+let job=0,wk=null;
 const SAFE='<p class="sub">Your photo stays on this device. It is never uploaded.</p>';
-function askPhoto(t='Where am I?',sub='Works from a photo of the game map',x=''){clear();sel=null;show('ask',t,sub,`${x}<div class="act"><button class="btn" id="pk">Take or choose a photo</button></div>${SAFE}${TIPS}`);$('pk').onclick=()=>$('ph').click()}
+function askPhoto(t,sub,x=''){clear();sel=null;t??=dest?'Route to '+dest.n:'Where am I?';sub??=dest?'Drawn on a photo of your own game map':'Works from a photo of the game map';show('ask',t,sub,`${x}<div class="act"><button class="btn" id="pk">Take or choose a photo</button>${dest?'<button class="btn two" id="np">No photo, use this map</button>':''}</div>${SAFE}${TIPS}`);$('pk').onclick=()=>$('ph').click();if(dest)$('np').onclick=noPhoto}
 function worker(){if(wk)return wk;wk=new Worker('locate-worker.js');
   wk.onmessage=({data:d})=>{if(d.id!==job||mode!=='wait')return;
     if(d.progress!==undefined){$('wt').textContent='Comparing with the map';$('wb').style.width=Math.round(d.progress*100)+'%';return}
     if(d.error)return broken(d.error);
     if(!d.ok)return askPhoto('I could not find that spot','No match I can trust, so no guess. Another photo often works');
-    shot.H=d.H;const o=[[0,0],[shot.w,0],[shot.w,shot.h],[0,shot.h]].map(q=>place(...q));me={...place(shot.w/2,shot.h/2),px:shot.w/2,py:shot.h/2,area:o,sure:false};meSheet(true)};
+    shot.H=d.H;const o=[[0,0],[shot.w,0],[shot.w,shot.h],[0,shot.h]].map(q=>place(...q));me={...place(shot.w/2,shot.h/2),px:shot.w/2,py:shot.h/2,area:o,sure:false};if(dest){hide();viewer()}else meSheet(true)};
   wk.onerror=e=>{e.preventDefault?.();wk=null;if(mode==='wait')broken(e.message)};return wk}
 function broken(e){console.warn('Photo search:',e);askPhoto('The photo search did not start','Check your connection and try again','<p class="note">If it keeps failing, update your browser. iPhones need iOS 16.4 or later.</p>')}
 /* photo pixel to world metres */
 function place(x,y){const h=shot.H,z=h[6]*x+h[7]*y+h[8];return{x:(h[0]*x+h[1]*y+h[2])/z+WX,y:WY-(h[3]*x+h[4]*y+h[5])/z}}
-$('ph').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const id=++job;me=null;shot=null;clear();sel=null;
+$('ph').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const id=++job;$('rv').hidden=true;me=null;shot=null;clear();sel=null;
   show('wait','Looking for your photo','This takes a few seconds',`<p id="wt" style="margin:4px 0 8px">Loading the photo search, 4 MB the first time</p><div class="bar" style="margin-bottom:14px"><i id="wb" style="width:3%"></i></div>${SAFE}`,true);
-  let c,x;try{const b=await createImageBitmap(f),k=Math.min(1,PX/Math.max(b.width,b.height));c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);b.close()}
+  let c,x;try{const b=await createImageBitmap(f),k=Math.min(3,PX/Math.max(b.width,b.height));c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);b.close()}
   catch{if(id===job&&mode==='wait')askPhoto('That file did not open','Choose a photo or a screenshot');return}
   if(id!==job||mode!=='wait')return;shot={c,w:c.width,h:c.height};
   try{const d=x.getImageData(0,0,c.width,c.height).data.buffer;worker().postMessage({id,rgba:d,w:c.width,h:c.height},[d])}catch(err){broken(err)}};
@@ -403,7 +482,84 @@ function drawMe(){const X=sx(me.x),Y=sy(me.y);
   cx.beginPath();me.area.forEach((p,i)=>cx[i?'lineTo':'moveTo'](sx(p.x),sy(p.y)));cx.closePath();cx.lineJoin='round';cx.lineWidth=5;cx.strokeStyle='#fff';cx.stroke();cx.lineWidth=2.5;cx.strokeStyle='#0d2230';cx.stroke();
   for(const[r,c]of[[15,'#0d2230'],[13,'#fff'],[8,'#0d2230']]){cx.beginPath();cx.arc(X,Y,r,0,7);cx.fillStyle=c;cx.fill()}
   const t=me.sure?'You are here':'Middle of your photo';cx.font='700 17px "Barlow Condensed",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.lineWidth=5;cx.strokeStyle='#fff';cx.strokeText(t,X,Y+27);cx.fillStyle='#0d2230';cx.fillText(t,X,Y+27);cx.textAlign='start'}
-$('bw').onclick=()=>{if(META)me?meSheet():askPhoto()};
+$('bw').onclick=()=>{dest=null;if(META)me?meSheet():askPhoto()};
+
+/* ---------- route: on the player's own photo, or on this map ---------- */
+const ARR=(d,l)=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg><span style="position:absolute;clip-path:inset(50%)">${l}</span>`;
+function wayTo(p){if(me&&shot?.H){dest=p;trip=null;hide();viewer();return}dest=p;askPhoto()}
+function noPhoto(){const d=dest;clear();vlist=null;hits=new Set(d.m?[]:[d]);sel=d;show('pick','Where are you?','Tap your position on the map','<p style="margin:4px 0">Drag and zoom the map first if you need to. The route starts where you tap.</p>',true);if(me?.sure)fly(me.x,me.y,.5);else fly(d.x,d.y,.16);pick=q=>go(q)}
+/* works out the route, then shows it on this map */
+async function go(from){const d=dest;try{const t=await ask({route:[[from.x,from.y],[d.x,d.y]]});if(dest!==d)return;trip={...t,from,to:d,i:-1};onMap()}catch(e){console.warn('Route:',e);show('trip','The route did not load','Check your connection and try again','',true)}}
+const total=()=>(trip.road?'About ':'')+dist(trip.metres)+(trip.road?` by road, ${trip.steps.length} steps`:' in a straight line, no road goes there');
+function stepBar(){const i=trip.i,n=trip.steps.length,s=trip.steps[i];return`<div class="step"><button id="s0" ${i<0?'disabled':''}>${ARR('M15 5l-7 7 7 7','Previous step')}</button><div aria-live="polite"><b>${i<0?'Ready to go':esc(s.t)}</b><small>${i<0?total():`${i+1} of ${n}${s.d>=10?' · for '+dist(s.d):''}`}</small></div><button id="s1" ${i>=n-1?'disabled':''}>${ARR('M9 5l7 7-7 7','Next step')}</button></div>`}
+function onMap(){const d=dest,t=trip;clear();trip=t;dest=d;sel=d;hits=new Set(d.m?[]:[d]);dirty=true;
+  const put=()=>{show('trip','To '+d.n,'Our roads are close to the game, but its own GPS may turn elsewhere',`${stepBar()}<div class="act" style="margin-top:12px">${shot?.H?'<button class="btn" id="tp">Show on my photo</button>':'<button class="btn" id="tq">Use a photo of my map</button>'}<button class="btn two" id="tn">New start</button></div><details><summary>All steps</summary>${trip.steps.map((s,i)=>`<button class="row" data-st="${i}"><span><b>${esc(s.t)}</b></span><u>${s.d>=10?dist(s.d):''}</u></button>`).join('')}</details>`,true);
+    const mv=i=>{trip.i=i;put();const s=trip.steps[i];s?fly(s.x,s.y,1.1):fit(trip.path.map(q=>({x:q[0],y:q[1]})))};
+    $('s0').onclick=()=>mv(trip.i-1);$('s1').onclick=()=>mv(trip.i+1);$('tn').onclick=noPhoto;if($('tp'))$('tp').onclick=()=>{hide();viewer()};if($('tq'))$('tq').onclick=()=>askPhoto();
+    $('body').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>mv(+b.dataset.st))};
+  put();fit(trip.path.map(q=>({x:q[0],y:q[1]})))}
+/* draws the route with any world-to-screen function. at: how far along the player has stepped */
+function trail(g,put){const P=trip.path,s=trip.steps[trip.i],runs=[];let k=0;if(s){let b=1e9;P.forEach((p,i)=>{const d=Math.hypot(p[0]-s.x,p[1]-s.y);if(d<b){b=d;k=i}})}
+  let run=null;for(let i=1;i<P.length;i++){const a=put(P[i-1][0],P[i-1][1]),b=put(P[i][0],P[i][1]);if(!a||!b){run=null;continue}const free=P[i][2]===4||P[i-1][2]===4,old=i<=k,key=free+'|'+old;if(!run||run.key!==key)runs.push(run={key,free,old,p:[a]});run.p.push(b)}
+  g.lineJoin=g.lineCap='round';for(const[w,c]of[[10,'#fff'],[5.5,'#d4124f']])for(const r of runs){g.beginPath();r.p.forEach((q,i)=>g[i?'lineTo':'moveTo'](q[0],q[1]));g.setLineDash(r.free?[2,11]:[]);g.globalAlpha=r.old?.45:1;g.lineWidth=w;g.strokeStyle=c;g.stroke()}
+  g.setLineDash([]);g.globalAlpha=1;
+  if(s){const q=put(s.x,s.y);if(q){g.beginPath();g.arc(q[0],q[1],13,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(q[0],q[1],9,0,7);g.fillStyle='#d4124f';g.fill()}}}
+function startMark(g,x,y){for(const[r,c]of[[15,'#0d2230'],[13,'#fff'],[8,'#0d2230']]){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill()}}
+function drawTrip(){trail(cx,(x,y)=>[sx(x),sy(y)]);startMark(cx,sx(trip.from.x),sy(trip.from.y))}
+
+/* the photo, full screen: pan, pinch, tap where you are, drag the start */
+const rc=$('rc'),rg=rc.getContext('2d');let V={x:0,y:0,s:1},I=null,rq=0,drag=null,moving=false;
+/* world metres to photo pixel, or null when it lies behind the edge of a tilted photo */
+function unplace(x,y){const X=x-WX,Y=WY-y,w=I[6]*X+I[7]*Y+I[8];return w*I[9]<=1e-9*Math.abs(I[9])?null:[(I[0]*X+I[1]*Y+I[2])/w,(I[3]*X+I[4]*Y+I[5])/w]}
+function invert(){const[a,b,c,d,e,f,g,h,i]=shot.H,A=[e*i-f*h,c*h-b*i,b*f-c*e,f*g-d*i,a*i-c*g,c*d-a*f,d*h-e*g,b*g-a*h,a*e-b*d],m=place(shot.w/2,shot.h/2);const w=A[6]*(m.x-WX)+A[7]*(WY-m.y)+A[8];I=A.map(v=>v/w);I[9]=1}
+function viewer(){invert();$('rv').hidden=false;$('rh').textContent='To '+dest.n;moving=!me.sure;drag=null;rsize();fitPhoto();panel();if(me.sure)calc();$('rc').focus({preventScroll:true})}
+function rsize(){rc.width=W*D;rc.height=H*D;redraw()}
+addEventListener('resize',()=>{if(!$('rv').hidden){rsize();fitPhoto()}});
+const room=()=>({t:80,b:wide()?20:$('rb').offsetHeight+10,l:wide()?450:8});
+function fitPhoto(pts){const r=room(),w=W-r.l-8,h=H-r.t-r.b;let a=0,b=0,c=shot.w,d=shot.h;
+  if(pts?.length){a=Math.min(...pts.map(q=>q[0]));c=Math.max(...pts.map(q=>q[0]));b=Math.min(...pts.map(q=>q[1]));d=Math.max(...pts.map(q=>q[1]));const m=60;a-=m;b-=m;c+=m;d+=m}
+  V.s=Math.min(w/(c-a),h/(d-b),6*Math.max(1,W/shot.w));V.x=r.l+w/2-(a+c)/2*V.s;V.y=r.t+h/2-(b+d)/2*V.s;redraw()}
+const inPhoto=q=>q&&q[0]>=0&&q[1]>=0&&q[0]<=shot.w&&q[1]<=shot.h;
+async function calc(){const d=dest,from={x:me.x,y:me.y},n=++rq;$('rs').textContent='Finding the way';
+  if(off(me)){$('rs').textContent='That is off the map. Tap your arrow again';moving=true;panel();return}
+  try{const t=await ask({route:[[from.x,from.y],[d.x,d.y]]});if(n!==rq||dest!==d||$('rv').hidden)return;trip={...t,from,to:d,i:-1};panel();const seen=[[me.px,me.py],...trip.path.map(p=>unplace(p[0],p[1])).filter(inPhoto)];fitPhoto(seen.length>1?seen:null)}
+  catch(e){console.warn('Route:',e);$('rs').textContent='The route did not load. Check your connection and tap again';moving=true;redraw()}}
+function panel(){const end=unplace(dest.x,dest.y);
+  $('rs').textContent=moving?'Tap your arrow, the spot where you are':trip?(inPhoto(end)?'Drag your start to change it':'It ends outside your photo. Big map shows all of it'):'Finding the way';
+  $('rb').innerHTML=(moving?'<p style="margin:0">Pinch to zoom in first if the arrow is small.</p>':trip?stepBar():'')+`<div class="act">${moving?(trip?'<button class="btn two" id="vc">Keep the old start</button>':''):'<button class="btn two" id="vm">Move start</button>'}<button class="btn two" id="vp">New photo</button>${trip&&!moving?'<button class="btn two" id="vo">Big map</button>':''}</div>`;
+  if($('vm'))$('vm').onclick=()=>{moving=true;panel()};if($('vc'))$('vc').onclick=()=>{moving=false;panel()};$('vp').onclick=()=>$('ph').click();if($('vo'))$('vo').onclick=()=>{$('rv').hidden=true;onMap()};
+  if($('s0')){const mv=i=>{trip.i=i;panel();const s=trip.steps[i],q=s&&unplace(s.x,s.y);if(!s)return fitPhoto(trip.path.map(p=>unplace(p[0],p[1])).filter(inPhoto));if(q){const r=room(),k=Math.max(V.s,1.3*Math.max(.6,W/shot.w));V.s=k;V.x=r.l+(W-r.l)/2-q[0]*k;V.y=r.t+(H-r.t-r.b)/2-q[1]*k}redraw()};$('s0').onclick=()=>mv(trip.i-1);$('s1').onclick=()=>mv(trip.i+1)}
+  redraw()}
+let rd=false;function redraw(){if(rd)return;rd=true;requestAnimationFrame(()=>{rd=false;if(!$('rv').hidden&&shot&&I)paint()})}
+function paint(){const g=rg,S=(x,y)=>{const q=unplace(x,y);return q&&[q[0]*V.s+V.x,q[1]*V.s+V.y]};
+  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);g.imageSmoothingQuality='high';g.drawImage(shot.c,V.x,V.y,shot.w*V.s,shot.h*V.s);
+  if(trip)trail(g,S);
+  /* the goal: a pin, or an arrow at the edge when it is outside the picture */
+  const e=S(dest.x,dest.y),r=room(),L=r.l+26,R=W-26,T=r.t+26,B=H-r.b-26,name=dest.n;g.font='700 18px "Barlow Condensed",sans-serif';g.textBaseline='middle';
+  const tag=(x,y,t)=>{const w=g.measureText(t).width/2+9;x=Math.min(W-w-6,Math.max(r.l+w,x));g.fillStyle='#0d2230e6';g.beginPath();g.roundRect(x-w,y-14,w*2,28,8);g.fill();g.fillStyle='#fff';g.textAlign='center';g.fillText(t,x,y+1);g.textAlign='start'};
+  if(e&&e[0]>=L-20&&e[0]<=R+20&&e[1]>=T-20&&e[1]<=B+20){g.save();g.translate(e[0],e[1]);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-6,-14,-21,-20,-21,-36);g.arc(0,-36,21,Math.PI,0);g.bezierCurveTo(21,-20,6,-14,0,0);g.fillStyle=colOf(dest);g.fill();g.lineWidth=3;g.strokeStyle='#fff';g.stroke();g.translate(-12,-49);g.scale(1.05,1.05);g.fillStyle='#fff';g.fill(pathOf(dest));g.restore();tag(e[0],e[1]+20,name)}
+  else{const m=S(me.x,me.y)||[W/2,H/2];let dx,dy;if(e){dx=e[0]-m[0];dy=e[1]-m[1]}else{const q=S(me.x+(dest.x-me.x)*.02,me.y+(dest.y-me.y)*.02)||[m[0]+1,m[1]];dx=q[0]-m[0];dy=q[1]-m[1]}
+    const X=Math.min(R,Math.max(L,m[0])),Y=Math.min(B,Math.max(T,m[1])),k=Math.min(dx>0?(R-X)/dx:dx<0?(L-X)/dx:1e9,dy>0?(B-Y)/dy:dy<0?(T-Y)/dy:1e9),x=X+dx*k,y=Y+dy*k;
+    g.save();g.translate(x,y);g.rotate(Math.atan2(dy,dx));g.beginPath();g.moveTo(20,0);g.lineTo(-13,-17);g.lineTo(-6,0);g.lineTo(-13,17);g.closePath();g.lineWidth=7;g.lineJoin='round';g.strokeStyle='#fff';g.stroke();g.fillStyle=colOf(dest);g.fill();g.restore();tag(x,y>H/2?y-36:y+36,me.sure?name+', '+dist(Math.hypot(dest.x-me.x,dest.y-me.y)):name)}
+  if(me.sure||drag){const x=me.px*V.s+V.x,y=me.py*V.s+V.y;startMark(g,x,y);if(!trip||drag)tag(x,y+30,'You')}}
+const rp=new Map();let tapd=null;
+function setStart(X,Y,done){me.px=Math.min(shot.w,Math.max(0,(X-V.x)/V.s));me.py=Math.min(shot.h,Math.max(0,(Y-V.y)/V.s));Object.assign(me,place(me.px,me.py));if(done){me.sure=true;moving=false;trip=null;panel();calc()}else redraw()}
+rc.addEventListener('pointerdown',e=>{rc.setPointerCapture(e.pointerId);rp.set(e.pointerId,[e.clientX,e.clientY]);tapd=rp.size===1?[e.clientX,e.clientY,e.timeStamp]:null;
+  if(rp.size===1&&me.sure&&Math.hypot(me.px*V.s+V.x-e.clientX,me.py*V.s+V.y-e.clientY)<28)drag='maybe';else drag=null});
+rc.addEventListener('pointermove',e=>{const p=rp.get(e.pointerId);if(!p)return;const X=e.clientX,Y=e.clientY;if(tapd&&Math.hypot(X-tapd[0],Y-tapd[1])>8)tapd=null;
+  if(drag&&rp.size===1){if(!tapd){drag='on';setStart(X,Y-34)}}
+  else if(rp.size===1){V.x+=X-p[0];V.y+=Y-p[1];redraw()}
+  else{const o=[...rp].find(q=>q[0]!==e.pointerId)[1],k=Math.hypot(X-o[0],Y-o[1])/Math.max(1,Math.hypot(p[0]-o[0],p[1]-o[1]));V.x+=(X-p[0])/2;V.y+=(Y-p[1])/2;zoomV(k,(X+o[0])/2,(Y+o[1])/2)}
+  p[0]=X;p[1]=Y});
+const rup=e=>{if(!rp.delete(e.pointerId))return;if(drag==='on'){drag=null;setStart(e.clientX,e.clientY-34,true);return}drag=null;if(tapd&&moving&&e.type==='pointerup'){const q=[(e.clientX-V.x)/V.s,(e.clientY-V.y)/V.s];if(inPhoto(q))setStart(e.clientX,e.clientY,true)}tapd=null};
+rc.addEventListener('pointerup',rup);rc.addEventListener('pointercancel',rup);
+function zoomV(k,X,Y){const s=Math.min(8*Math.max(1,W/shot.w),Math.max(.5*Math.min(W/shot.w,H/shot.h),V.s*k));k=s/V.s;V.x=X-(X-V.x)*k;V.y=Y-(Y-V.y)*k;V.s=s;redraw()}
+rc.addEventListener('wheel',e=>{e.preventDefault();zoomV(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0022)),e.clientX,e.clientY)},{passive:false});
+rc.addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){e.preventDefault();if(moving){me.sure=true;setStart(me.px*V.s+V.x+k[0]*8,me.py*V.s+V.y+k[1]*8)}else{V.x-=k[0]*60;V.y-=k[1]*60;redraw()}}else if(e.key==='Enter'&&moving)setStart(me.px*V.s+V.x,me.py*V.s+V.y,true);else if(e.key==='+'||e.key==='=')zoomV(1.4,W/2,H/2);else if(e.key==='-')zoomV(1/1.4,W/2,H/2)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rv').hidden)$('rx').onclick()});
+$('rx').onclick=()=>{$('rv').hidden=true;const d=dest;dest=null;trip=null;rq++;if(d)open(d,true)};
+
+
 
 /* ---------- start ---------- */
 size();requestAnimationFrame(loop);cam.s=minS()/.6;cam.x=-4000;cam.y=900;
@@ -419,6 +575,7 @@ Promise.all(['meta.json','places.json','guide.json','vehicle-models.json','vehic
   let st;try{st=JSON.parse(localStorage.getItem('lf-on'))}catch{}
   on=new Set(m.cats.map((c,i)=>i).filter(i=>st?st.includes(m.cats[i][0]):m.groups.find(g=>g[0]===m.cats[i][2])[2]));
   chips();dirty=true;if($('q').value)results();
+  fetch('photos.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{PH=d;if(mode==='res')results();else if(mode==='pin'&&sel)open(sel,false);else if(mode==='veh')vehs(1)}).catch(e=>console.warn('Photos:',e));
 }).catch(()=>show('err','The pins did not load','Check your connection, then reload the page.','',true));
 document.fonts?.ready.then(()=>dirty=true);
 }

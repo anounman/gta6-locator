@@ -3,7 +3,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import ctypes,numpy as np,cv2,sys,time
 sys.path.insert(0,ROOT+'/locator')
 from sim import *
-L=ctypes.CDLL(ROOT+'/locator/loc.so');L.build.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_int,ctypes.c_int,ctypes.c_void_p,ctypes.c_float];L.out.restype=ctypes.POINTER(ctypes.c_float)
+L=ctypes.CDLL(ROOT+'/locator/loc.so');L.build.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_int,ctypes.c_int,ctypes.c_void_p,ctypes.c_float];L.out.restype=ctypes.POINTER(ctypes.c_float);L.load_ref.argtypes=[ctypes.c_void_p,ctypes.c_int];L.features.argtypes=[ctypes.c_void_p]+[ctypes.c_int]*3
 def build(img,maxk,ct=.012):
     g=np.ascontiguousarray(cv2.cvtColor(img,cv2.COLOR_BGR2GRAY));o=np.zeros(4+maxk*70,np.uint8);n=L.build(g.ctypes.data,g.shape[1],g.shape[0],maxk,o.ctypes.data,ct);return o[:4+n*70]
 def run(im,maxk=1500,side=1280):
