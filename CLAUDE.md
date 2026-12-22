@@ -30,7 +30,7 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | 8 | **Lowest priority:** "Where am I": take or upload a photo of the in-game map and find the position. No API, no LLM, in the browser with WebAssembly. Must cope with players who have not opened the whole map | **In the page**, tested with simulated photos only. Needs real ones. See below |
 | 9 | Hints on where to look when that part of the in-game map is still locked | Done: whole-map view as locked, unlocked close-up, highway, coast and landmark hints |
 | 10 | Photo of the player's own map, with an interactive route drawn on it | Done: by road, step by step, also on the big map without a photo |
-| 11 | Photos everywhere, not text only | 5,894 of 8,440 pins and 368 of 439 vehicles have one. The rest still need a source |
+| 11 | Photos everywhere, not text only | About 5,600 of 8,440 pins and 360 of 439 vehicles have one, 206 vehicles as a clean cut-out. The rest still need a source |
 | 12 | Tips for cards, secrets and so on, hidden until a button is pressed | Done: about 3,400 tips from open map data, plus break-in and robbery tips from guide sites in `site/tips.json`. Not from Reddit, see below |
 | 14 | Show what a robbery, heist or car pays | Done: takes from open map data; car prices (211 of 439), heists, side jobs, collectibles and secrets from guides, each checked against a second one. "What pays best" page |
 | 15 | Things to find before a car can be taken (Thrax: 10 of 15 No Flusher tags), on the map, only when asked for | Done for the Thrax, the only such car we know |
@@ -52,6 +52,7 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | `site/share.js`, `share.css` | Pictures to share: film poster, car, card and secret pictures, the lights map, the game result. Loaded only when opened |
 | `site/cuts.json`, `site/car/` | Cut-out vehicles: `cuts` by name `[file, width, height, hue/2, saturation]`, `best` for Ride of the day, `marks` (landmark photos on the map), `sets` (cover photo per card set) |
 | `site/th/` | Small versions of the landmark photos. From `tools/8_small_pictures.py` |
+| `tools/cars/` | How the cut-outs in `site/car/` were made, kept for reference: `studio_1` to `studio_3` (studio pictures), `cut_game.py` (from game photos), then `repair.py do` and `finish.py` (hand repairs, index). They expect a work folder with the photos, `./build` and `./up`. Two pictures, Dragonfly Volatus and Sweet Land Caddy, are from an older set because it was better |
 | `site/n/` | Night version of `site/g/`, same file names. From `tools/7_night_tiles.py` |
 | `site/fonts/` | Barlow and Big Shoulders (Google Fonts, open licence) |
 | `site/meta.json` | Pin groups, pin types, area names, towns |
@@ -63,7 +64,7 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | `tools/1_places.py`, `2_secrets.py`, `3_vehicles.py` | Regenerate all JSON. **Always run all three, in order**: each builds on the last. Checked: they reproduce the current files exactly |
 | `site/photos.json`, `site/p/` | Photos and tips. `pins` by pin key: `[file, tip, near?]`, `models`, `spots`, `marks` (landmark buildings). From `tools/4_photos.py` |
 | `site/og.jpg`, `icon-*.png`, `app.webmanifest` | Preview picture for shared links, home screen icon. From `tools/10_preview.py`. The address of `og.jpg` in `index.html` is fixed: change it if the site moves |
-| `tools/sharpen.py` | Enlarges the small 320x180 photos four times. Run it before `4_photos.py`, which takes its output folder as third argument. Takes about an hour, can be stopped and started again. **The photos now in `site/p/` are not sharpened yet** |
+| `tools/sharpen.py` | Enlarges the small 320x180 photos four times. Run it before `4_photos.py`, which takes its output folder as third argument. Takes about an hour, can be stopped and started again. Give the same folder to `9_money.py` as second argument |
 | `sources/photo-review.json` | What reviewers said about each photo. `4_photos.py` never uses `drop`, `wrong` and `adult`, prefers `star` and avoids `weak`. `game` marks photos fit for a guessing game |
 | `site/tips.json` | Hand-written tips: `types` by pin type, `names` by vehicle or pin name, `vehicle` for any locked car. Only facts that guides agree on |
 | `site/money.json` | What places pay: `pins` by pin key `[least, most, how, security]`, `cars` (name, least, most, sure, buyer, cost to register), `types`, `heists`, `work`, `secrets`, `fences`, `more` = 40 places with money that `places.json` does not have (hidden cash, two banks, some safes). From `tools/9_money.py` (run last), which also explains the codes; the guide figures and their sources are in `sources/money/`. The page adds `more` to its pins as it loads |
