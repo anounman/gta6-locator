@@ -27,19 +27,13 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | 5 | **Top priority:** find cars, including those with advanced trackers | Done: 439 vehicles, 8,753 spots |
 | 6 | Filter vehicles by tracker, speed, bikes and so on, "as many filters as we can" | Done: tracker, 21 types, one-offs, minimum speed, 7 sort orders, 9 presets. More filters are welcome |
 | 7 | Take information from Reddit and X | **Partly.** Data came from open datasets and guide sites. Reddit and X threads were not read directly |
-| 8 | **Lowest priority:** "Where am I": take or upload a photo of the in-game map and find the position. No API, no LLM, in the browser with WebAssembly. Must cope with players who have not opened the whole map | **Engine done and tested, not yet in the page.** See below |
+| 8 | **Lowest priority:** "Where am I": take or upload a photo of the in-game map and find the position. No API, no LLM, in the browser with WebAssembly. Must cope with players who have not opened the whole map | **In the page**, tested with simulated photos only. Needs real ones. See below |
 
 ## What to do next
 
-1. **Put the photo locator in the page** (request 8). Copy `loc.wasm`, `ref.bin` and `locate-worker.js` into `site/`, then add the button and sheet. Suggested flow:
-   - A "Where am I?" button in `#tools`. Use `<input type="file" accept="image/*">`, which offers camera or gallery on phones. Load the files only on first use (3 MB).
-   - Scale the photo to 1280 px on its longest side, send it to the worker, show progress.
-   - If `ok`, show the photo with "Tap your arrow on the photo". Default to the photo's centre. Convert the tapped pixel with `H`, fly there, draw a "You are here" pin and the outline of the photographed area, and list the nearest cards, secrets and cars.
-   - If not `ok`, say so plainly and give tips: fill the frame with the map, avoid glare, zoom the game map out a little. Never show a guess as if it were certain.
-   - Keep it on the device and say so: the photo is never uploaded.
-2. Test the locator with **real** photos. So far it has only seen simulated ones (details below). Ask the user for two or three.
-3. Read Reddit and X for vehicle spots, trackers and corrections (request 7), and fill the 219 vehicles whose tracker is unknown. Most of those are boats, work vehicles and one-offs.
-4. More vehicle filters if data allows: number of seats, trunk slots, drivetrain, Key Cloner needed, chapter available, sell price.
+1. Test the locator with **real** photos. So far it has only seen simulated ones (details below). Ask the user for two or three.
+2. Read Reddit and X for vehicle spots, trackers and corrections (request 7), and fill the 219 vehicles whose tracker is unknown. Most of those are boats, work vehicles and one-offs.
+3. More vehicle filters if data allows: number of seats, trunk slots, drivetrain, Key Cloner needed, chapter available, sell price.
 
 ## Files
 
@@ -55,7 +49,9 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | `tools/1_places.py`, `2_secrets.py`, `3_vehicles.py` | Regenerate all JSON. **Always run all three, in order**: each builds on the last. Checked: they reproduce the current files exactly |
 | `tools/stitch_base_map.py`, `cut_tiles.py` | Regenerate the tiles. Needs the GTADB repo, see below. Rarely needed |
 | `sources/` | Raw input data |
-| `locator/` | The photo locator |
+| `site/locate-worker.js`, `loc.wasm`, `ref.bin` | The photo locator, copied from `locator/`. **Change them in `locator/`, then copy**. The smoke test fails if they differ |
+| `locator/` | The photo locator: source, tests |
+| `tools/photo-map.jpg`, `photo-not-map.jpg` | Simulated photos for the smoke test. The second is the first one mirrored |
 
 Tracker codes: `N` none, `S` standard, `A` advanced, `V` varies or guides disagree, `M` military, `?` unknown.
 
@@ -75,7 +71,9 @@ Tracker codes: `N` none, `S` standard, `A` advanced, `V` varies or guides disagr
 - It works on local features, so hidden, unexplored or covered parts are ignored, and it needs only some of the map to be visible.
 - **Tested:** 40 of 40 right in the native build and 12 of 12 in a browser, about 1 to 2 seconds each on a desktop CPU. Test photos were simulated: tilt, rotation, glare, screen pattern, blur, JPEG, random pins, HUD panels, day and night map styles, and up to 55% of the map hidden. One random non-map image was correctly refused.
 - **Not tested:** real photos, real phones, the look of the game's own unexplored areas, or the round minimap. It is meant for the full pause-menu map.
-- `ok` means at least 10 agreeing features in at least 7 parts of the photo. Tune this once there are real photos, and test it on more non-map pictures.
+- `ok` is decided by `trust()` in `locate-worker.js`: at least 10 agreeing features, in at least 8 parts of the photo, **and** a believable shape (not folded, mirrored, squashed or stretched). Counting alone is not enough: without the shape check, about 4 in 10 mirrored maps were accepted as certain.
+- `locator/test_trust.py` checks this with map photos and mirrored ones. Run it after any change to the engine or the rule. Last result on samples not used for tuning: 128 of 130 map photos found, 2 refused, 0 wrong; 0 of 190 mirrored maps accepted. 100 unrelated pictures and crops: 0 accepted.
+- **In the page:** "Where am I?" opens a sheet with tips, then the photo is matched in the worker (loaded on first use, 3 MB). The result shows the photo; the player taps their arrow, with a magnifier while pressing. Until they tap, the pin says "Middle of your photo", not "You are here". A refused photo gives tips, never a guess. The photo is never uploaded or stored.
 - Rebuild the module:
 
 ```

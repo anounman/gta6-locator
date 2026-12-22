@@ -91,6 +91,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
 .cat span{flex:1}.cat em{font-style:normal;color:var(--dim)}
 .gh{display:flex;align-items:center;gap:10px;margin-top:18px}.gh h3{margin:0!important;flex:1}
 .gh button{border:0;background:none;color:var(--acc);font-weight:600;min-height:44px;padding:0 6px}
+.shot{position:relative;width:fit-content;margin:4px auto 10px;touch-action:none;cursor:crosshair;border-radius:10px}
+.shot>canvas{display:block;max-width:100%;max-height:min(44dvh,420px);border-radius:10px}
+.shot i{position:absolute;width:26px;height:26px;margin:-13px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #0d2230,inset 0 0 0 2px #0d2230;pointer-events:none}
+.shot .loupe{position:fixed;z-index:9;width:130px;height:130px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 14px #0b2540aa;pointer-events:none;max-width:none}
 @media(max-width:819px){body:has(#sheet:not([hidden])) #tools{display:none}}
 @media(min-width:820px){#sheet{left:12px;right:auto;width:400px;top:128px;bottom:12px;max-height:none;border-radius:18px}#zoom{bottom:20px!important}#cred{left:auto;right:70px;bottom:20px!important}#tools{left:auto;right:70px;bottom:58px!important;justify-items:end}#chips{max-width:none}}
 @media(min-width:820px){#sheet.fit{bottom:auto;max-height:calc(100dvh - 140px)}}
@@ -100,7 +104,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
   <button id="zo" aria-label="Zoom out"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
   <button id="zf" aria-label="Show the whole map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
-<div id="tools"><button class="chip" id="bx" hidden>Back to all pins</button><button class="chip" id="bv">Find a vehicle</button><button class="chip" id="bg">Secrets guide</button><button class="chip" id="bp">My progress</button></div>
+<div id="tools"><button class="chip" id="bx" hidden>Back to all pins</button><button class="chip" id="bv">Find a vehicle</button><button class="chip" id="bw">Where am I?</button><button class="chip" id="bg">Secrets guide</button><button class="chip" id="bp">My progress</button></div>
+<input type="file" id="ph" accept="image/*" aria-label="Photo of the game map" hidden>
 <button id="cred">Fan map, sources</button>
 <section id="sheet" aria-live="polite" hidden>
   <header><div><h2 id="ttl"></h2><p class="sub" id="sub"></p></div><button class="ib" id="cls" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
@@ -186,6 +191,7 @@ function draw(){
     for(const[p,X,Y]of labels){const w=cx.measureText(p.n).width,a=[X+r+4,Y-8,X+r+6+w,Y+8];if(used.some(u=>a[0]<u[2]&&a[2]>u[0]&&a[1]<u[3]&&a[3]>u[1]))continue;used.push(a);
       cx.lineWidth=4;cx.strokeStyle='#fff';cx.strokeText(p.n,X+r+5,Y);cx.fillStyle='#0d2230';cx.fillText(p.n,X+r+5,Y)}}
   if(route)route.forEach((p,i)=>{const X=sx(p.x),Y=sy(p.y);cx.beginPath();cx.arc(X,Y,12,0,7);cx.fillStyle=LOOK.hidden[0];cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke();cx.fillStyle='#fff';cx.font='700 14px "Barlow Condensed",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(i+1,X,Y+.5);cx.textAlign='start'});
+  if(me)drawMe();
   if(sel){const X=sx(sel.x),Y=sy(sel.y);cx.save();cx.translate(X,Y);cx.beginPath();cx.moveTo(0,0);cx.bezierCurveTo(-6,-14,-21,-20,-21,-36);cx.arc(0,-36,21,Math.PI,0);cx.bezierCurveTo(21,-20,6,-14,0,0);cx.shadowColor='#0007';cx.shadowBlur=8;cx.fillStyle=colOf(sel);cx.fill();cx.shadowBlur=0;cx.lineWidth=3;cx.strokeStyle='#fff';cx.stroke();cx.translate(-12,-49);cx.scale(1.05,1.05);cx.fillStyle='#fff';cx.fill(pathOf(sel));cx.restore()}
 }
 function tickAt(X,Y){cx.beginPath();cx.arc(X,Y,6.5,0,7);cx.fillStyle='#00795a';cx.fill();cx.lineWidth=1.5;cx.strokeStyle='#fff';cx.stroke();cx.beginPath();cx.moveTo(X-3,Y);cx.lineTo(X-.8,Y+2.3);cx.lineTo(X+3.2,Y-2.4);cx.stroke()}
@@ -219,7 +225,7 @@ const up=e=>{if(!pts.delete(e.pointerId)||pts.size)return;
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();anim=null;zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0022)),e.clientX,e.clientY)},{passive:false});
 cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(k){cam.x+=k[0]*80/cam.s;cam.y+=k[1]*80/cam.s;dirty=true;e.preventDefault()}else if(e.key==='+'||e.key==='=')zoomAt(1.5,W/2,H/2);else if(e.key==='-')zoomAt(1/1.5,W/2,H/2)});
-function tap(X,Y){if(mode!=='pin'&&mode!=='gd'&&mode!=='set'&&!hits)back=null;let b=null,bd=24;for(const p of vlist||P)if(vlist||visible(p)){const d=Math.hypot(sx(p.x)-X,sy(p.y)-Y);if(d<bd){bd=d;b=p}}if(b)open(b,false);else if(sel){sel=null;hide()}}
+function tap(X,Y){if(mode!=='pin'&&mode!=='gd'&&mode!=='set'&&mode!=='me'&&!hits)back=null;let b=null,bd=24;for(const p of vlist||P)if(vlist||visible(p)){const d=Math.hypot(sx(p.x)-X,sy(p.y)-Y);if(d<bd){bd=d;b=p}}if(me&&Math.hypot(sx(me.x)-X,sy(me.y)-Y)<bd)meSheet();else if(b)open(b,false);else if(sel){sel=null;hide()}}
 $('zi').onclick=()=>fly2(1.9);$('zo').onclick=()=>fly2(1/1.9);$('zf').onclick=()=>{fly(-4000,900,minS()/.6)};
 function fly2(f){const i=inset();fly(cam.x-i.x/cam.s,cam.y+i.y/cam.s,cam.s*f)}
 
@@ -229,7 +235,7 @@ function show(m,t,sub,html,small){mode=m;$('ttl').textContent=t;$('sub').textCon
 function hide(){mode='';$('sheet').hidden=true;dirty=true;setTimeout(lift);lift()}
 function lift(){$('bx').hidden=!(vlist||hits&&!$('q').value);document.documentElement.style.setProperty('--sh',$('sheet').hidden||wide()?'0px':$('sheet').offsetHeight+'px')}
 $('cls').onclick=()=>{sel=null;dirty=true;if(mode==='vm')return vehs();if(mode==='pin'&&back)return back();if(mode==='pin'&&hits&&$('q').value)results();else{if(!$('q').value)hits=null;route=null;back=null;vlist=null;if(mode==='res')clear();hide()}};
-const rowOf=(p,x='')=>p.mod?vrow(p):`<button class="row${found.has(p.key)?' done':''}" data-i="${p.i}">${icon(p.g)}<span><b>${esc(p.n)}</b><small>${esc(x||p.cn+(p.a?' · '+p.a:''))}</small></span></button>`;
+const rowOf=(p,x='')=>p.mod?vrow(p):`<button class="row${found.has(p.key)?' done':''}" data-i="${p.i}">${p.m?vicon(p.m):icon(p.g)}<span><b>${esc(p.n)}</b><small>${esc(x||p.cn+(p.a?' · '+p.a:''))}</small></span></button>`;
 $('body').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r){const k=r.dataset.i,z=+k.slice(1),p=k[0]==='t'?T[z]:k[0]==='m'?M[z]:k[0]==='v'?VP[z]:P[+k];open(p,true)}const q=e.target.closest('[data-gi]');if(q)guide(+q.dataset.gi);const c=e.target.closest('[data-set]');if(c)setView(+c.dataset.set)});
 const dir=(dx,dy)=>['east','north-east','north','north-west','west','south-west','south','south-east'][Math.round(Math.atan2(dy,dx)/(Math.PI/4)+8)%8];
 const dist=m=>m<950?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
@@ -351,6 +357,53 @@ function setView(i){const c=META.cats[i],l=P.filter(p=>p.c===i).sort((a,b)=>foun
   show('set',c[1],l.filter(p=>!found.has(p.key)).length+' still to find',`<div class="act"><button class="btn" id="sm">Show on the map</button><button class="btn two" id="sp">Back to progress</button></div>`+l.map(p=>rowOf(p,p.a)).join(''));
   $('sm').onclick=()=>{hide();fit(l.filter(p=>!found.has(p.key)).length?l.filter(p=>!found.has(p.key)):l)};$('sp').onclick=progress}
 $('bg').onclick=()=>{if(META)guides()};$('bp').onclick=()=>{if(META){clear();sel=null;progress()}};
+
+/* ---------- where am I: match a photo of the game map, all on this device ---------- */
+const PX=1280,TIPS='<h3>For a good match</h3><ul><li>Open the full map in the pause menu, not the small round one.</li><li>Fill the photo with the map and hold the phone straight.</li><li>Zoom the game map out a little, so roads and coast show.</li><li>Avoid reflections and glare on the screen.</li></ul><p>Areas you have not opened yet are fine, as long as some of the map shows.</p>';
+let me=null,shot=null,job=0,wk=null;
+const SAFE='<p class="sub">Your photo stays on this device. It is never uploaded.</p>';
+function askPhoto(t='Where am I?',sub='Works from a photo of the game map',x=''){clear();sel=null;show('ask',t,sub,`${x}<div class="act"><button class="btn" id="pk">Take or choose a photo</button></div>${SAFE}${TIPS}`);$('pk').onclick=()=>$('ph').click()}
+function worker(){if(wk)return wk;wk=new Worker('locate-worker.js');
+  wk.onmessage=({data:d})=>{if(d.id!==job||mode!=='wait')return;
+    if(d.progress!==undefined){$('wt').textContent='Comparing with the map';$('wb').style.width=Math.round(d.progress*100)+'%';return}
+    if(d.error)return broken(d.error);
+    if(!d.ok)return askPhoto('I could not find that spot','No match I can trust, so no guess. Another photo often works');
+    shot.H=d.H;const o=[[0,0],[shot.w,0],[shot.w,shot.h],[0,shot.h]].map(q=>place(...q));me={...place(shot.w/2,shot.h/2),px:shot.w/2,py:shot.h/2,area:o,sure:false};meSheet(true)};
+  wk.onerror=e=>{e.preventDefault?.();wk=null;if(mode==='wait')broken(e.message)};return wk}
+function broken(e){console.warn('Photo search:',e);askPhoto('The photo search did not start','Check your connection and try again','<p class="note">If it keeps failing, update your browser. iPhones need iOS 16.4 or later.</p>')}
+/* photo pixel to world metres */
+function place(x,y){const h=shot.H,z=h[6]*x+h[7]*y+h[8];return{x:(h[0]*x+h[1]*y+h[2])/z+WX,y:WY-(h[3]*x+h[4]*y+h[5])/z}}
+$('ph').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const id=++job;me=null;shot=null;clear();sel=null;
+  show('wait','Looking for your photo','This takes a few seconds',`<p id="wt" style="margin:4px 0 8px">Loading the photo search, 3 MB the first time</p><div class="bar" style="margin-bottom:14px"><i id="wb" style="width:3%"></i></div>${SAFE}`,true);
+  let c,x;try{const b=await createImageBitmap(f),k=Math.min(1,PX/Math.max(b.width,b.height));c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);b.close()}
+  catch{if(id===job&&mode==='wait')askPhoto('That file did not open','Choose a photo or a screenshot');return}
+  if(id!==job||mode!=='wait')return;shot={c,w:c.width,h:c.height};
+  try{const d=x.getImageData(0,0,c.width,c.height).data.buffer;worker().postMessage({id,rgba:d,w:c.width,h:c.height},[d])}catch(err){broken(err)}};
+const off=p=>p.x<WX||p.x>WX+WW||p.y>WY||p.y<WY-WH;
+function meList(){const l=(a,n,one)=>{const u=new Set();return a.map(p=>[p,Math.hypot(p.x-me.x,p.y-me.y)]).sort((a,b)=>a[1]-b[1]).filter(([p])=>!found.has(p.key)&&(!one||!u.has(p.n)&&u.add(p.n))).slice(0,n)};
+  const part=(h,r)=>r.length?`<h3>${h}</h3>`+r.map(([p,d])=>rowOf(p,dist(d)+' '+dir(p.x-me.x,p.y-me.y)+' · '+(p.m?spdT(p.m)||p.cn:p.cn))).join(''):'';
+  return part('Nearest cards',l(P.filter(p=>p.g==='cards'),4))+part('Nearest secrets',l(P.filter(p=>p.g==='hidden'),4))+part('Nearest vehicles',l(VP,4,true))}
+function meText(){const o=off(me);$('sh').dataset.at=Math.round(me.x)+','+Math.round(me.y);$('ttl').textContent=me.sure?(o?'That is off the map':'You are here'):'Found the area';$('sub').textContent=me.sure?(o?'Tap your arrow on the photo again':where(me)):'Now tap your arrow on the photo';$('ml').innerHTML=me.sure&&o?'':(me.sure?'':'<p class="note">Distances are from the middle of the photo until you tap your arrow.</p>')+meList()}
+function meSheet(first){clear();sel=null;back=()=>meSheet();dirty=true;
+  show('me','','',`<div class="shot" id="sh" tabindex="0" role="application" aria-label="Your photo. Tap your arrow, or move the ring with the arrow keys."><i id="sr"></i></div><div class="act"><button class="btn two" id="mn">New photo</button><button class="btn two" id="mx">Remove</button></div><div id="ml"></div>`);
+  const b=$('sh'),r=$('sr');b.prepend(shot.c);
+  const ring=()=>{r.style.left=me.px/shot.w*100+'%';r.style.top=me.py/shot.h*100+'%'};
+  const set=(x,y)=>{me.px=Math.min(shot.w,Math.max(0,x));me.py=Math.min(shot.h,Math.max(0,y));Object.assign(me,place(me.px,me.py));me.sure=true;ring();dirty=true};
+  const go=()=>{meText();lift();if(!off(me))fly(me.x,me.y,Math.max(.45,Math.min(cam.s,3)))};
+  let lp=null;const at=e=>{const q=shot.c.getBoundingClientRect();set((e.clientX-q.left)/q.width*shot.w,(e.clientY-q.top)/q.height*shot.h);
+    if(!lp){lp=document.createElement('canvas');lp.className='loupe';lp.width=lp.height=260;b.append(lp)}
+    lp.style.left=Math.min(innerWidth-134,Math.max(4,e.clientX-65))+'px';lp.style.top=(e.clientY<160?e.clientY+40:e.clientY-160)+'px';
+    const g=lp.getContext('2d'),k=q.width/shot.w,n=130/(k*3);g.fillStyle='#0d2230';g.fillRect(0,0,260,260);g.drawImage(shot.c,me.px-n/2,me.py-n/2,n,n,0,0,260,260);g.beginPath();g.arc(130,130,13,0,7);g.lineWidth=7;g.strokeStyle='#0d2230';g.stroke();g.lineWidth=3;g.strokeStyle='#fff';g.stroke()};
+  const end=()=>{if(!lp)return;lp.remove();lp=null;go()};
+  b.onpointerdown=e=>{if(e.button||lp)return;b.setPointerCapture(e.pointerId);at(e)};b.onpointermove=e=>{if(lp&&b.hasPointerCapture(e.pointerId))at(e)};b.onpointerup=b.onpointercancel=end;
+  b.onkeydown=e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!k)return;e.preventDefault();set(me.px+k[0]*12,me.py+k[1]*12);go()};
+  $('mn').onclick=()=>$('ph').click();$('mx').onclick=()=>{me=null;shot=null;back=null;hide()};
+  ring();meText();lift();if(first)fit(me.area);else fly(me.x,me.y,Math.max(.45,Math.min(cam.s,3)))}
+function drawMe(){const X=sx(me.x),Y=sy(me.y);
+  cx.beginPath();me.area.forEach((p,i)=>cx[i?'lineTo':'moveTo'](sx(p.x),sy(p.y)));cx.closePath();cx.lineJoin='round';cx.lineWidth=5;cx.strokeStyle='#fff';cx.stroke();cx.lineWidth=2.5;cx.strokeStyle='#0d2230';cx.stroke();
+  for(const[r,c]of[[15,'#0d2230'],[13,'#fff'],[8,'#0d2230']]){cx.beginPath();cx.arc(X,Y,r,0,7);cx.fillStyle=c;cx.fill()}
+  const t=me.sure?'You are here':'Middle of your photo';cx.font='700 17px "Barlow Condensed",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.lineWidth=5;cx.strokeStyle='#fff';cx.strokeText(t,X,Y+27);cx.fillStyle='#0d2230';cx.fillText(t,X,Y+27);cx.textAlign='start'}
+$('bw').onclick=()=>{if(META)me?meSheet():askPhoto()};
 
 /* ---------- start ---------- */
 size();requestAnimationFrame(loop);cam.s=minS()/.6;cam.x=-4000;cam.y=900;
