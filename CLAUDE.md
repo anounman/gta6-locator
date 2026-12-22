@@ -32,7 +32,7 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | 10 | Photo of the player's own map, with an interactive route drawn on it | Done: by road, step by step, also on the big map without a photo |
 | 11 | Photos everywhere, not text only | 5,894 of 8,440 pins and 368 of 439 vehicles have one. The rest still need a source |
 | 12 | Tips for cards, secrets and so on, hidden until a button is pressed | Button done, about 3,400 tips from open map data. **Reddit tips not added yet** |
-| 13 | Host it on Vercel and keep updating it | `vercel.json` is ready. Not live yet |
+| 13 | Host it on Vercel and keep updating it | Done: https://gta6-locator.vercel.app, updated by every push to the publishing branch |
 
 ## What to do next
 
@@ -125,6 +125,10 @@ To fetch the base map repo without its 5 GB: `git clone --depth 1 --filter=blob:
 ## Design rules used
 
 Barlow and Barlow Condensed. White or deep sea-blue panels over the map, raspberry (#d4124f) as the only accent, soft yellow for notes. Light and dark both work. Touch targets are at least 44 px. Plain words, no jargon.
+
+## Hosting on Vercel
+
+Project `gta6-locator`, linked to this GitHub repo. A push to its production branch (set in the Vercel project, currently `claude/blissful-mccarthy-hj2bfz`, because `master` only holds the README) goes live by itself. So run `tools/smoke.py` before every push. If you deploy with the command-line tool instead, use `--archive=tgz`: thousands of separate uploads trip Vercel's security check.
 
 ## If you republish to claude.ai
 
