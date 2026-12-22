@@ -1,0 +1,6424 @@
+{
+ "cars": {
+  "'07 Bravado Buffalo": {
+   "min": 2015,
+   "max": 2365,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "meowdb.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "One site lists 11,250 as the fee; that is the '19 Buffalo's.",
+   "readings": {
+    "meowdb.com": [
+     2150,
+     2015
+    ],
+    "metaforge.app": [
+     2365
+    ],
+    "gtaboss.gg": [
+     2150
+    ]
+   },
+   "registerSeen": 8000,
+   "registerMissingInOurFile": true,
+   "typical": 2150,
+   "sure": true
+  },
+  "'19 Bravado Buffalo": {
+   "min": 1450,
+   "max": 3050,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     3050,
+     1450
+    ],
+    "space4games.com": [
+     1980
+    ],
+    "gtaboss.gg": [
+     3050
+    ]
+   },
+   "registerSeen": 11250,
+   "typical": 3050,
+   "sure": true
+  },
+  "'20 Declasse Impaler": {
+   "min": 700,
+   "max": 1595,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "space4games.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     700
+    ],
+    "space4games.com": [
+     935
+    ],
+    "metaforge.app": [
+     1595
+    ],
+    "gtaboss.gg": [
+     1450
+    ]
+   },
+   "registerSeen": 5400,
+   "registerMissingInOurFile": true,
+   "typical": 1450,
+   "sure": true
+  },
+  "'32 Vapid Hustler": {
+   "min": 5825,
+   "max": 6545,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "meowdb.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     5825
+    ],
+    "metaforge.app": [
+     6545
+    ],
+    "gtaboss.gg": [
+     5950
+    ]
+   },
+   "registerSeen": 21900,
+   "typical": 5950,
+   "sure": true
+  },
+  "'55 Declasse Bobcat 500": {
+   "min": 4000,
+   "max": 4400,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "op.gg",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "op.gg": [
+     4400
+    ],
+    "gtaboss.gg": [
+     4000
+    ]
+   },
+   "registerSeen": 14750,
+   "typical": 4000,
+   "sure": true
+  },
+  "'56 Vapid Slamvan": {
+   "min": 4750,
+   "max": 5225,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "op.gg",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     4750
+    ],
+    "op.gg": [
+     5225
+    ],
+    "gtaboss.gg": [
+     4750
+    ]
+   },
+   "registerSeen": 17500,
+   "typical": 4750,
+   "sure": true
+  },
+  "'59 Albany Devanity": {
+   "min": 5900,
+   "max": 6490,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     6490
+    ],
+    "gtaboss.gg": [
+     5900
+    ]
+   },
+   "registerSeen": 21750,
+   "typical": 5900,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "'61 Sirius Sungrazer": {
+   "min": 4620,
+   "max": 4620,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "criticalhits.com.br"
+   ],
+   "note": "Two sites print the same number; probably one source, and probably with 10% extra.",
+   "readings": {
+    "metaforge.app": [
+     4620
+    ],
+    "criticalhits.com.br": [
+     4620
+    ]
+   },
+   "registerSeen": 15500,
+   "sure": false
+  },
+  "'64 Invetero Coquette": {
+   "min": 11200,
+   "max": 12320,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg",
+    "gurugamer.com"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     12320
+    ],
+    "gtaboss.gg": [
+     11200
+    ],
+    "gurugamer.com": [
+     12320
+    ]
+   },
+   "registerSeen": 29150,
+   "typical": 11200,
+   "sure": true
+  },
+  "'65 Albany Buccaneer": {
+   "min": 2550,
+   "max": 2805,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     2550
+    ],
+    "metaforge.app": [
+     2805
+    ],
+    "gtaboss.gg": [
+     2550
+    ]
+   },
+   "registerSeen": 9400,
+   "typical": 2550,
+   "sure": true
+  },
+  "'65 Dundreary Chino": {
+   "min": 2300,
+   "max": 5335,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     2300
+    ],
+    "metaforge.app": [
+     5335
+    ],
+    "gtaboss.gg": [
+     4850
+    ]
+   },
+   "registerSeen": 17750,
+   "typical": 4850,
+   "sure": true
+  },
+  "'65 Vapid Dominator": {
+   "min": 1850,
+   "max": 2035,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     1850
+    ],
+    "metaforge.app": [
+     2035
+    ],
+    "gtaboss.gg": [
+     1850
+    ]
+   },
+   "registerSeen": 6900,
+   "registerMissingInOurFile": true,
+   "typical": 1850,
+   "sure": true
+  },
+  "'68 Classique Stallion": {
+   "min": 2900,
+   "max": 2900,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     2900
+    ],
+    "gtaboss.gg": [
+     2900
+    ]
+   },
+   "registerSeen": 10650,
+   "typical": 2900,
+   "sure": true
+  },
+  "'69 Bravado Gauntlet Custom": {
+   "min": 3050,
+   "max": 7095,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     3050
+    ],
+    "metaforge.app": [
+     7095
+    ],
+    "gtaboss.gg": [
+     6450
+    ]
+   },
+   "registerSeen": 23750,
+   "typical": 6450,
+   "sure": true
+  },
+  "'70 Vapid Ganado": {
+   "min": 1800,
+   "max": 1980,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     1980
+    ],
+    "gtaboss.gg": [
+     1800
+    ]
+   },
+   "registerSeen": 6500,
+   "registerMissingInOurFile": true,
+   "typical": 1800,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "'70 Vapid Reclaimer": {
+   "min": 2255,
+   "max": 2255,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "Two sites print the same number; probably one source, and probably with 10% extra.",
+   "readings": {
+    "metaforge.app": [
+     2255
+    ],
+    "gtaboss.gg": [
+     2255
+    ]
+   },
+   "registerSeen": 7500,
+   "registerMissingInOurFile": true,
+   "sure": false
+  },
+  "'71 Declasse Parkland": {
+   "min": 2850,
+   "max": 3135,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     3135
+    ],
+    "gtaboss.gg": [
+     2850
+    ]
+   },
+   "registerSeen": 10500,
+   "registerMissingInOurFile": true,
+   "typical": 2850,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "'72 Declasse Picador": {
+   "min": 2700,
+   "max": 2970,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     2970
+    ],
+    "gtaboss.gg": [
+     2700
+    ]
+   },
+   "registerSeen": 9900,
+   "registerMissingInOurFile": true,
+   "typical": 2700,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "'72 Declasse Tulip": {
+   "min": 825,
+   "max": 2550,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "metaforge.app",
+    "meowdb.com"
+   ],
+   "note": "The Tulip the story gives you reads higher: 4,700 on its card, 4,125 offered by Moses.",
+   "readings": {
+    "dexerto.com": [
+     2550
+    ],
+    "metaforge.app": [
+     825
+    ],
+    "meowdb.com": [
+     830
+    ]
+   },
+   "registerSeen": 9400,
+   "typical": 2550,
+   "sure": true
+  },
+  "'72 Dinka Enduro": {
+   "min": 300,
+   "max": 650,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     300
+    ],
+    "gtaboss.gg": [
+     650
+    ]
+   },
+   "registerSeen": 2400,
+   "registerMissingInOurFile": true,
+   "typical": 650,
+   "sure": true
+  },
+  "'72 Western Cliffhanger": {
+   "min": 2550,
+   "max": 2550,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     2550
+    ],
+    "gtaboss.gg": [
+     2550
+    ]
+   },
+   "registerSeen": 9400,
+   "registerMissingInOurFile": true,
+   "typical": 2550,
+   "sure": true
+  },
+  "'73 BF Injection": {
+   "min": 1300,
+   "max": 1430,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     1430
+    ],
+    "gtaboss.gg": [
+     1300
+    ]
+   },
+   "registerSeen": 4650,
+   "registerMissingInOurFile": true,
+   "typical": 1300,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "'74 Bravado Youga": {
+   "min": 1450,
+   "max": 1595,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     1595
+    ],
+    "gtaboss.gg": [
+     1450
+    ]
+   },
+   "registerSeen": 5400,
+   "registerMissingInOurFile": true,
+   "typical": 1450,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "'74 Declasse Vamos": {
+   "min": 825,
+   "max": 1760,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "meowdb.com",
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "note": "As a Moses job car it paid 4,200 to 4,620, plus up to 500 for good condition.",
+   "readings": {
+    "metaforge.app": [
+     1760
+    ],
+    "meowdb.com": [
+     950
+    ],
+    "space4games.com": [
+     825
+    ],
+    "gtaboss.gg": [
+     1600
+    ]
+   },
+   "registerSeen": 6000,
+   "registerMissingInOurFile": true,
+   "typical": 1600,
+   "sure": true
+  },
+  "'77 Albany Manana": {
+   "min": 1300,
+   "max": 1430,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     1430
+    ],
+    "gtaboss.gg": [
+     1300
+    ]
+   },
+   "registerSeen": 4900,
+   "registerMissingInOurFile": true,
+   "typical": 1300,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "'77 BF Bandito": {
+   "min": 1300,
+   "max": 1430,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "As a Moses job car it paid 3,085 to 3,525, plus up to 500 for good condition. Fee: 4,650 on one site, 4,750 on another.",
+   "readings": {
+    "metaforge.app": [
+     1430
+    ],
+    "gtaboss.gg": [
+     1300
+    ]
+   },
+   "registerSeen": 4650,
+   "registerMissingInOurFile": true,
+   "typical": 1300,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "'77 Imponte Phoenix": {
+   "min": 3200,
+   "max": 3575,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "metaforge.app",
+    "meowdb.com",
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     3250
+    ],
+    "metaforge.app": [
+     3575
+    ],
+    "meowdb.com": [
+     3575
+    ],
+    "space4games.com": [
+     3200
+    ],
+    "gtaboss.gg": [
+     3250
+    ]
+   },
+   "registerSeen": 11900,
+   "typical": 3250,
+   "sure": true
+  },
+  "'78 Declasse Tulip M-100": {
+   "min": 2200,
+   "max": 2420,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     2420
+    ],
+    "gtaboss.gg": [
+     2200
+    ]
+   },
+   "registerSeen": 8200,
+   "registerMissingInOurFile": true,
+   "typical": 2200,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "'79 Bravado Youga XL": {
+   "min": 2900,
+   "max": 3190,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     3190
+    ],
+    "gtaboss.gg": [
+     2900
+    ]
+   },
+   "registerSeen": 10650,
+   "typical": 2900,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "'80 Declasse Impaler": {
+   "min": 475,
+   "max": 1045,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     950,
+     475
+    ],
+    "metaforge.app": [
+     1045
+    ]
+   },
+   "registerSeen": 3500,
+   "typical": 950,
+   "sure": true
+  },
+  "'81 Declasse Walton": {
+   "min": 505,
+   "max": 1045,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     950
+    ],
+    "howtovideogame.com": [
+     950,
+     505
+    ],
+    "metaforge.app": [
+     1045
+    ]
+   },
+   "registerSeen": 3400,
+   "registerMissingInOurFile": true,
+   "typical": 950,
+   "sure": true
+  },
+  "'82 Canis Crawler": {
+   "min": 1375,
+   "max": 2365,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "note": "As the Moses story car it paid 1,105 to 1,375, plus up to 500 for good condition.",
+   "readings": {
+    "metaforge.app": [
+     2365
+    ],
+    "space4games.com": [
+     1375
+    ],
+    "gtaboss.gg": [
+     2150
+    ]
+   },
+   "registerSeen": 7900,
+   "registerMissingInOurFile": true,
+   "typical": 2150,
+   "sure": true
+  },
+  "'82 Imponte Ruiner": {
+   "min": 580,
+   "max": 1750,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "meowdb.com",
+    "space4games.com",
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     1050
+    ],
+    "space4games.com": [
+     905,
+     780
+    ],
+    "howtovideogame.com": [
+     580
+    ],
+    "gtaboss.gg": [
+     1750
+    ]
+   },
+   "registerSeen": 6400,
+   "typical": 1750,
+   "sure": true
+  },
+  "'84 Declasse Bobcat XL": {
+   "min": 775,
+   "max": 2145,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "metaforge.app",
+    "meowdb.com"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     1450
+    ],
+    "metaforge.app": [
+     2145
+    ],
+    "meowdb.com": [
+     775
+    ]
+   },
+   "registerSeen": 7250,
+   "registerMissingInOurFile": true,
+   "typical": 1450,
+   "sure": true
+  },
+  "'84 Karin Rebel": {
+   "min": 1100,
+   "max": 2035,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     1850
+    ],
+    "metaforge.app": [
+     2035
+    ],
+    "meowdb.com": [
+     1100
+    ],
+    "gtaboss.gg": [
+     1850
+    ]
+   },
+   "registerSeen": 6750,
+   "registerMissingInOurFile": true,
+   "typical": 1850,
+   "sure": true
+  },
+  "'85 Albany Emperor": {
+   "min": 350,
+   "max": 1705,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "op.gg",
+    "gtaboss.gg"
+   ],
+   "note": "Moses paid one tester 760.",
+   "readings": {
+    "howtovideogame.com": [
+     805,
+     350
+    ],
+    "metaforge.app": [
+     1705
+    ],
+    "op.gg": [
+     1705
+    ],
+    "gtaboss.gg": [
+     1550
+    ]
+   },
+   "registerSeen": 5650,
+   "typical": 1550,
+   "sure": true
+  },
+  "'85 Dinka Blista": {
+   "min": 495,
+   "max": 825,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg",
+    "space4games.com"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     825
+    ],
+    "gtaboss.gg": [
+     750
+    ],
+    "space4games.com": [
+     495
+    ]
+   },
+   "registerSeen": 2750,
+   "registerMissingInOurFile": true,
+   "typical": 750,
+   "sure": true
+  },
+  "'85 Karin Futo": {
+   "min": 1300,
+   "max": 1500,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "As a Moses job car it paid 1,250 to 1,650, plus up to 500 for good condition.",
+   "readings": {
+    "metaforge.app": [
+     1430
+    ],
+    "meowdb.com": [
+     1500
+    ],
+    "gtaboss.gg": [
+     1300
+    ]
+   },
+   "registerSeen": 4750,
+   "registerMissingInOurFile": true,
+   "typical": 1300,
+   "sure": true
+  },
+  "'85 Übermacht Sentinel": {
+   "min": 1600,
+   "max": 1600,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     1600
+    ],
+    "meowdb.com": [
+     1600
+    ]
+   },
+   "registerSeen": 6000,
+   "registerMissingInOurFile": true,
+   "typical": 1600,
+   "sure": true
+  },
+  "'86 Declasse Rancher": {
+   "min": 475,
+   "max": 1300,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     600,
+     475
+    ],
+    "metaforge.app": [
+     1180
+    ],
+    "gtaboss.gg": [
+     1300
+    ]
+   },
+   "registerSeen": 4750,
+   "registerMissingInOurFile": true,
+   "typical": 1300,
+   "sure": true
+  },
+  "'88 Pfister Comet": {
+   "min": 15500,
+   "max": 17150,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     17050
+    ],
+    "meowdb.com": [
+     17150,
+     16975
+    ],
+    "gtaboss.gg": [
+     15500
+    ]
+   },
+   "registerSeen": 34250,
+   "typical": 15500,
+   "sure": true
+  },
+  "'90 Annis Elegy": {
+   "min": 2175,
+   "max": 4235,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     4235
+    ],
+    "meowdb.com": [
+     2300,
+     2175
+    ],
+    "gtaboss.gg": [
+     3850
+    ]
+   },
+   "registerSeen": 14250,
+   "typical": 3850,
+   "sure": true
+  },
+  "'90 Willard Lasso": {
+   "min": 2200,
+   "max": 4125,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     2200
+    ],
+    "metaforge.app": [
+     4125
+    ],
+    "meowdb.com": [
+     2200
+    ],
+    "gtaboss.gg": [
+     3750
+    ]
+   },
+   "registerSeen": 13750,
+   "typical": 3750,
+   "sure": true
+  },
+  "'92 Willard Grouse": {
+   "min": 125,
+   "max": 400,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com",
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     250
+    ],
+    "meowdb.com": [
+     125
+    ],
+    "space4games.com": [
+     275,
+     150
+    ],
+    "gtaboss.gg": [
+     400
+    ]
+   },
+   "registerSeen": 1400,
+   "typical": 400,
+   "sure": false
+  },
+  "'93 Dundreary Arcturus": {
+   "min": 425,
+   "max": 900,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     900
+    ],
+    "meowdb.com": [
+     425
+    ]
+   },
+   "registerSeen": 3250,
+   "registerMissingInOurFile": true,
+   "typical": 900,
+   "sure": true
+  },
+  "'95 Annis Hellion": {
+   "min": 970,
+   "max": 1320,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "As a Moses job car it paid 1,400 to 1,540, plus up to 500 for good condition.",
+   "readings": {
+    "metaforge.app": [
+     1320,
+     970
+    ],
+    "gtaboss.gg": [
+     1200
+    ]
+   },
+   "registerSeen": 4400,
+   "registerMissingInOurFile": true,
+   "typical": 1200,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "'95 Bravado Bison 900": {
+   "min": 925,
+   "max": 2200,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg",
+    "meowdb.com"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     2200
+    ],
+    "gtaboss.gg": [
+     2000
+    ],
+    "meowdb.com": [
+     925
+    ]
+   },
+   "registerSeen": 7400,
+   "registerMissingInOurFile": true,
+   "typical": 2000,
+   "sure": true
+  },
+  "'95 Declasse Impaler SZ": {
+   "min": 1450,
+   "max": 1450,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     1450
+    ]
+   },
+   "registerSeen": 5400,
+   "registerMissingInOurFile": true,
+   "typical": 1450,
+   "sure": true
+  },
+  "'95 Grotti Cheetah": {
+   "min": 15250,
+   "max": 16775,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "op.gg",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     15250
+    ],
+    "metaforge.app": [
+     16775,
+     15250
+    ],
+    "op.gg": [
+     16775
+    ],
+    "gtaboss.gg": [
+     15250
+    ]
+   },
+   "registerSeen": 32750,
+   "typical": 15250,
+   "sure": true
+  },
+  "'96 Pegassi Infernus": {
+   "min": 7350,
+   "max": 17160,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "gtaboss.gg",
+    "gtaboom.com"
+   ],
+   "note": "Randy paid 14,650 and 15,165 for scratched ones; one guide got 7,500 more for good condition.",
+   "readings": {
+    "howtovideogame.com": [
+     15600,
+     7350
+    ],
+    "metaforge.app": [
+     17160
+    ],
+    "gtaboss.gg": [
+     15600
+    ]
+   },
+   "registerSeen": 34750,
+   "typical": 15600,
+   "sure": true
+  },
+  "'97 Maibatsu Penumbra FF": {
+   "min": 915,
+   "max": 3740,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg",
+    "meowdb.com"
+   ],
+   "note": "Readings of 915, 1,850, 2,035 and 3,740; the high one stands alone. One guide says it has a standard tracker; then Moses refuses it in Chapter 2.",
+   "readings": {
+    "metaforge.app": [
+     2035
+    ],
+    "gtaboss.gg": [
+     1850
+    ],
+    "meowdb.com": [
+     3740,
+     915
+    ]
+   },
+   "registerSeen": 6750,
+   "typical": 1850,
+   "sure": false
+  },
+  "'98 Declasse Burrito": {
+   "min": 500,
+   "max": 2365,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "metaforge.app"
+   ],
+   "note": "Cargo in the back adds to the price: one sold for 4,225 with its load. 1,300, 1,000 and 500 look like early or repeat-sale readings; 2,365 stands alone.",
+   "readings": {
+    "dexerto.com": [
+     1000
+    ],
+    "howtovideogame.com": [
+     1300,
+     500
+    ],
+    "metaforge.app": [
+     2365
+    ]
+   },
+   "registerSeen": 8000,
+   "sure": false
+  },
+  "'98 Karin Feroci": {
+   "min": 500,
+   "max": 935,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "op.gg",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     850
+    ],
+    "howtovideogame.com": [
+     850,
+     500
+    ],
+    "op.gg": [
+     935
+    ],
+    "gtaboss.gg": [
+     850
+    ]
+   },
+   "registerSeen": 3150,
+   "registerMissingInOurFile": true,
+   "typical": 850,
+   "sure": true
+  },
+  "'98 Vapid Stanier": {
+   "min": 550,
+   "max": 950,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     950,
+     550
+    ],
+    "metaforge.app": [
+     605
+    ],
+    "gtaboss.gg": [
+     950
+    ]
+   },
+   "registerSeen": 3400,
+   "registerMissingInOurFile": true,
+   "typical": 950,
+   "sure": true
+  },
+  "Albany Cavalcade XL": {
+   "min": 3330,
+   "max": 9735,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg",
+    "space4games.com"
+   ],
+   "note": "Tested: one read 3,770, then 3,330 after being damaged.",
+   "readings": {
+    "dexerto.com": [
+     8850
+    ],
+    "howtovideogame.com": [
+     8850,
+     3330
+    ],
+    "meowdb.com": [
+     8850,
+     5200
+    ],
+    "gtaboss.gg": [
+     8850
+    ],
+    "space4games.com": [
+     9735
+    ]
+   },
+   "registerSeen": 28250,
+   "typical": 8850,
+   "sure": true
+  },
+  "Albany Primo": {
+   "min": 600,
+   "max": 600,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     600
+    ],
+    "gtaboss.gg": [
+     600
+    ]
+   },
+   "registerSeen": 2250,
+   "registerMissingInOurFile": true,
+   "typical": 600,
+   "sure": true
+  },
+  "Albany V-STR": {
+   "min": 1900,
+   "max": 4000,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     4000
+    ],
+    "howtovideogame.com": [
+     4000,
+     1900
+    ],
+    "gtaboss.gg": [
+     4000
+    ]
+   },
+   "registerSeen": 14750,
+   "typical": 4000,
+   "sure": true
+  },
+  "Ascot Paragon": {
+   "min": 7100,
+   "max": 16555,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg",
+    "gtaboom.com"
+   ],
+   "note": "The normal car read 16,555 (with 10% extra), 8,850 early in the story and 7,100. 15,050 is the reading of its one-off, the Queen Bee, which has the same fee. Randy paid 13,540 and 14,405 in two tests.",
+   "readings": {
+    "howtovideogame.com": [
+     7100
+    ],
+    "metaforge.app": [
+     16555,
+     7100
+    ],
+    "meowdb.com": [
+     8850
+    ],
+    "gtaboss.gg": [
+     16555
+    ]
+   },
+   "registerSeen": 31400,
+   "sure": true,
+   "typical": 15050
+  },
+  "BF Greta": {
+   "min": 450,
+   "max": 750,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     750
+    ],
+    "howtovideogame.com": [
+     750,
+     450
+    ],
+    "meowdb.com": [
+     450
+    ],
+    "gtaboss.gg": [
+     750
+    ]
+   },
+   "registerSeen": 2900,
+   "registerMissingInOurFile": true,
+   "typical": 750,
+   "sure": true
+  },
+  "Benefactor Dubsta": {
+   "min": 2650,
+   "max": 6215,
+   "buyer": "Randy while it is on his list; Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com",
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "note": "Randy paid 5,480 plus 5,000 for good condition.",
+   "readings": {
+    "howtovideogame.com": [
+     5650,
+     2650
+    ],
+    "meowdb.com": [
+     5650
+    ],
+    "space4games.com": [
+     6215
+    ],
+    "gtaboss.gg": [
+     5650
+    ]
+   },
+   "registerSeen": 20750,
+   "typical": 5650,
+   "sure": true
+  },
+  "Benefactor Schafter S": {
+   "min": 3300,
+   "max": 3300,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     3300
+    ],
+    "howtovideogame.com": [
+     3300
+    ],
+    "gtaboss.gg": [
+     3300
+    ]
+   },
+   "registerSeen": 12150,
+   "typical": 3300,
+   "sure": true
+  },
+  "Benefactor Schafter V12": {
+   "min": 1700,
+   "max": 2900,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "meowdb.com",
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     2900
+    ],
+    "howtovideogame.com": [
+     2900,
+     1700
+    ],
+    "meowdb.com": [
+     1700
+    ],
+    "metaforge.app": [
+     1870
+    ]
+   },
+   "registerSeen": 10650,
+   "typical": 2900,
+   "sure": true
+  },
+  "Benefactor Schutzen": {
+   "min": 15100,
+   "max": 15100,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     15100
+    ],
+    "gtaboss.gg": [
+     15100
+    ]
+   },
+   "registerSeen": 31750,
+   "typical": 15100,
+   "sure": true
+  },
+  "Benefactor Spritz": {
+   "min": 3850,
+   "max": 3850,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "gtaboss.gg"
+   ],
+   "note": "One guide gives 14,000 as the fee on one page and says it cannot be registered on another.",
+   "readings": {
+    "dexerto.com": [
+     3850
+    ],
+    "gtaboss.gg": [
+     3850
+    ]
+   },
+   "typical": 3850,
+   "sure": true
+  },
+  "Benefactor XLS": {
+   "min": 2050,
+   "max": 4785,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     4350
+    ],
+    "howtovideogame.com": [
+     4350,
+     2050
+    ],
+    "space4games.com": [
+     4785
+    ],
+    "gtaboss.gg": [
+     4350
+    ]
+   },
+   "registerSeen": 16000,
+   "typical": 4350,
+   "sure": true
+  },
+  "Bravado Banshee": {
+   "min": 3150,
+   "max": 6650,
+   "buyer": "Randy while it is on his list; Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "Randy paid 6,650 plus 5,000 for good condition.",
+   "readings": {
+    "dexerto.com": [
+     6650
+    ],
+    "howtovideogame.com": [
+     6650,
+     3150
+    ],
+    "meowdb.com": [
+     6650,
+     3950
+    ],
+    "gtaboss.gg": [
+     6650
+    ]
+   },
+   "registerSeen": 24500,
+   "typical": 6650,
+   "sure": true
+  },
+  "Bravado Bison": {
+   "min": 1265,
+   "max": 2450,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     2450
+    ],
+    "howtovideogame.com": [
+     2450,
+     1450
+    ],
+    "space4games.com": [
+     1265
+    ],
+    "gtaboss.gg": [
+     2450
+    ]
+   },
+   "registerSeen": 9000,
+   "registerMissingInOurFile": true,
+   "typical": 2450,
+   "sure": true
+  },
+  "Bravado Bison 1800": {
+   "min": 1595,
+   "max": 2380,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     2250
+    ],
+    "metaforge.app": [
+     1595
+    ],
+    "space4games.com": [
+     2380,
+     2280
+    ],
+    "gtaboss.gg": [
+     2250
+    ]
+   },
+   "registerSeen": 8250,
+   "typical": 2250,
+   "sure": true
+  },
+  "Bravado Bison 3800": {
+   "min": 3515,
+   "max": 3650,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     3650
+    ],
+    "howtovideogame.com": [
+     3515
+    ],
+    "gtaboss.gg": [
+     3650
+    ]
+   },
+   "registerSeen": 13500,
+   "typical": 3650,
+   "sure": true
+  },
+  "Bravado Bogan": {
+   "min": 350,
+   "max": 600,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     350
+    ],
+    "space4games.com": [
+     385
+    ],
+    "gtaboss.gg": [
+     600
+    ]
+   },
+   "registerSeen": 2150,
+   "registerMissingInOurFile": true,
+   "typical": 600,
+   "sure": true
+  },
+  "Bravado Dorado": {
+   "min": 500,
+   "max": 1100,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     650,
+     500
+    ],
+    "meowdb.com": [
+     650
+    ],
+    "gtaboss.gg": [
+     1100
+    ]
+   },
+   "registerSeen": 4000,
+   "registerMissingInOurFile": true,
+   "typical": 1100,
+   "sure": true
+  },
+  "Bravado Gauntlet Hellfire": {
+   "min": 4300,
+   "max": 10120,
+   "buyer": "Randy while it is on his list; Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "Randy paid 9,200 plus 5,000 for good condition.",
+   "readings": {
+    "dexerto.com": [
+     9200
+    ],
+    "howtovideogame.com": [
+     9200,
+     4300
+    ],
+    "metaforge.app": [
+     10120,
+     4300
+    ],
+    "meowdb.com": [
+     5400
+    ],
+    "gtaboss.gg": [
+     9200
+    ]
+   },
+   "registerSeen": 28400,
+   "typical": 9200,
+   "sure": true
+  },
+  "Bravado Gresley XT": {
+   "min": 3950,
+   "max": 4345,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com",
+    "space4games.com"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     3950
+    ],
+    "meowdb.com": [
+     3950
+    ],
+    "space4games.com": [
+     4345
+    ]
+   },
+   "registerSeen": 14500,
+   "typical": 3950,
+   "sure": true
+  },
+  "Bravado Sojourn": {
+   "min": 1800,
+   "max": 1800,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     1800
+    ],
+    "howtovideogame.com": [
+     1800
+    ]
+   },
+   "registerSeen": 6500,
+   "registerMissingInOurFile": true,
+   "typical": 1800,
+   "sure": true
+  },
+  "Buckingham Jubilee": {
+   "min": 15650,
+   "max": 15650,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     15650
+    ],
+    "howtovideogame.com": [
+     15650
+    ],
+    "metaforge.app": [
+     15650
+    ],
+    "meowdb.com": [
+     15650
+    ],
+    "gtaboss.gg": [
+     15650
+    ]
+   },
+   "registerSeen": 34900,
+   "typical": 15650,
+   "sure": true
+  },
+  "Buckingham Windsor Drop": {
+   "min": 7100,
+   "max": 15100,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "dexerto.com",
+    "meowdb.com",
+    "gtaboss.gg",
+    "gtaboom.com"
+   ],
+   "note": "Randy paid 15,100 in one test.",
+   "readings": {
+    "dexerto.com": [
+     15100
+    ],
+    "meowdb.com": [
+     8900,
+     7100
+    ],
+    "gtaboss.gg": [
+     15100
+    ]
+   },
+   "registerSeen": 31650,
+   "typical": 15100,
+   "sure": true
+  },
+  "Canis Mesa": {
+   "min": 1300,
+   "max": 2150,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     1300
+    ],
+    "gtaboss.gg": [
+     2150
+    ]
+   },
+   "registerSeen": 8000,
+   "registerMissingInOurFile": true,
+   "typical": 2150,
+   "sure": true
+  },
+  "Coil Raiden": {
+   "min": 3500,
+   "max": 7500,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     7500
+    ],
+    "howtovideogame.com": [
+     3500
+    ],
+    "gtaboss.gg": [
+     7500
+    ]
+   },
+   "registerSeen": 27750,
+   "typical": 7500,
+   "sure": true
+  },
+  "Declasse Akane": {
+   "min": 1450,
+   "max": 1595,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "dexerto.com"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     1450
+    ],
+    "metaforge.app": [
+     1595
+    ],
+    "dexerto.com": [
+     1595
+    ]
+   },
+   "registerSeen": 5250,
+   "registerMissingInOurFile": true,
+   "typical": 1450,
+   "sure": true
+  },
+  "Declasse Granger": {
+   "min": 800,
+   "max": 1750,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "Readings of 800, 1,050 and 1,750; not explained.",
+   "readings": {
+    "howtovideogame.com": [
+     1050,
+     800
+    ],
+    "metaforge.app": [
+     1050
+    ],
+    "gtaboss.gg": [
+     1750
+    ]
+   },
+   "registerSeen": 6400,
+   "typical": 1750,
+   "sure": false
+  },
+  "Declasse Granger 3600LX": {
+   "min": 2200,
+   "max": 2420,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     2200
+    ],
+    "metaforge.app": [
+     2420
+    ],
+    "space4games.com": [
+     2420
+    ],
+    "gtaboss.gg": [
+     2200
+    ]
+   },
+   "registerSeen": 8150,
+   "typical": 2200,
+   "sure": true
+  },
+  "Declasse Vigero ZX Convertible": {
+   "min": 4750,
+   "max": 10100,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     10100
+    ],
+    "howtovideogame.com": [
+     9330,
+     4750
+    ]
+   },
+   "registerSeen": 28750,
+   "typical": 10100,
+   "sure": true
+  },
+  "Declasse Yosemite 1500": {
+   "min": 700,
+   "max": 825,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com"
+   ],
+   "note": "As a Moses job car it paid 1,785 to 2,035, plus up to 500 for good condition. Only low readings found; a first sale is likely higher.",
+   "readings": {
+    "howtovideogame.com": [
+     825,
+     700
+    ],
+    "meowdb.com": [
+     700
+    ]
+   },
+   "registerSeen": 5750,
+   "registerMissingInOurFile": true,
+   "sure": false
+  },
+  "Dinka Chavos XS": {
+   "min": 500,
+   "max": 1100,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     1100,
+     650
+    ],
+    "metaforge.app": [
+     1100
+    ],
+    "meowdb.com": [
+     550,
+     500
+    ],
+    "gtaboss.gg": [
+     1100
+    ]
+   },
+   "registerSeen": 4000,
+   "registerMissingInOurFile": true,
+   "typical": 1100,
+   "sure": true
+  },
+  "Dinka Double-T": {
+   "min": 1700,
+   "max": 1870,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     1870
+    ],
+    "gtaboss.gg": [
+     1700,
+     1870
+    ]
+   },
+   "registerSeen": 6250,
+   "registerMissingInOurFile": true,
+   "typical": 1700,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "Dinka Sugoi": {
+   "min": 2810,
+   "max": 3150,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     3150
+    ],
+    "meowdb.com": [
+     2810
+    ],
+    "gtaboss.gg": [
+     3150
+    ]
+   },
+   "registerSeen": 11650,
+   "typical": 3150,
+   "sure": true
+  },
+  "Dinka Verus": {
+   "min": 605,
+   "max": 1045,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     1045,
+     605
+    ],
+    "gtaboss.gg": [
+     950
+    ]
+   },
+   "registerSeen": 3500,
+   "typical": 950,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "Dundreary Landstalker XL": {
+   "min": 2385,
+   "max": 4620,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "space4games.com"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     4200
+    ],
+    "howtovideogame.com": [
+     4200
+    ],
+    "space4games.com": [
+     4620,
+     2750,
+     2385
+    ]
+   },
+   "registerSeen": 15500,
+   "typical": 4200,
+   "sure": true
+  },
+  "Emperor Sultan": {
+   "min": 700,
+   "max": 1460,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     1450,
+     700
+    ],
+    "metaforge.app": [
+     1460
+    ],
+    "meowdb.com": [
+     850
+    ],
+    "gtaboss.gg": [
+     1450
+    ]
+   },
+   "registerSeen": 5400,
+   "typical": 1450,
+   "sure": true
+  },
+  "Emperor Vectre": {
+   "min": 2350,
+   "max": 4000,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     4000
+    ],
+    "howtovideogame.com": [
+     4000
+    ],
+    "meowdb.com": [
+     2350
+    ],
+    "gtaboss.gg": [
+     4000
+    ]
+   },
+   "registerSeen": 14750,
+   "typical": 4000,
+   "sure": true
+  },
+  "Gallivanter Baller": {
+   "min": 2700,
+   "max": 2970,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     2700
+    ],
+    "howtovideogame.com": [
+     2700
+    ],
+    "space4games.com": [
+     2970
+    ],
+    "gtaboss.gg": [
+     2700
+    ]
+   },
+   "registerSeen": 10000,
+   "typical": 2700,
+   "sure": true
+  },
+  "Gallivanter Baller ST-D": {
+   "min": 3300,
+   "max": 7050,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     7050
+    ],
+    "howtovideogame.com": [
+     7050,
+     3300
+    ],
+    "meowdb.com": [
+     7050,
+     4150
+    ],
+    "gtaboss.gg": [
+     7050
+    ]
+   },
+   "registerSeen": 27600,
+   "typical": 7050,
+   "sure": true
+  },
+  "Granforma Zorrusso": {
+   "min": 10000,
+   "max": 21250,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "Randy: one player was paid 20,330, another 21,250 plus 10,000 for a clean car.",
+   "readings": {
+    "dexerto.com": [
+     10000
+    ],
+    "howtovideogame.com": [
+     21250,
+     10000
+    ],
+    "gtaboss.gg": [
+     21250
+    ]
+   },
+   "registerSeen": 87400,
+   "typical": 21250,
+   "sure": true
+  },
+  "Grotti Carbonizzare": {
+   "min": 8950,
+   "max": 9845,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     8950
+    ],
+    "howtovideogame.com": [
+     8950
+    ],
+    "metaforge.app": [
+     9845
+    ],
+    "gtaboss.gg": [
+     8950
+    ]
+   },
+   "registerSeen": 28300,
+   "typical": 8950,
+   "sure": true
+  },
+  "Grotti Itali RSX": {
+   "min": 16600,
+   "max": 18260,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "dexerto.com",
+    "space4games.com",
+    "gtaboss.gg",
+    "gtaboom.com"
+   ],
+   "note": "Randy paid 16,260 for a slightly damaged one in one test; another player reports a 10,000 clean-car bonus.",
+   "readings": {
+    "dexerto.com": [
+     16600
+    ],
+    "space4games.com": [
+     18260
+    ],
+    "gtaboss.gg": [
+     16600
+    ]
+   },
+   "registerSeen": 40650,
+   "typical": 16600,
+   "sure": true
+  },
+  "Invetero Coquette": {
+   "min": 3100,
+   "max": 6550,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "Jason's own one read 12,000.",
+   "readings": {
+    "dexerto.com": [
+     6550
+    ],
+    "howtovideogame.com": [
+     6550,
+     3100
+    ],
+    "gtaboss.gg": [
+     6550
+    ]
+   },
+   "registerSeen": 24000,
+   "typical": 6550,
+   "sure": true
+  },
+  "Invetero Coquette D10": {
+   "min": 4000,
+   "max": 9350,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "metaforge.app",
+    "gtaboss.gg",
+    "gtaboom.com"
+   ],
+   "note": "Randy paid 8,255 plus 5,000 for good condition in one test.",
+   "readings": {
+    "dexerto.com": [
+     8500
+    ],
+    "howtovideogame.com": [
+     8500,
+     4000
+    ],
+    "metaforge.app": [
+     9350,
+     5000
+    ],
+    "gtaboss.gg": [
+     8500
+    ]
+   },
+   "registerSeen": 28150,
+   "typical": 8500,
+   "sure": true
+  },
+  "Karin Allander": {
+   "min": 450,
+   "max": 700,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     700
+    ],
+    "meowdb.com": [
+     450
+    ],
+    "gtaboss.gg": [
+     700
+    ]
+   },
+   "registerSeen": 2650,
+   "registerMissingInOurFile": true,
+   "typical": 700,
+   "sure": true
+  },
+  "Karin Asterope GZ": {
+   "min": 275,
+   "max": 495,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "space4games.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "space4games.com": [
+     275
+    ],
+    "metaforge.app": [
+     495
+    ],
+    "gtaboss.gg": [
+     450
+    ]
+   },
+   "registerSeen": 1650,
+   "registerMissingInOurFile": true,
+   "typical": 450,
+   "sure": true
+  },
+  "Karin Contender": {
+   "min": 5235,
+   "max": 11200,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "Tested: 6,600 in Chapter 2, 11,200 later; the fee stayed the same.",
+   "readings": {
+    "dexerto.com": [
+     11200
+    ],
+    "howtovideogame.com": [
+     11200,
+     6600,
+     5300,
+     5235
+    ],
+    "gtaboss.gg": [
+     11200
+    ]
+   },
+   "registerSeen": 29150,
+   "typical": 11200,
+   "sure": true
+  },
+  "Karin Intruder": {
+   "min": 450,
+   "max": 750,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     750
+    ],
+    "meowdb.com": [
+     450
+    ],
+    "gtaboss.gg": [
+     750
+    ]
+   },
+   "registerSeen": 2750,
+   "registerMissingInOurFile": true,
+   "typical": 750,
+   "sure": true
+  },
+  "Karin Vivanite": {
+   "min": 1250,
+   "max": 2700,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     2700
+    ],
+    "howtovideogame.com": [
+     2700,
+     1250
+    ],
+    "gtaboss.gg": [
+     2700
+    ]
+   },
+   "registerSeen": 9900,
+   "registerMissingInOurFile": true,
+   "typical": 2700,
+   "sure": true
+  },
+  "LCC Avarus": {
+   "min": 1900,
+   "max": 1900,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     1900
+    ],
+    "gtaboss.gg": [
+     1900
+    ]
+   },
+   "registerSeen": 7000,
+   "registerMissingInOurFile": true,
+   "typical": 1900,
+   "sure": true
+  },
+  "Maibatsu Manchez": {
+   "min": 380,
+   "max": 700,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     380
+    ],
+    "gtaboss.gg": [
+     700
+    ]
+   },
+   "registerSeen": 2700,
+   "registerMissingInOurFile": true,
+   "typical": 700,
+   "sure": false
+  },
+  "Maibatsu Penumbra": {
+   "min": 1150,
+   "max": 1150,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     1150
+    ]
+   },
+   "registerSeen": 4250,
+   "registerMissingInOurFile": true,
+   "typical": 1150,
+   "sure": true
+  },
+  "Maibatsu Sanchez": {
+   "min": 500,
+   "max": 1050,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "650 was a real sale to Moses. The one-off Highwayman Sanchez sold for 2,750.",
+   "readings": {
+    "howtovideogame.com": [
+     650,
+     500
+    ],
+    "metaforge.app": [
+     550
+    ],
+    "gtaboss.gg": [
+     1050
+    ]
+   },
+   "registerSeen": 3950,
+   "registerMissingInOurFile": true,
+   "typical": 1050,
+   "sure": true
+  },
+  "Mer-Can Blast": {
+   "min": 1300,
+   "max": 1430,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     1300
+    ],
+    "metaforge.app": [
+     1430
+    ],
+    "gtaboss.gg": [
+     1300
+    ]
+   },
+   "registerSeen": 4650,
+   "registerMissingInOurFile": true,
+   "typical": 1300,
+   "sure": true
+  },
+  "Mer-Can Outlaw": {
+   "min": 1155,
+   "max": 2200,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     2200
+    ],
+    "metaforge.app": [
+     1155
+    ],
+    "meowdb.com": [
+     1300
+    ],
+    "gtaboss.gg": [
+     2200
+    ]
+   },
+   "registerSeen": 8150,
+   "registerMissingInOurFile": true,
+   "typical": 2200,
+   "sure": true
+  },
+  "Nagasaki Nimbe": {
+   "min": 450,
+   "max": 450,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "howtovideogame.com"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     450
+    ]
+   },
+   "registerSeen": 1700,
+   "registerMissingInOurFile": true,
+   "typical": 450,
+   "sure": true
+  },
+  "Nagasaki SFB 1000": {
+   "min": 1350,
+   "max": 2850,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     2850
+    ],
+    "meowdb.com": [
+     2850,
+     1350
+    ],
+    "gtaboss.gg": [
+     2850
+    ]
+   },
+   "registerSeen": 10500,
+   "registerMissingInOurFile": true,
+   "typical": 2850,
+   "sure": true
+  },
+  "Nagasaki Street Blazer": {
+   "min": 600,
+   "max": 750,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com"
+   ],
+   "note": "750 was a real sale to Moses. Only early-game prices found; later ones are likely higher.",
+   "readings": {
+    "howtovideogame.com": [
+     750,
+     600
+    ]
+   },
+   "registerSeen": 4650,
+   "registerMissingInOurFile": true,
+   "sure": false
+  },
+  "Obey 8F Drafter": {
+   "min": 2400,
+   "max": 5050,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "One sold for 4,795 at Pay 'n' Spray.",
+   "readings": {
+    "dexerto.com": [
+     5050
+    ],
+    "howtovideogame.com": [
+     5050,
+     2400
+    ],
+    "gtaboss.gg": [
+     5050
+    ]
+   },
+   "registerSeen": 18650,
+   "typical": 5050,
+   "sure": true
+  },
+  "Obey Animus": {
+   "min": 1100,
+   "max": 2585,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     1100
+    ],
+    "metaforge.app": [
+     2585
+    ],
+    "gtaboss.gg": [
+     2350
+    ]
+   },
+   "registerSeen": 8650,
+   "typical": 2350,
+   "sure": true
+  },
+  "Obey Tailgater S": {
+   "min": 2060,
+   "max": 2100,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     2100
+    ],
+    "howtovideogame.com": [
+     2100,
+     2060
+    ],
+    "gtaboss.gg": [
+     2100
+    ]
+   },
+   "registerSeen": 7650,
+   "typical": 2100,
+   "sure": true
+  },
+  "Ocelot Jugular": {
+   "min": 4550,
+   "max": 10615,
+   "buyer": "Randy while it is on his list; Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "space4games.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "One player was paid 9,300 by Randy.",
+   "readings": {
+    "dexerto.com": [
+     9650
+    ],
+    "howtovideogame.com": [
+     9650
+    ],
+    "space4games.com": [
+     10615
+    ],
+    "meowdb.com": [
+     10615,
+     4550
+    ],
+    "gtaboss.gg": [
+     9650
+    ]
+   },
+   "registerSeen": 28550,
+   "typical": 9650,
+   "sure": true
+  },
+  "Pegassi Tempesta": {
+   "min": 7650,
+   "max": 16300,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg",
+    "gtaboom.com"
+   ],
+   "note": "Randy paid 14,225 and 15,175 in two tests; a clean one earned 10,000 more.",
+   "readings": {
+    "dexerto.com": [
+     16300
+    ],
+    "howtovideogame.com": [
+     16300,
+     7650
+    ],
+    "meowdb.com": [
+     16300,
+     7650
+    ],
+    "gtaboss.gg": [
+     16300
+    ]
+   },
+   "registerSeen": 38750,
+   "typical": 16300,
+   "sure": true
+  },
+  "Pegassi Toros": {
+   "min": 6250,
+   "max": 13250,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "Randy paid 13,250 plus 7,500 for good condition.",
+   "readings": {
+    "howtovideogame.com": [
+     13250,
+     6250
+    ],
+    "meowdb.com": [
+     13250,
+     7800
+    ],
+    "gtaboss.gg": [
+     13250
+    ]
+   },
+   "registerSeen": 29900,
+   "typical": 13250,
+   "sure": true
+  },
+  "Pegassi Vitello": {
+   "min": 8050,
+   "max": 18865,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg",
+    "gtaboom.com"
+   ],
+   "note": "Randy paid 15,880 for a damaged one that read 17,150.",
+   "readings": {
+    "dexerto.com": [
+     17150
+    ],
+    "howtovideogame.com": [
+     8050
+    ],
+    "metaforge.app": [
+     18865
+    ],
+    "meowdb.com": [
+     10100
+    ],
+    "gtaboss.gg": [
+     17150
+    ]
+   },
+   "registerSeen": 43750,
+   "typical": 17150,
+   "sure": true
+  },
+  "Pfister Astron": {
+   "min": 4200,
+   "max": 4620,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "op.gg",
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     4200
+    ],
+    "op.gg": [
+     4620
+    ],
+    "space4games.com": [
+     4620
+    ],
+    "gtaboss.gg": [
+     4200
+    ]
+   },
+   "registerSeen": 15500,
+   "typical": 4200,
+   "sure": true
+  },
+  "Pfister Comet S2": {
+   "min": 8850,
+   "max": 15000,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     15000
+    ],
+    "howtovideogame.com": [
+     15000
+    ],
+    "meowdb.com": [
+     15000,
+     8850
+    ],
+    "gtaboss.gg": [
+     15000
+    ]
+   },
+   "registerSeen": 31250,
+   "typical": 15000,
+   "sure": true
+  },
+  "Pfister Growler": {
+   "min": 5700,
+   "max": 12100,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "A buyer who asked for it paid 10,895.",
+   "readings": {
+    "howtovideogame.com": [
+     12100,
+     5700
+    ],
+    "meowdb.com": [
+     12100,
+     5700
+    ],
+    "gtaboss.gg": [
+     12100
+    ]
+   },
+   "registerSeen": 29450,
+   "typical": 12100,
+   "sure": true
+  },
+  "Pfister Neon": {
+   "min": 4290,
+   "max": 6600,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     6600
+    ],
+    "howtovideogame.com": [
+     6600
+    ],
+    "meowdb.com": [
+     4290
+    ],
+    "gtaboss.gg": [
+     6600
+    ]
+   },
+   "registerSeen": 24250,
+   "typical": 6600,
+   "sure": true
+  },
+  "Piccia Furia": {
+   "min": 9850,
+   "max": 23045,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "Randy paid 18,320 to 20,010, plus 10,000 for good condition.",
+   "readings": {
+    "howtovideogame.com": [
+     20950,
+     9850
+    ],
+    "metaforge.app": [
+     23045
+    ],
+    "gtaboss.gg": [
+     20950
+    ]
+   },
+   "registerSeen": 66250,
+   "typical": 20950,
+   "sure": true
+  },
+  "Principe Alvino V1": {
+   "min": 1150,
+   "max": 2450,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     2450,
+     1150
+    ],
+    "meowdb.com": [
+     1450
+    ],
+    "gtaboss.gg": [
+     2450
+    ]
+   },
+   "registerSeen": 9150,
+   "registerMissingInOurFile": true,
+   "typical": 2450,
+   "sure": true
+  },
+  "Principe Lectro": {
+   "min": 1450,
+   "max": 1450,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     1450
+    ],
+    "gtaboss.gg": [
+     1450
+    ]
+   },
+   "registerSeen": 5400,
+   "registerMissingInOurFile": true,
+   "typical": 1450,
+   "sure": true
+  },
+  "Progen Emerus": {
+   "min": 19900,
+   "max": 21890,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "space4games.com": [
+     21890
+    ],
+    "gtaboss.gg": [
+     19900
+    ]
+   },
+   "registerSeen": 59900,
+   "typical": 19900,
+   "sure": true
+  },
+  "Schyster PMP 700": {
+   "min": 700,
+   "max": 1595,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "space4games.com",
+    "gtaboss.gg",
+    "gamingdeputy.com"
+   ],
+   "note": "Sold for 1,400 at Pay 'n' Spray in one test.",
+   "readings": {
+    "dexerto.com": [
+     1450
+    ],
+    "howtovideogame.com": [
+     1450,
+     700
+    ],
+    "space4games.com": [
+     1595
+    ],
+    "gtaboss.gg": [
+     1450
+    ],
+    "gamingdeputy.com": [
+     1450
+    ]
+   },
+   "registerSeen": 5400,
+   "registerMissingInOurFile": true,
+   "typical": 1450,
+   "sure": true
+  },
+  "Taci Ragno": {
+   "min": 350,
+   "max": 660,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "meowdb.com",
+    "dexerto.com"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     600
+    ],
+    "metaforge.app": [
+     660
+    ],
+    "meowdb.com": [
+     350
+    ],
+    "dexerto.com": [
+     600
+    ]
+   },
+   "registerSeen": 2250,
+   "registerMissingInOurFile": true,
+   "typical": 600,
+   "sure": true
+  },
+  "Truffade Thrax": {
+   "min": 21250,
+   "max": 25000,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "gtatown.com",
+    "meowdb.com"
+   ],
+   "note": "Giorgio's own Thrax was offered 21,250. 21,250 is the offer for Giorgio's own Thrax; 25,000 is one site's round number.",
+   "readings": {
+    "gtatown.com": [
+     25000
+    ],
+    "meowdb.com": [
+     21250
+    ]
+   },
+   "registerSeen": 100000,
+   "sure": false
+  },
+  "Vapid Aleutian": {
+   "min": 2200,
+   "max": 2420,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     2200
+    ],
+    "howtovideogame.com": [
+     2200
+    ],
+    "metaforge.app": [
+     2420
+    ],
+    "gtaboss.gg": [
+     2200
+    ]
+   },
+   "registerSeen": 8150,
+   "registerMissingInOurFile": true,
+   "typical": 2200,
+   "sure": true
+  },
+  "Vapid Caracara 4x4": {
+   "min": 2950,
+   "max": 5000,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     5000
+    ],
+    "howtovideogame.com": [
+     2950
+    ],
+    "metaforge.app": [
+     2950
+    ],
+    "meowdb.com": [
+     2950
+    ],
+    "gtaboss.gg": [
+     5000
+    ]
+   },
+   "registerSeen": 18500,
+   "typical": 5000,
+   "sure": true
+  },
+  "Vapid Dominator": {
+   "min": 1250,
+   "max": 2970,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "2,610 was a Pay 'n' Spray offer.",
+   "readings": {
+    "howtovideogame.com": [
+     2610,
+     1250
+    ],
+    "metaforge.app": [
+     2970
+    ],
+    "meowdb.com": [
+     1250
+    ],
+    "gtaboss.gg": [
+     2700
+    ]
+   },
+   "registerSeen": 9900,
+   "typical": 2700,
+   "sure": true
+  },
+  "Vapid Dominator ASP": {
+   "min": 2925,
+   "max": 3050,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     3050
+    ],
+    "howtovideogame.com": [
+     2925
+    ],
+    "gtaboss.gg": [
+     3050
+    ]
+   },
+   "registerSeen": 11250,
+   "typical": 3050,
+   "sure": true
+  },
+  "Vapid Dominator GT": {
+   "min": 1400,
+   "max": 3245,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     2950,
+     1400
+    ],
+    "space4games.com": [
+     3245
+    ],
+    "gtaboss.gg": [
+     2950
+    ]
+   },
+   "registerSeen": 10750,
+   "typical": 2950,
+   "sure": true
+  },
+  "Vapid Lowline": {
+   "min": 440,
+   "max": 1300,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     1300,
+     440
+    ],
+    "meowdb.com": [
+     750
+    ],
+    "gtaboss.gg": [
+     1300
+    ]
+   },
+   "registerSeen": 4750,
+   "registerMissingInOurFile": true,
+   "typical": 1300,
+   "sure": true
+  },
+  "Vapid Montagne": {
+   "min": 450,
+   "max": 700,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     700,
+     450
+    ],
+    "gtaboss.gg": [
+     700
+    ]
+   },
+   "registerSeen": 2650,
+   "registerMissingInOurFile": true,
+   "typical": 700,
+   "sure": true
+  },
+  "Vapid Montagne Pickup": {
+   "min": 850,
+   "max": 1450,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     1450
+    ],
+    "howtovideogame.com": [
+     850
+    ],
+    "meowdb.com": [
+     1450
+    ],
+    "gtaboss.gg": [
+     1450
+    ]
+   },
+   "registerSeen": 5400,
+   "registerMissingInOurFile": true,
+   "typical": 1450,
+   "sure": true
+  },
+  "Vapid Montagne XL": {
+   "min": 550,
+   "max": 950,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "meowdb.com"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     950
+    ],
+    "howtovideogame.com": [
+     950,
+     550
+    ],
+    "meowdb.com": [
+     550
+    ]
+   },
+   "registerSeen": 3400,
+   "typical": 950,
+   "sure": true
+  },
+  "Vapid Reclaimer": {
+   "min": 2950,
+   "max": 2950,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     2950
+    ],
+    "gtaboss.gg": [
+     2950
+    ]
+   },
+   "registerSeen": 10750,
+   "typical": 2950,
+   "sure": true
+  },
+  "Vapid Rumpo": {
+   "min": 700,
+   "max": 770,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     770
+    ],
+    "gtaboss.gg": [
+     700
+    ]
+   },
+   "registerSeen": 2500,
+   "registerMissingInOurFile": true,
+   "typical": 700,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "Vapid Sandking XL": {
+   "min": 2350,
+   "max": 4400,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     4000
+    ],
+    "metaforge.app": [
+     4400,
+     2350
+    ],
+    "meowdb.com": [
+     4000
+    ],
+    "gtaboss.gg": [
+     4000
+    ]
+   },
+   "registerSeen": 14750,
+   "typical": 4000,
+   "sure": true
+  },
+  "Vapid Sandking XT": {
+   "min": 5700,
+   "max": 5700,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "Jason's own truck read 11,550.",
+   "readings": {
+    "dexerto.com": [
+     5700
+    ],
+    "meowdb.com": [
+     5700
+    ],
+    "gtaboss.gg": [
+     5700
+    ]
+   },
+   "registerSeen": 21000,
+   "typical": 5700,
+   "sure": true
+  },
+  "Vapid Shifter": {
+   "min": 1235,
+   "max": 1950,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "dexerto.com",
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "note": "Cargo adds to the price: 3,495 with a load.",
+   "readings": {
+    "dexerto.com": [
+     1950
+    ],
+    "space4games.com": [
+     1235
+    ],
+    "gtaboss.gg": [
+     1950
+    ]
+   },
+   "registerSeen": 7250,
+   "typical": 1950,
+   "sure": true
+  },
+  "Vapid Speedo": {
+   "min": 1850,
+   "max": 1850,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     1850
+    ],
+    "gtaboss.gg": [
+     1850
+    ]
+   },
+   "registerSeen": 6750,
+   "typical": 1850,
+   "sure": true
+  },
+  "Vapid Stanier G2": {
+   "min": 600,
+   "max": 1000,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     1000
+    ],
+    "howtovideogame.com": [
+     1000,
+     600
+    ],
+    "gtaboss.gg": [
+     1000
+    ]
+   },
+   "registerSeen": 3650,
+   "typical": 1000,
+   "sure": true
+  },
+  "Western Nightblade": {
+   "min": 2500,
+   "max": 2500,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "gtaboss.gg"
+   ],
+   "note": "As a Moses job bike it paid 6,330 to 7,150, plus up to 500 for good condition.",
+   "readings": {
+    "dexerto.com": [
+     2500
+    ],
+    "gtaboss.gg": [
+     2500
+    ]
+   },
+   "registerSeen": 9250,
+   "registerMissingInOurFile": true,
+   "typical": 2500,
+   "sure": true
+  },
+  "Western Sovereign 107": {
+   "min": 800,
+   "max": 1650,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     1000,
+     800
+    ],
+    "gtaboss.gg": [
+     1650
+    ]
+   },
+   "registerSeen": 6150,
+   "registerMissingInOurFile": true,
+   "typical": 1650,
+   "sure": true
+  },
+  "Western Zombie Bobber": {
+   "min": 3400,
+   "max": 3400,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     3400
+    ],
+    "gtaboss.gg": [
+     3400
+    ]
+   },
+   "registerSeen": 12500,
+   "registerMissingInOurFile": true,
+   "typical": 3400,
+   "sure": true
+  },
+  "Willard Transient": {
+   "min": 900,
+   "max": 1950,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "Tested: sold for 1,950; the next one read 900.",
+   "readings": {
+    "dexerto.com": [
+     1950
+    ],
+    "howtovideogame.com": [
+     1950,
+     900
+    ],
+    "gtaboss.gg": [
+     1950
+    ]
+   },
+   "registerSeen": 7150,
+   "registerMissingInOurFile": true,
+   "typical": 1950,
+   "sure": true
+  },
+  "Übermacht APOC": {
+   "min": 750,
+   "max": 1760,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     1520,
+     750
+    ],
+    "metaforge.app": [
+     1760
+    ],
+    "gtaboss.gg": [
+     1600
+    ]
+   },
+   "registerSeen": 6000,
+   "registerMissingInOurFile": true,
+   "typical": 1600,
+   "sure": true
+  },
+  "Übermacht Cypher": {
+   "min": 2950,
+   "max": 6875,
+   "buyer": "Randy while it is on his list; Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "Tested: read 6,250, Randy paid 6,075, and the next one read 2,950.",
+   "readings": {
+    "howtovideogame.com": [
+     6250,
+     2950
+    ],
+    "metaforge.app": [
+     6875
+    ],
+    "meowdb.com": [
+     6250
+    ],
+    "gtaboss.gg": [
+     6250
+    ]
+   },
+   "registerSeen": 23000,
+   "typical": 6250,
+   "sure": true
+  },
+  "Übermacht Rebla GTS": {
+   "min": 5200,
+   "max": 5720,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com",
+    "space4games.com"
+   ],
+   "note": "5,720 was a real Pay 'n' Spray sale.",
+   "readings": {
+    "howtovideogame.com": [
+     5200
+    ],
+    "meowdb.com": [
+     5200
+    ],
+    "space4games.com": [
+     5720
+    ]
+   },
+   "registerSeen": 19150,
+   "typical": 5200,
+   "sure": true
+  },
+  "Andrew Node's Thrax": {
+   "min": 21250,
+   "max": 23375,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     23375
+    ],
+    "meowdb.com": [
+     21250
+    ],
+    "gtaboss.gg": [
+     21250
+    ]
+   },
+   "registerSeen": 70000,
+   "typical": 21250,
+   "sure": true
+  },
+  "Anarchist Dominator": {
+   "min": 1725,
+   "max": 1850,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     1725
+    ],
+    "gtaboss.gg": [
+     1850
+    ]
+   },
+   "registerSeen": 6900,
+   "registerMissingInOurFile": true,
+   "typical": 1850,
+   "sure": true
+  },
+  "Battler Picador": {
+   "min": 2700,
+   "max": 2700,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "dexerto.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     2700
+    ],
+    "gtaboss.gg": [
+     2700
+    ]
+   },
+   "registerSeen": 9900,
+   "registerMissingInOurFile": true,
+   "typical": 2700,
+   "sure": true
+  },
+  "Beer Nuts Yosemite": {
+   "min": 750,
+   "max": 750,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "dexerto.com"
+   ],
+   "note": "Only a low reading found; a first sale is likely higher.",
+   "readings": {
+    "dexerto.com": [
+     750
+    ]
+   },
+   "registerSeen": 5750,
+   "registerMissingInOurFile": true,
+   "sure": false
+  },
+  "Big Cat Furia": {
+   "min": 20885,
+   "max": 20950,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     20950,
+     20885
+    ],
+    "gtaboss.gg": [
+     20950
+    ]
+   },
+   "registerSeen": 66250,
+   "registerMissingInOurFile": true,
+   "typical": 20950,
+   "sure": true
+  },
+  "Black Moth Kamacho": {
+   "min": 14595,
+   "max": 17105,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "Tested at Pay 'n' Spray: 14,595 damaged, 15,550 after repair.",
+   "readings": {
+    "metaforge.app": [
+     16315,
+     15550,
+     14595
+    ],
+    "meowdb.com": [
+     17105,
+     16170
+    ],
+    "gtaboss.gg": [
+     15550
+    ]
+   },
+   "registerSeen": 6700,
+   "typical": 15550,
+   "sure": true
+  },
+  "Black Widow Emerus": {
+   "min": 30000,
+   "max": 30000,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "dexerto.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     30000
+    ],
+    "gtaboss.gg": [
+     30000
+    ]
+   },
+   "registerSeen": 29900,
+   "typical": 30000,
+   "sure": true
+  },
+  "Bloodbath Phoenix": {
+   "min": 8350,
+   "max": 9185,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "One guide sold it for 8,350 at Pay 'n' Spray.",
+   "readings": {
+    "metaforge.app": [
+     9185,
+     8350
+    ],
+    "meowdb.com": [
+     8350
+    ],
+    "gtaboss.gg": [
+     8350
+    ]
+   },
+   "registerSeen": 3550,
+   "registerMissingInOurFile": true,
+   "typical": 8350,
+   "sure": true
+  },
+  "Bloodless Jugular": {
+   "min": 9650,
+   "max": 10615,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg",
+    "gtaboom.com"
+   ],
+   "note": "Randy paid 9,650 plus 5,000 for good condition in one test.",
+   "readings": {
+    "metaforge.app": [
+     10615
+    ],
+    "gtaboss.gg": [
+     9650
+    ]
+   },
+   "registerSeen": 28550,
+   "typical": 9650,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "Bourbon Windsor": {
+   "min": 22150,
+   "max": 24000,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     24000
+    ],
+    "gtaboss.gg": [
+     22150
+    ]
+   },
+   "registerSeen": 9500,
+   "typical": 22150,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "Broken Oak Bobcat": {
+   "min": 4000,
+   "max": 4000,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "meowdb.com"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     4000
+    ]
+   },
+   "registerSeen": 14750,
+   "registerMissingInOurFile": true,
+   "typical": 4000,
+   "sure": false
+  },
+  "Burnished Alvino": {
+   "min": 1450,
+   "max": 2450,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     1450
+    ],
+    "gtaboss.gg": [
+     2450
+    ]
+   },
+   "registerSeen": 9150,
+   "typical": 2450,
+   "sure": true
+  },
+  "Charred Toros": {
+   "min": 20950,
+   "max": 23045,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     22835
+    ],
+    "meowdb.com": [
+     23045
+    ],
+    "gtaboss.gg": [
+     20950
+    ]
+   },
+   "registerSeen": 8950,
+   "typical": 20950,
+   "sure": true
+  },
+  "Cherry Bomb Chino": {
+   "min": 12395,
+   "max": 13695,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtabites.com",
+    "gtaboss.gg"
+   ],
+   "note": "12,395 was a real Pay 'n' Spray sale.",
+   "readings": {
+    "metaforge.app": [
+     13695,
+     12395
+    ],
+    "gtabites.com": [
+     12425
+    ],
+    "gtaboss.gg": [
+     12450
+    ]
+   },
+   "registerSeen": 5300,
+   "registerMissingInOurFile": true,
+   "typical": 12450,
+   "sure": true
+  },
+  "Class Act Comet": {
+   "min": 11050,
+   "max": 17050,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg",
+    "xboxplay.games"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     17050,
+     11050
+    ],
+    "gtaboss.gg": [
+     15500
+    ],
+    "xboxplay.games": [
+     15500
+    ]
+   },
+   "registerSeen": 34250,
+   "typical": 15500,
+   "sure": true
+  },
+  "Cotton Candy Devanity": {
+   "min": 5900,
+   "max": 5900,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     5900
+    ],
+    "gtaboss.gg": [
+     5900
+    ]
+   },
+   "registerSeen": 21750,
+   "typical": 5900,
+   "sure": true
+  },
+  "Cultivator Sandking": {
+   "min": 14700,
+   "max": 16095,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     16095
+    ],
+    "gtaboss.gg": [
+     14700
+    ]
+   },
+   "registerSeen": 6300,
+   "typical": 14700,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "Dante's Vitello": {
+   "min": 8050,
+   "max": 17150,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     10100,
+     8050
+    ],
+    "gtaboss.gg": [
+     17150
+    ]
+   },
+   "registerSeen": 43750,
+   "typical": 17150,
+   "sure": true
+  },
+  "Darkling Dominator": {
+   "min": 2925,
+   "max": 3050,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "dexerto.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     2925
+    ],
+    "gtaboss.gg": [
+     3050
+    ]
+   },
+   "registerSeen": 11250,
+   "registerMissingInOurFile": true,
+   "typical": 3050,
+   "sure": true
+  },
+  "Devil's Rope Gauntlet": {
+   "min": 19900,
+   "max": 21890,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     21890
+    ],
+    "gtaboss.gg": [
+     19900
+    ]
+   },
+   "registerSeen": 8500,
+   "typical": 19900,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "Dirt Rocket Zombie Bobber": {
+   "min": 3400,
+   "max": 3400,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     3400
+    ],
+    "gtaboss.gg": [
+     3400
+    ]
+   },
+   "registerSeen": 12500,
+   "registerMissingInOurFile": true,
+   "typical": 3400,
+   "sure": true
+  },
+  "Dolce Vita RSX": {
+   "min": 7800,
+   "max": 16600,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     7800
+    ],
+    "gtaboss.gg": [
+     16600
+    ]
+   },
+   "registerSeen": 40650,
+   "typical": 16600,
+   "sure": true
+  },
+  "Dragon Gate Furia": {
+   "min": 29115,
+   "max": 30000,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "One Pay 'n' Spray offer.",
+   "readings": {
+    "meowdb.com": [
+     29115
+    ],
+    "gtaboss.gg": [
+     30000
+    ]
+   },
+   "registerSeen": 36250,
+   "registerMissingInOurFile": true,
+   "typical": 30000,
+   "sure": true
+  },
+  "Drifter Elegy": {
+   "min": 2175,
+   "max": 4110,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     4110,
+     3725,
+     2175
+    ],
+    "gtaboss.gg": [
+     3850,
+     3725
+    ]
+   },
+   "registerSeen": 14250,
+   "typical": 3850,
+   "sure": true
+  },
+  "DriveShaft Youga": {
+   "min": 2775,
+   "max": 2900,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     2775
+    ],
+    "gtaboss.gg": [
+     2900
+    ]
+   },
+   "registerSeen": 10650,
+   "registerMissingInOurFile": true,
+   "typical": 2900,
+   "sure": true
+  },
+  "Emancipator Stallion": {
+   "min": 3190,
+   "max": 7450,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "Sites disagree: 3,190 (register 10,650, close to the normal Stallion's numbers) on one, 7,450 (register 3,200) on another.",
+   "readings": {
+    "metaforge.app": [
+     3190
+    ],
+    "gtaboss.gg": [
+     7450
+    ]
+   },
+   "registerSeen": 10650,
+   "registerMissingInOurFile": true,
+   "sure": false
+  },
+  "Firebug Dominator": {
+   "min": 6950,
+   "max": 7205,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     7205
+    ],
+    "gtaboss.gg": [
+     6950
+    ]
+   },
+   "registerSeen": 2950,
+   "typical": 6950,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "Freddie's Dubsta": {
+   "min": 14500,
+   "max": 14500,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     14500
+    ],
+    "gtaboss.gg": [
+     14500
+    ]
+   },
+   "registerSeen": 6250,
+   "registerMissingInOurFile": true,
+   "typical": 14500,
+   "sure": true
+  },
+  "Fruit Outlet Walton": {
+   "min": 950,
+   "max": 970,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "alcasthq.com",
+    "gtabase.com"
+   ],
+   "note": "One scan shows no fee: it may not be possible to register it.",
+   "readings": {
+    "metaforge.app": [
+     970
+    ],
+    "alcasthq.com": [
+     950
+    ],
+    "gtabase.com": [
+     970
+    ]
+   },
+   "typical": 950,
+   "sure": true
+  },
+  "Ghosts Exposed Parkland": {
+   "min": 3135,
+   "max": 3135,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gamingdeputy.com"
+   ],
+   "note": "Probably with 10% extra: the normal Parkland is 2,850 on another site.",
+   "readings": {
+    "metaforge.app": [
+     3135
+    ],
+    "gamingdeputy.com": [
+     3135
+    ]
+   },
+   "registerSeen": 10500,
+   "registerMissingInOurFile": true,
+   "sure": false
+  },
+  "Gilded Dubsta": {
+   "min": 3350,
+   "max": 5650,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     3350
+    ],
+    "gtaboss.gg": [
+     5650
+    ]
+   },
+   "registerSeen": 20750,
+   "registerMissingInOurFile": true,
+   "typical": 5650,
+   "sure": true
+  },
+  "Gold Rope Infernus": {
+   "min": 9200,
+   "max": 17160,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     17160,
+     9200
+    ],
+    "meowdb.com": [
+     9200
+    ],
+    "gtaboss.gg": [
+     15600
+    ]
+   },
+   "registerSeen": 34750,
+   "typical": 15600,
+   "sure": true
+  },
+  "Gold Rush Tempesta": {
+   "min": 16300,
+   "max": 16300,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "dexerto.com",
+    "gtaboss.gg"
+   ],
+   "note": "Randy paid 14,815.",
+   "readings": {
+    "dexerto.com": [
+     16300
+    ],
+    "gtaboss.gg": [
+     16300
+    ]
+   },
+   "registerSeen": 38750,
+   "registerMissingInOurFile": true,
+   "typical": 16300,
+   "sure": true
+  },
+  "Gunrunner Kamacho": {
+   "min": 15550,
+   "max": 16140,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     16140
+    ],
+    "gtaboss.gg": [
+     15550
+    ]
+   },
+   "registerSeen": 6700,
+   "registerMissingInOurFile": true,
+   "typical": 15550,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "Hellraiser Avarus": {
+   "min": 1900,
+   "max": 1900,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "dexerto.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     1900
+    ],
+    "gtaboss.gg": [
+     1900
+    ]
+   },
+   "registerSeen": 7000,
+   "registerMissingInOurFile": true,
+   "typical": 1900,
+   "sure": true
+  },
+  "Lipgloss Vitello": {
+   "min": 8050,
+   "max": 17150,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     8050
+    ],
+    "gtaboss.gg": [
+     17150
+    ]
+   },
+   "registerSeen": 43750,
+   "registerMissingInOurFile": true,
+   "typical": 17150,
+   "sure": true
+  },
+  "Monarch Avarus": {
+   "min": 4900,
+   "max": 5390,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     5390
+    ],
+    "gtaboss.gg": [
+     4900
+    ]
+   },
+   "registerSeen": 2100,
+   "registerMissingInOurFile": true,
+   "typical": 4900,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "Murica Dominator": {
+   "min": 3050,
+   "max": 3050,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "dexerto.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     3050
+    ],
+    "gtaboss.gg": [
+     3050
+    ]
+   },
+   "registerSeen": 11250,
+   "registerMissingInOurFile": true,
+   "typical": 3050,
+   "sure": true
+  },
+  "Narcos Cavalcade": {
+   "min": 9735,
+   "max": 9735,
+   "buyer": "Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "Two sites print the same number, which is also the normal Cavalcade XL with 10% extra (8,850 without).",
+   "readings": {
+    "metaforge.app": [
+     9735
+    ],
+    "gtaboss.gg": [
+     9735
+    ]
+   },
+   "registerSeen": 28250,
+   "sure": false
+  },
+  "Nightlight Schafter": {
+   "min": 8500,
+   "max": 9350,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "8,500 was a real Pay 'n' Spray sale.",
+   "readings": {
+    "metaforge.app": [
+     9350,
+     8500
+    ],
+    "gtaboss.gg": [
+     8500
+    ]
+   },
+   "registerSeen": 3650,
+   "typical": 8500,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "Oxygen Zombie Bobber": {
+   "min": 3400,
+   "max": 3400,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     3400
+    ],
+    "gtaboss.gg": [
+     3400
+    ]
+   },
+   "registerSeen": 12500,
+   "registerMissingInOurFile": true,
+   "typical": 3400,
+   "sure": true
+  },
+  "Pink Gin Tulip": {
+   "min": 5150,
+   "max": 6325,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "Tested at Pay 'n' Spray: 5,150 damaged, 5,750 after repair.",
+   "readings": {
+    "metaforge.app": [
+     6325,
+     5750,
+     5150
+    ],
+    "gtaboss.gg": [
+     5750
+    ]
+   },
+   "registerSeen": 2450,
+   "registerMissingInOurFile": true,
+   "typical": 5750,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "Princess Jubilee": {
+   "min": 15650,
+   "max": 15650,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     15650
+    ],
+    "gtaboss.gg": [
+     15650
+    ]
+   },
+   "registerSeen": 34900,
+   "registerMissingInOurFile": true,
+   "typical": 15650,
+   "sure": true
+  },
+  "Purple Drank Emerus": {
+   "min": 27620,
+   "max": 33000,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg",
+    "gtabites.com"
+   ],
+   "note": "Guides disagree on its tracker: none or standard.",
+   "readings": {
+    "metaforge.app": [
+     32635,
+     30000
+    ],
+    "meowdb.com": [
+     33000,
+     27620
+    ],
+    "gtaboss.gg": [
+     30000
+    ],
+    "gtabites.com": [
+     33000
+    ]
+   },
+   "registerSeen": 29900,
+   "typical": 30000,
+   "sure": true
+  },
+  "Queen Bee Paragon": {
+   "min": 15050,
+   "max": 15050,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "dexerto.com"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     15050
+    ]
+   },
+   "registerSeen": 31400,
+   "typical": 15050,
+   "sure": true
+  },
+  "Revenant Gauntlet": {
+   "min": 6095,
+   "max": 6450,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     6095
+    ],
+    "gtaboss.gg": [
+     6450
+    ]
+   },
+   "registerSeen": 23750,
+   "registerMissingInOurFile": true,
+   "typical": 6450,
+   "sure": true
+  },
+  "Rocket Slamvan": {
+   "min": 4375,
+   "max": 4750,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "Sites disagree: 4,375 (register 11,500) on one, 4,750 (register 17,500, the normal Slamvan's numbers) on another.",
+   "readings": {
+    "meowdb.com": [
+     4375
+    ],
+    "gtaboss.gg": [
+     4750
+    ]
+   },
+   "registerSeen": 11500,
+   "registerMissingInOurFile": true,
+   "sure": false
+  },
+  "Royal Ruby Emerus": {
+   "min": 30000,
+   "max": 33000,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "space4games.com",
+    "metaforge.app",
+    "meowdb.com",
+    "gtatown.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "space4games.com": [
+     33000
+    ],
+    "metaforge.app": [
+     33000
+    ],
+    "meowdb.com": [
+     33000
+    ],
+    "gtatown.com": [
+     30000
+    ],
+    "gtaboss.gg": [
+     30000
+    ]
+   },
+   "registerSeen": 29900,
+   "typical": 30000,
+   "sure": true
+  },
+  "Seafoam Picador": {
+   "min": 2700,
+   "max": 2700,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "dexerto.com"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     2700
+    ]
+   },
+   "registerSeen": 9900,
+   "registerMissingInOurFile": true,
+   "typical": 2700,
+   "sure": true
+  },
+  "Searing Zombie Bobber": {
+   "min": 8750,
+   "max": 9625,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     9625
+    ],
+    "gtaboss.gg": [
+     8750
+    ]
+   },
+   "registerSeen": 3750,
+   "registerMissingInOurFile": true,
+   "typical": 8750,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "Seaspray Emerus": {
+   "min": 19900,
+   "max": 21890,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     21890,
+     19900
+    ],
+    "gtaboss.gg": [
+     19900,
+     21890
+    ]
+   },
+   "registerSeen": 59900,
+   "typical": 19900,
+   "sure": true
+  },
+  "Smuggler Caracara": {
+   "min": 5415,
+   "max": 5900,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     5855
+    ],
+    "meowdb.com": [
+     5415
+    ],
+    "gtaboss.gg": [
+     5900
+    ]
+   },
+   "registerSeen": 5550,
+   "typical": 5900,
+   "sure": true
+  },
+  "Splattered Vitello": {
+   "min": 8050,
+   "max": 17150,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     8050
+    ],
+    "gtaboss.gg": [
+     17150,
+     8050
+    ]
+   },
+   "registerSeen": 43750,
+   "typical": 17150,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "Status RSX": {
+   "min": 16475,
+   "max": 16600,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "dexerto.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     16475
+    ],
+    "gtaboss.gg": [
+     16600
+    ]
+   },
+   "registerSeen": 40650,
+   "typical": 16600,
+   "sure": true
+  },
+  "Teniente Manana": {
+   "min": 3450,
+   "max": 3795,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     3795,
+     3450
+    ],
+    "gtaboss.gg": [
+     3450
+    ]
+   },
+   "registerSeen": 1450,
+   "registerMissingInOurFile": true,
+   "typical": 3450,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "Thicc Esskey": {
+   "min": 1150,
+   "max": 1150,
+   "buyer": "Depends on the tracker your scan shows",
+   "src": [
+    "meowdb.com"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     1150
+    ]
+   },
+   "registerSeen": 4250,
+   "registerMissingInOurFile": true,
+   "typical": 1150,
+   "sure": false
+  },
+  "Truth & Justice Caracara": {
+   "min": 5900,
+   "max": 6490,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "5,900 was a real Moses sale.",
+   "readings": {
+    "metaforge.app": [
+     6490,
+     5900
+    ],
+    "meowdb.com": [
+     5900
+    ],
+    "gtaboss.gg": [
+     5900
+    ]
+   },
+   "registerSeen": 5550,
+   "typical": 5900,
+   "sure": true
+  },
+  "Tsunami Zorrusso": {
+   "min": 21250,
+   "max": 23375,
+   "buyer": "Randy, or Pay 'n' Spray after the '64 Mamba GT job",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     23375
+    ],
+    "gtaboss.gg": [
+     21250
+    ]
+   },
+   "registerSeen": 87400,
+   "typical": 21250,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  },
+  "Verdant Buccaneer": {
+   "min": 6600,
+   "max": 7085,
+   "buyer": "Moses or Pay 'n' Spray",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     7085
+    ],
+    "gtaboss.gg": [
+     6600
+    ]
+   },
+   "registerSeen": 2800,
+   "registerMissingInOurFile": true,
+   "typical": 6600,
+   "sure": true,
+   "basis": "two guide sites, no scan table"
+  }
+ },
+ "unmatched": {
+  "Vanessa's Growler": {
+   "min": 20600,
+   "max": 22660,
+   "buyer": "",
+   "src": [
+    "dexerto.com",
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "note": "Free car from the story, nothing to pay to keep it.",
+   "readings": {
+    "dexerto.com": [
+     20600
+    ],
+    "space4games.com": [
+     22660
+    ],
+    "gtaboss.gg": [
+     20600
+    ]
+   },
+   "registerSeen": 29450,
+   "typical": 20600,
+   "sure": true
+  },
+  "Spiderweb Coquette": {
+   "min": 11200,
+   "max": 11200,
+   "buyer": "",
+   "src": [
+    "dexerto.com",
+    "space4games.com"
+   ],
+   "note": "",
+   "readings": {
+    "dexerto.com": [
+     11200
+    ],
+    "space4games.com": [
+     11200
+    ]
+   },
+   "registerSeen": 8750,
+   "typical": 11200,
+   "sure": true
+  },
+  "Copperheads Gauntlet": {
+   "min": 9200,
+   "max": 10120,
+   "buyer": "",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     10120
+    ],
+    "gtaboss.gg": [
+     9200
+    ]
+   },
+   "registerSeen": 28400,
+   "typical": 9200,
+   "sure": true
+  },
+  "Red Hot Hustler": {
+   "min": 5950,
+   "max": 6545,
+   "buyer": "",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     6545
+    ],
+    "gtaboss.gg": [
+     5950
+    ]
+   },
+   "registerSeen": 6550,
+   "typical": 5950,
+   "sure": true
+  },
+  "Grady's Slamvan": {
+   "min": 4750,
+   "max": 5225,
+   "buyer": "",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     5225
+    ],
+    "gtaboss.gg": [
+     4750
+    ]
+   },
+   "registerSeen": 17500,
+   "typical": 4750,
+   "sure": true
+  },
+  "Holdout Sungrazer": {
+   "min": 4620,
+   "max": 4620,
+   "buyer": "",
+   "src": [
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     4620
+    ]
+   },
+   "registerSeen": 15500,
+   "sure": false
+  },
+  "DriveShaft Devanity": {
+   "min": 6490,
+   "max": 6490,
+   "buyer": "",
+   "src": [
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     6490
+    ]
+   },
+   "registerSeen": 21750,
+   "sure": false
+  },
+  "Mountain Yosemite": {
+   "min": 2200,
+   "max": 2200,
+   "buyer": "",
+   "src": [
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     2200
+    ]
+   },
+   "registerSeen": 6250,
+   "sure": false
+  },
+  "Beach Candy Bobcat": {
+   "min": 2145,
+   "max": 2145,
+   "buyer": "",
+   "src": [
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     2145
+    ]
+   },
+   "registerSeen": 2150,
+   "sure": false
+  },
+  "Circles of Hell Youga": {
+   "min": 3190,
+   "max": 3190,
+   "buyer": "",
+   "src": [
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     3190
+    ]
+   },
+   "registerSeen": 3200,
+   "sure": false
+  },
+  "Elven Queen Youga": {
+   "min": 3190,
+   "max": 3190,
+   "buyer": "",
+   "src": [
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     3190
+    ]
+   },
+   "registerSeen": 3200,
+   "sure": false
+  },
+  "Tropic Dawn Youga": {
+   "min": 3190,
+   "max": 3190,
+   "buyer": "",
+   "src": [
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     3190
+    ]
+   },
+   "registerSeen": 3200,
+   "sure": false
+  },
+  "Third Eye Youga": {
+   "min": 1595,
+   "max": 1595,
+   "buyer": "",
+   "src": [
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     1595
+    ]
+   },
+   "registerSeen": 5400,
+   "sure": false
+  },
+  "Truther Burrito": {
+   "min": 2365,
+   "max": 2365,
+   "buyer": "",
+   "src": [
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     2365
+    ]
+   },
+   "registerSeen": 2400,
+   "sure": false
+  },
+  "Bugstars Burrito": {
+   "min": 2260,
+   "max": 2365,
+   "buyer": "",
+   "src": [
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     2365,
+     2260
+    ]
+   },
+   "sure": false
+  },
+  "Vapid Riata": {
+   "min": 1800,
+   "max": 1800,
+   "buyer": "",
+   "src": [
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     1800
+    ]
+   },
+   "registerSeen": 11250,
+   "sure": false
+  },
+  "Audacity Sandking": {
+   "min": 9635,
+   "max": 10350,
+   "buyer": "",
+   "src": [
+    "howtovideogame.com"
+   ],
+   "note": "9,635 was a real Pay 'n' Spray sale.",
+   "readings": {
+    "howtovideogame.com": [
+     10350,
+     9635
+    ]
+   },
+   "registerSeen": 4400,
+   "sure": false
+  },
+  "Finns Reclaimer": {
+   "min": 2165,
+   "max": 2255,
+   "buyer": "",
+   "src": [
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     2255,
+     2165
+    ]
+   },
+   "registerSeen": 7500,
+   "sure": false
+  },
+  "Smush! Ganado": {
+   "min": 1730,
+   "max": 1730,
+   "buyer": "",
+   "src": [
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     1730
+    ]
+   },
+   "sure": false
+  },
+  "Caliente Picador": {
+   "min": 7520,
+   "max": 7520,
+   "buyer": "",
+   "src": [
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     7520
+    ]
+   },
+   "registerSeen": 2950,
+   "sure": false
+  },
+  "Martha's Vamos": {
+   "min": 1510,
+   "max": 1600,
+   "buyer": "",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     1510
+    ],
+    "gtaboss.gg": [
+     1600
+    ]
+   },
+   "registerSeen": 1800,
+   "typical": 1600,
+   "sure": true
+  },
+  "Moses' Sultan": {
+   "min": 3800,
+   "max": 3800,
+   "buyer": "",
+   "src": [
+    "meowdb.com",
+    "gtaboss.gg"
+   ],
+   "note": "Reward for finishing the Moses jobs.",
+   "readings": {
+    "meowdb.com": [
+     3800
+    ],
+    "gtaboss.gg": [
+     3800
+    ]
+   },
+   "registerSeen": 1600,
+   "typical": 3800,
+   "sure": true
+  },
+  "Highwayman Sanchez": {
+   "min": 2750,
+   "max": 2750,
+   "buyer": "",
+   "src": [
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "Real sale to Moses.",
+   "readings": {
+    "howtovideogame.com": [
+     2750
+    ],
+    "gtaboss.gg": [
+     2750
+    ]
+   },
+   "registerSeen": 1200,
+   "typical": 2750,
+   "sure": true
+  },
+  "'50 Albany Hermes": {
+   "min": 5850,
+   "max": 6435,
+   "buyer": "",
+   "src": [
+    "op.gg",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "op.gg": [
+     6435
+    ],
+    "gtaboss.gg": [
+     5850
+    ]
+   },
+   "typical": 5850,
+   "registerSeen": 21650,
+   "sure": true
+  },
+  "Übermacht FCR 1000": {
+   "min": 1130,
+   "max": 1200,
+   "buyer": "",
+   "src": [
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "howtovideogame.com": [
+     1200,
+     1130
+    ],
+    "gtaboss.gg": [
+     1200
+    ]
+   },
+   "registerSeen": 4450,
+   "typical": 1200,
+   "sure": true
+  },
+  "Hung Carbon RS": {
+   "min": 2400,
+   "max": 2640,
+   "buyer": "",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     2640
+    ],
+    "gtaboss.gg": [
+     2400
+    ]
+   },
+   "registerSeen": 2600,
+   "typical": 2400,
+   "sure": true
+  },
+  "Midnight Sun Avarus": {
+   "min": 2475,
+   "max": 2475,
+   "buyer": "",
+   "src": [
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     2475
+    ]
+   },
+   "registerSeen": 7000,
+   "sure": false
+  },
+  "Magma Cliffhanger": {
+   "min": 2550,
+   "max": 2805,
+   "buyer": "",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     2805
+    ],
+    "gtaboss.gg": [
+     2550
+    ]
+   },
+   "registerSeen": 9400,
+   "typical": 2550,
+   "sure": true
+  },
+  "Sludge Wraith Injection": {
+   "min": 1500,
+   "max": 1650,
+   "buyer": "",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     1650
+    ],
+    "gtaboss.gg": [
+     1500
+    ]
+   },
+   "registerSeen": 4650,
+   "typical": 1500,
+   "sure": true
+  },
+  "'67 Vapid Dominator Buggy": {
+   "min": 5500,
+   "max": 5500,
+   "buyer": "",
+   "src": [
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     5500
+    ]
+   },
+   "sure": false
+  },
+  "Axanthic Transgressor": {
+   "min": 15050,
+   "max": 15050,
+   "buyer": "",
+   "src": [
+    "metaforge.app",
+    "gtaboss.gg"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     15050
+    ],
+    "gtaboss.gg": [
+     15050
+    ]
+   },
+   "registerSeen": 100,
+   "typical": 15050,
+   "sure": true
+  },
+  "Endurance Mamba GT": {
+   "min": 20650,
+   "max": 20650,
+   "buyer": "",
+   "src": [
+    "metaforge.app"
+   ],
+   "note": "",
+   "readings": {
+    "metaforge.app": [
+     20650
+    ]
+   },
+   "registerSeen": 100,
+   "sure": false
+  },
+  "Giorgio's Thrax": {
+   "min": 21250,
+   "max": 21250,
+   "buyer": "",
+   "src": [
+    "meowdb.com"
+   ],
+   "note": "",
+   "readings": {
+    "meowdb.com": [
+     21250
+    ]
+   },
+   "registerSeen": 100000,
+   "sure": false
+  },
+  "'55 Vapid Stanier": {
+   "min": 3950,
+   "max": 7250,
+   "buyer": "",
+   "src": [
+    "howtovideogame.com",
+    "gtaboss.gg"
+   ],
+   "note": "Cannot be sold: bonus car from the Vintage Vice City Pack. The card still shows a value.",
+   "readings": {
+    "howtovideogame.com": [
+     7250
+    ],
+    "gtaboss.gg": [
+     3950
+    ]
+   },
+   "sure": false
+  }
+ },
+ "buyers": [
+  {
+   "name": "Moses",
+   "where": "Watkins Auto Parts, Port Gellhorn",
+   "takes": "Cars and motorbikes with no tracker. Not ones taken right by his shop, not while you are wanted.",
+   "from": "Chapter 2, after the story mission \"Moses\"",
+   "min": 600,
+   "max": 5900,
+   "note": "Ordinary cars paid 600 to 1,300 in one tester's game; guides say about 1,000 to 3,000. Unusual cars paid more: 2,750 for a Highwayman Sanchez, 5,900 for the Truth & Justice Caracara. After each sale he waits, about two minutes by most guides. He can also stop for the day (\"maximum budget\"); nobody gives the amount. His seven wanted cars pay above their value, plus up to 500 for good condition. Guides agree he refuses every tracked car in Chapter 2; whether he takes standard trackers from Chapter 3 is disputed (one says yes, most send you to Pay 'n' Spray).",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com",
+    "metaforge.app",
+    "gtabase.com",
+    "space4games.com",
+    "gtaboss.gg"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Pay 'n' Spray",
+   "where": "19 shops across the map",
+   "takes": "Cars and motorbikes with no tracker or a standard tracker. Advanced trackers only after you bring Randy the '64 Declasse Mamba GT; a message about a day later confirms it.",
+   "from": "Early Chapter 3",
+   "min": 1400,
+   "max": 15550,
+   "note": "Up to 3 cars per 24 in-game hours. A normal standard-tracker car brings about 2,500 to 4,000 or more. min and max here are real sales reported by testers, not limits. One map counts 20 shops, the others 19.",
+   "src": [
+    "game8.co",
+    "gtabase.com",
+    "powerpyx.com",
+    "metaforge.app",
+    "howtovideogame.com",
+    "timesaver.gg",
+    "gtaboss.gg"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Randy",
+   "where": "Leonida Auto World, Balsero, far north-west of Vice City",
+   "takes": "The cars on his Wish List, any tracker. After the Mamba GT job, guides say any car with an advanced tracker.",
+   "from": "Chapter 3; you meet him in \"Car Service\", the Wish List opens after \"Clonin' Keys, Makin' GS\" (the Zorrusso)",
+   "min": 5480,
+   "max": 21250,
+   "note": "He pays about the value on the card less damage. A car in good shape earns 5,000 or 7,500 more on most, 10,000 on the Zorrusso and a few others. Recorded base payments: 5,480 to 5,650 (Dubsta) up to 21,250 (Zorrusso). One site delivered 18. Each list car pays once. Guides count 15 to 22 cars. The petrol station across the road repairs. min and max are without the bonus.",
+   "src": [
+    "howtovideogame.com",
+    "timesaver.gg",
+    "rarethief.com",
+    "gtaplaybook.com",
+    "metaforge.app",
+    "gtaboom.com",
+    "gtaboss.gg"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Yasmani",
+   "where": "Tropik Haze smoke shop, Little Cuba, Vice City",
+   "takes": "NOT cars. Jewellery, marked bills and other stolen goods.",
+   "from": "Chapter 3, after \"Boobie Time\"",
+   "min": null,
+   "max": null,
+   "note": "Listed only to rule him out as a car buyer.",
+   "src": [
+    "nerdschalk.com",
+    "redbull.com",
+    "gtaboom.com",
+    "games.gg"
+   ],
+   "sure": true
+  }
+ ],
+ "rules": [
+  {
+   "text": "The WAiNK app scan shows Sell Value and Cost to Register, from Chapter 2. The map card at a buyer shows it too.",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com",
+    "gtabase.com"
+   ],
+   "sure": true
+  },
+  {
+   "text": "TESTED: the cost to register never changed between scans (67 models read two or more times). The sell value did change.",
+   "src": [
+    "howtovideogame.com"
+   ],
+   "sure": true
+  },
+  {
+   "text": "TESTED: scans in Chapter 2 read about three fifths of later ones for the same model. The jump came around the start of Chapter 3. Example: Karin Contender 6,600, then 11,200.",
+   "src": [
+    "howtovideogame.com"
+   ],
+   "sure": true
+  },
+  {
+   "text": "TESTED: after you sell a model, the next one of the same model reads much lower, about half (Cypher 6,250 to 2,950, Transient 1,950 to 900). None of the four followed had recovered by the last scan. Only one site tested this.",
+   "src": [
+    "howtovideogame.com"
+   ],
+   "sure": true
+  },
+  {
+   "text": "One tester saw cars Randy wants read a little over double what the same model read later (Dubsta 5,650, then 2,650). The high number is the same one other sites print as the ordinary value, so this is probably the after-a-sale drop and not a Randy extra.",
+   "src": [
+    "howtovideogame.com"
+   ],
+   "sure": false
+  },
+  {
+   "text": "TESTED: damage lowers the price and repair brings it back: Black Moth Kamacho 14,595 to 15,550, Pink Gin Tulip 5,150 to 5,750, Cavalcade XL 3,770 down to 3,330.",
+   "src": [
+    "metaforge.app",
+    "howtovideogame.com"
+   ],
+   "sure": true
+  },
+  {
+   "text": "Link between fee and value, measured by one site on its list of 104 scanned vehicles, best card per model: the fee ran from about 2 to about 8 times the sell value, middle about 3.7 times. From Chapter 3 the value is a little over a quarter of the fee; a few top cars sell for close to half (Comet S2, '95 Cheetah, Jubilee, '96 Infernus). Not a fixed rule: many one-off cars break it, some sell for more than their fee. Do not use it to fill gaps.",
+   "src": [
+    "howtovideogame.com"
+   ],
+   "sure": true
+  },
+  {
+   "text": "GTA+ members get 10% more when they sell a car they own (registered). It has to be switched on in Settings, Account, GTA+ Boosts. Whether it also raises stolen cars is not stated.",
+   "src": [
+    "meowdb.com",
+    "howtovideogame.com",
+    "space4games.com",
+    "thegameswiki.com"
+   ],
+   "sure": true
+  },
+  {
+   "text": "OUR OBSERVATION: metaforge, space4games and op.gg values are very often exactly 1.10 times the ones on dexerto, howtovideogame and gtaboss. Probably a 10% bonus was on. `typical` leaves it out.",
+   "src": [
+    "comparison of the sites"
+   ],
+   "sure": false
+  },
+  {
+   "text": "Cargo in a van adds to its price: Shifter 1,235 empty, 3,495 loaded; Burrito 4,225 loaded.",
+   "src": [
+    "space4games.com",
+    "metaforge.app"
+   ],
+   "sure": true
+  },
+  {
+   "text": "Bonus cars from an edition, a pack or GTA+ cannot be sold (\"Can't sell bonus vehicles\").",
+   "src": [
+    "howtovideogame.com",
+    "meowdb.com"
+   ],
+   "sure": true
+  },
+  {
+   "text": "Boats, planes and helicopters have no buyer, so they have no sale value.",
+   "src": [
+    "gtabase.com",
+    "gta-xtreme.com"
+   ],
+   "sure": true
+  },
+  {
+   "text": "One-off cars can be sold. Whether they come back is disputed: some guides say cars parked at a fixed spot return after a day or two even if sold, others say a sold one is gone. Cars from hideouts and rewards are said not to return. One player sold a Rancher at a fixed spot and found it back a day or two later; hideout cars he sold did not return. Safest: only sell one you do not want to keep.",
+   "src": [
+    "gta6stats.com",
+    "gtadojo.com",
+    "gta6autos.com",
+    "discoverleonida.app",
+    "meowdb.com"
+   ],
+   "sure": false
+  },
+  {
+   "text": "No source found that removing a tracker, or registering a car, raises the sale price.",
+   "src": [
+    "gamertagmythras.com"
+   ],
+   "sure": false
+  },
+  {
+   "text": "OUR OBSERVATION: most gaps between sites are the same car at a different moment. Taking the ordinary value as 1, early (Chapter 2) cards read about 0.59, cards after you sold one of that model about 0.47, and some sites 1.10. Two cars of one model can also differ a little.",
+   "src": [
+    "comparison of the sites",
+    "howtovideogame.com"
+   ],
+   "sure": false
+  }
+ ],
+ "noBuyer": [
+  "Airgator Airboat 09",
+  "Atlantic Volatus",
+  "Big Game Airboat",
+  "Black Dragon Maverick",
+  "Blade 500",
+  "Blazing Mallard",
+  "Bombora S23 CCS",
+  "Bottcher 015A",
+  "Bottcher Buzzard",
+  "Bottcher Duster",
+  "Buckingham Maverick",
+  "Buckingham Police Maverick",
+  "Buckingham Shamal",
+  "Buckingham Swift",
+  "Buckingham Valkyrie",
+  "Buckingham Volatus",
+  "Calder CB69",
+  "Calder Dibnah",
+  "Calder Marquis",
+  "Calder Shasa",
+  "Calder Torlan",
+  "Calder Yakuruna",
+  "Cellerica Shamal",
+  "Clarion",
+  "Cold Case L35P",
+  "Crest Kayak",
+  "Dingus Como",
+  "Dingus Garda",
+  "Dingus Nepa",
+  "Dot Matrix Dibnah",
+  "Dragonfly Volatus",
+  "Hauners Cargobob",
+  "Hauners P-996 LAZER",
+  "Henshaw Rhode",
+  "Hulls Flatdeck",
+  "Hulls Pontoon",
+  "Hulls Sea Enchantress",
+  "Hulls Seacab",
+  "Kowaachobee Airboat",
+  "Kyle's Mallard",
+  "Lapwing Mallard",
+  "Lapwing Mammatus",
+  "Lapwing Nimbus",
+  "Lapwing Streamer 216-C",
+  "Love Fist Shamal",
+  "Lure Predator L20S",
+  "Lure Predator L35P",
+  "Mammoth Dodo",
+  "Meteor Duster",
+  "Mosaic Dibnah",
+  "Nagasaki Sea Sparrow",
+  "Nagasaki Tao",
+  "Ocean Pearl CB69",
+  "Pussycat Mammatus",
+  "Rugger Cretacean",
+  "Rugger Fortune",
+  "Rugger Hemming",
+  "Rugger Rhode",
+  "Seashark Azure",
+  "Seashark Hydroblast",
+  "Seashark Sedna",
+  "Shining Sea Squalo",
+  "Shitzu Squalo",
+  "Silver Bullet Mallard",
+  "Speeder 700 GT",
+  "Will O' The Wisp Airboat"
+ ],
+ "legend": {
+  "readings": "every number seen, per site",
+  "typical": "the ordinary value a source prints: first sale of that model, from Chapter 3, clean car, no 10% extra. Missing where no source prints one",
+  "min / max": "lowest and highest number seen in any state, not a price range for one car",
+  "registerSeen": "fee given by the same sources",
+  "sure": "true: two sites agree on the ordinary value (within about 8%, or by the known steps 1.10, 0.59, 0.47), or a site with its own scan table prints it",
+  "candidates": "cars missing from `cars`, one source only, not checked a second time",
+  "basis": "set on the weaker sure entries: only metaforge and gtaboss, linked by the 1.10 step or equal"
+ },
+ "candidates": {
+  "Canis Kamacho": {
+   "typical": 6050,
+   "register": 22250,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Nagasaki Carbon RS": {
+   "typical": 2400,
+   "register": 8750,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Fathom FR36": {
+   "typical": 1100,
+   "register": null,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Principe Esskey": {
+   "typical": 1150,
+   "register": 4250,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Raul's Tempesta": {
+   "typical": 27150,
+   "register": 11600,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Gentrifier Comet": {
+   "typical": 15000,
+   "register": 9350,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "DWNPLY's Schutzen": {
+   "typical": 22250,
+   "register": 9500,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Chameleon Elegy": {
+   "typical": 3850,
+   "register": 14250,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Memorial Sanchez": {
+   "typical": 2750,
+   "register": 1200,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Sunset Sanchez": {
+   "typical": 1050,
+   "register": 3950,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Glitterbomb APOC": {
+   "typical": 1600,
+   "register": 6000,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Pop Art Cypher": {
+   "typical": 6250,
+   "register": 23000,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Bareback Cypher": {
+   "typical": 6250,
+   "register": 23000,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Booty FCR 1000": {
+   "typical": 1200,
+   "register": 4450,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Emilio's Lectro": {
+   "typical": 1450,
+   "register": 5400,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Diamond Jubilee": {
+   "typical": 15650,
+   "register": 34900,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Buttermilk Comet Retro": {
+   "typical": 15500,
+   "register": 34250,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Hornet Growler": {
+   "typical": 12100,
+   "register": 29450,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Bubblegum Growler": {
+   "typical": 12100,
+   "register": 29450,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Kinetic Dominator": {
+   "typical": 3050,
+   "register": null,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "DIY Chavos": {
+   "typical": 1100,
+   "register": null,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Love Buggy Outlaw": {
+   "typical": 2200,
+   "register": 8150,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "She's All That Blista": {
+   "typical": 750,
+   "register": 2750,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Beer Buggy Bandito": {
+   "typical": 1300,
+   "register": 4750,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Big Shot Baller-STD": {
+   "typical": 7050,
+   "register": 27600,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  },
+  "Pink Licorice Astron": {
+   "typical": 4200,
+   "register": 15500,
+   "src": [
+    "gtaboss.gg"
+   ],
+   "sure": false
+  }
+ }
+}

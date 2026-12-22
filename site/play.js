@@ -1,6 +1,6 @@
 // "Where in Leonida?" Five photos a day, the same five for everybody, and "Dare a friend": one photo, one tap.
 // No server: the date picks the photos, and a dare lives in its link. open(what, arg, api) is called by the main page.
-let api, L0 = null, raf = 0, gm = null, tick = 0, back = null, frozen = [], cur = null;
+let api, L0 = null, raf = 0, gm = null, tick = 0, back = null, frozen = [], cur = null, wait = 0, start = 0, sized = null, watch = null, busy = false;
 const DAY = 864e5, DAY0 = Date.UTC(2026, 10, 18); // 19 November 2026 is No. 1
 export const today = (t = new Date()) => Math.max(1, Math.round((Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) - DAY0) / DAY));
 const $ = (s, r = L0) => r.querySelector(s), $$ = (s, r = L0) => [...r.querySelectorAll(s)], nf = n => Math.round(n).toLocaleString('en-US');
@@ -8,12 +8,15 @@ const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches, E = s 
 const I = { x: 'M5 5L19 19M19 5L5 19', big: 'M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15', small: 'M9 4V9H4M20 9H15V4M15 20V15H20M4 15H9V20', share: 'M12 15V3M7 8L12 3L17 8M4 13V21H20V13', save: 'M12 3V15M7 10L12 15L17 10M4 21H20', send: 'M3 11L21 3L15 21L11 13Z', plus: 'M12 4V20M4 12H20', minus: 'M4 12H20' };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
 
+// Blocked storage must not hand out a second go: what was written is also kept here until the page is left.
+const mem = {}, get = k => { let v; try { v = api.store(k) } catch { } return v ?? mem[k] }, put = (k, v) => { mem[k] = v; try { api.store(k, v) } catch { } };
+
 /* ---------- which photos ---------- */
 const id = m => m.f.replace(/\.\w+$/, '').replace(/^b-L/, '');
 // Easy ones first. OUT shows its own name in big letters, so a search would give it away. Anything not listed counts as hard.
 const EASY = '438 187 196 2731 317 185 671 70 1604 127 168 113'.split(' '),
   MID = '1570 3017 245 150 1548 1883 158 1977 262 1006 1039 1559 3422 430 609 482 871 333 672 833 3754 3764 1498 195'.split(' '),
-  OUT = '1197 7123 7117 676 2754 393 931 300 3648 5251'.split(' ');
+  OUT = '1197 7123 7117 676 2754 393 931 300 3648 5251 6229 1676'.split(' ');
 const rnd = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 };
 const mix = (l, seed) => { const r = rnd(seed), a = [...l].sort(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
 const byId = () => new Map(api.marks.map(m => [id(m), m]));
@@ -26,25 +29,25 @@ function piles() {
 }
 function five(n) { const M = byId(); return piles().map((p, k) => { const l = p.length, lap = Math.floor(n / l); return M.get(p[(n + lap * [0, 1, 2, 0, 1][k]) % l]) }) }
 function practice() {
-  const M = byId(), no = new Set([...five(today()), ...five(today() + 1)].map(id)); let seen = api.store('seen'); if (!Array.isArray(seen)) seen = [];
+  const M = byId(), no = new Set([...five(today()), ...five(today() + 1)].map(id)); let seen = get('seen'); if (!Array.isArray(seen)) seen = [];
   const L = piles().map(p => { let c = p.filter(x => !no.has(x) && !seen.includes(x)); if (!c.length) { seen = seen.filter(x => !p.includes(x)); c = p.filter(x => !no.has(x)) } if (!c.length) c = p; const x = c[Math.floor(Math.random() * c.length)]; seen.push(x); return M.get(x) });
-  api.store('seen', seen); return L;
+  put('seen', seen); return L;
 }
 
 /* ---------- points ---------- */
-const points = d => d < 60 ? 1000 : Math.round(1000 * Math.exp(-(d - 60) / 1700));
+const points = d => d < 60 ? 1000 : Math.round(1000 * Math.exp(-(d - 60) / 3000)); // 1 km off gives 731, 3 km 375, 8 km 71
 const RANK = [[4600, 'Location scout'], [3800, 'Taxi driver'], [2800, 'Local'], [1600, 'Snowbird'], [0, 'Tourist']], rank = t => RANK.find(r => t >= r[0])[1];
 const SQ = p => p >= 900 ? 0 : p >= 600 ? 1 : p >= 300 ? 2 : 3, EMO = ['🟩', '🟨', '🟧', '🟥'], sum = R => R.reduce((a, r) => a + r.p, 0);
 const sq = p => `<i class="q q${SQ(p)}"></i>`, away = d => d < 60 ? 'Spot on' : api.dist(d) + ' away';
 const okR = r => r && Number.isFinite(r.p) && Number.isFinite(r.d) && Array.isArray(r.g) && r.g.every(Number.isFinite);
-const saved = () => { const s = api.store('play'); return s && s.d === today() && Array.isArray(s.r) && s.r.length && s.r.length < 6 && s.r.every(okR) ? s : null };
-const streak = () => { const s = api.store('streak'); return s && s.d >= today() - 1 ? s.n : 0 };
-const dares = () => { const s = api.store('dares'); return s && typeof s === 'object' && !Array.isArray(s) ? s : {} };
+const saved = () => { const s = get('play'); return s && s.d === today() && Array.isArray(s.r) && s.r.length && s.r.length < 6 && s.r.every(okR) ? s : null };
+const streak = () => { const s = get('streak'); return s && s.d >= today() - 1 ? s.n : 0 };
+const dares = () => { const s = get('dares'); return s && typeof s === 'object' && !Array.isArray(s) ? s : {} };
 
 /* ---------- the layer ---------- */
-let css; const style = () => css ||= new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('./play.css', import.meta.url); l.onload = l.onerror = ok; document.head.append(l) });
+let css; const style = () => css ||= new Promise((ok, no) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('./play.css', import.meta.url); l.onload = ok; l.onerror = () => { css = null; l.remove(); no(new Error('play.css did not load')) }; document.head.append(l) });
 export async function open(what, arg, a) {
-  await style(); api = a; if (!L0) mount();
+  const my = ++wait; await style(); if (my !== wait) return; api = a; if (!L0) mount();
   if (!(api.marks?.length > 4)) return broken('No photos yet', 'The photos did not load. Check your connection and try again.', false);
   if (what === 'dare') return dared(String(arg ?? ''));
   if (what === 'daresend') { const m = api.marks.find(m => m.i === +arg); return m ? send([{ m, d: null }], 0) : play() }
@@ -52,24 +55,34 @@ export async function open(what, arg, a) {
 }
 function mount() {
   back = document.activeElement; L0 = document.createElement('div'); L0.className = 'ov'; L0.id = 'ov-play'; L0.tabIndex = -1; L0.setAttribute('role', 'dialog'); L0.setAttribute('aria-modal', 'true');
-  frozen = [...document.body.children].filter(e => e.id !== 'toast' && !e.inert && !/^(SCRIPT|STYLE|LINK)$/.test(e.tagName)); frozen.forEach(e => e.inert = true); document.body.append(L0); document.addEventListener('keydown', key, true);
+  frozen = [...document.body.children].filter(e => e.id !== 'toast' && !e.inert && !/^(SCRIPT|STYLE|LINK)$/.test(e.tagName)); frozen.forEach(e => e.inert = true); document.body.append(L0); document.addEventListener('keydown', key, true); document.addEventListener('visibilitychange', fresh); addEventListener('popstate', gone);
+  // The score picture opens on top and wakes the page up when it closes. The game is still open then, so the page goes back to sleep.
+  watch = new MutationObserver(() => { if (L0 && !L0.inert) frozen.forEach(e => e.inert = true) }); watch.observe(L0, { attributeFilter: ['inert'] });
 }
+const gone = () => close(), fresh = () => { if (start && !document.hidden && start !== today()) play() }; // Back closes the game; a start screen left open overnight shows the new day
 const key = e => {
+  const w = L0 && !L0.inert && $('.photo.slide'), go = { ArrowLeft: -90, ArrowRight: 90 }[e.key]; if (w && go) { w.scrollLeft += go; return e.preventDefault() }
   if (e.key !== 'Escape' || !L0 || L0.inert) return; e.stopPropagation(); e.preventDefault(); const f = $('.copy .btn') || $('.photo.full .exp'); f ? f.click() : close();
 };
-function clean() { cancelAnimationFrame(raf); clearInterval(tick); gm?.off(); gm = null; cur = null }
+function clean() { cancelAnimationFrame(raf); clearInterval(tick); gm?.off(); gm = null; cur = null; start = 0; sized && removeEventListener('resize', sized); sized = null }
 export function close(quiet) {
-  if (!L0) return; const k = cur; clean(); document.removeEventListener('keydown', key, true); L0.remove(); L0 = null; frozen.forEach(e => e.inert = false); frozen = []; back?.isConnected && back.focus?.({ preventScroll: true });
-  if (quiet !== true) { api.close(); if (k?.kind === 'day' && k.R.length < 5) api.toast(k.R.length ? 'Your game is saved. Carry on any time today.' : 'Your five photos will wait for you today.') }
+  wait++; if (!L0) return; const k = cur; clean(); watch.disconnect(); document.removeEventListener('keydown', key, true); document.removeEventListener('visibilitychange', fresh); removeEventListener('popstate', gone); L0.remove(); L0 = null; frozen.forEach(e => e.inert = false); frozen = []; back?.isConnected && back.focus?.({ preventScroll: true });
+  if (quiet !== true) { api.close(); if (k?.kind === 'day' && k.R.length < 5) api.toast(k.n !== today() ? 'A new day has started. Five new photos are ready.' : k.R.length ? 'Your game is saved. Carry on any time today.' : 'Your five photos will wait for you today.') }
 }
 // One screen at a time. The first button is not focused by force: a phone would show a frame around it.
-function screen(html, name, cls = '') { clean(); L0.setAttribute('aria-label', name); L0.innerHTML = `<div class="scr ${cls}"><button class="sq x" aria-label="Close">${ic('x')}</button>${html}</div>`; $('.x').onclick = close; L0.focus({ preventScroll: true }); return $('.scr') }
-const src = (im, m, small) => { im.onerror = () => { im.onerror = () => { im.onerror = null; im.closest('.photo')?.classList.add('gone') }; im.src = (small ? 'p/' : 'th/') + m.f }; im.src = (small ? 'th/' : 'p/') + m.f };
+function screen(html, name, cls = '') { clean(); L0.setAttribute('aria-label', name); L0.innerHTML = `<div class="scr ${cls}"><button class="sq x" aria-label="Close">${ic('x')}</button>${html}</div>`; $('.x').onclick = close; L0.focus({ preventScroll: true });
+  const e = $('.scr'), t = performance.now(); e.addEventListener('click', q => { if (q.detail && q.timeStamp - t < 400) { q.stopPropagation(); q.preventDefault() } }, true); return e; // the second half of a double tap belongs to the screen before
+}
+// The main page takes broken pictures out of the document, so each one is put back before the second try.
+function src(im, m, small) {
+  const dir = small ? ['th/', 'p/'] : ['p/', 'th/'], box = im.parentNode, next = im.nextSibling; let n = 0;
+  im.onerror = () => { if (!im.isConnected && box.isConnected) box.insertBefore(im, next?.parentNode === box ? next : null); if (++n < 2) return im.src = dir[n] + m.f; im.onerror = null; im.dispatchEvent(new Event('lost')) }; im.src = dir[0] + m.f;
+}
 const pics = L => $$('img[data-k]').forEach(im => src(im, L[+im.dataset.k], im.hasAttribute('data-th')));
 // Big lines that fill the width.
 function fit(max) {
   const f = () => { if (!L0) return; for (const b of $$('.fit span')) { b.style.fontSize = '100px'; b.style.fontSize = Math.min(max, innerHeight * .2, 99 * b.parentNode.clientWidth / b.offsetWidth) + 'px' } };
-  f(); document.fonts?.ready.then(f); addEventListener('resize', function r() { L0 && $('.fit') ? f() : removeEventListener('resize', r) });
+  f(); document.fonts?.ready.then(f); sized && removeEventListener('resize', sized); addEventListener('resize', sized = f);
 }
 const poster = (m, lines, text, acts, name, small) => { const e = screen(`<div class="gi"><img data-k="0" alt=""><div class="in">${lines}<div class="tx">${text}</div><div class="bt">${acts}</div></div></div>`, name, 'pic'); m && pics([m]); fit(innerWidth >= 900 ? small || 200 : 190); return e };
 function broken(h, t, game = true) {
@@ -83,29 +96,40 @@ function play() {
   const k = R.length, hero = five(n + 6)[0], sk = streak();
   const e = poster(hero, `<h1 class="fit"><span>Where in</span><span>Leonida?</span></h1>`, `${sk > 1 ? `<p class="chip2">${sk} days in a row</p>` : ''}${k ? `<p>You stopped at photo ${k + 1} of 5, with <b>${nf(sum(R))}</b> points so far.</p>` : `<p>Five photos from around the state. Tap the map where you think each one was taken. Same five for everyone today.</p>`}`,
     `<button class="btn" data-a>${k ? 'Carry on' : 'Start'}</button>`, 'Where in Leonida?');
-  new Image().src = 'p/' + L[k].f; $('[data-a]', e).onclick = () => round({ kind: 'day', n, L, R });
+  new Image().src = 'p/' + L[k].f; $('[data-a]', e).onclick = () => today() === n ? round({ kind: 'day', n, L, R }) : play(); start = n;
 }
 function round(G) {
-  const k = G.R.length, m = G.L[k], one = G.L.length === 1; let g = null, shown = 0, at = 0, rev = 1, exact = null;
-  const e = screen(`<div class="photo"><img data-k="${k}" alt="Photo ${one ? '' : k + 1 + ' '}to find on the map" draggable="false"><p class="miss">This photo did not load.<button class="btn two" data-re>Try again</button></p>${k ? '' : '<span class="ask">Where is this?</span>'}<button class="sq exp" aria-label="Bigger photo" aria-expanded="false">${ic('big')}</button></div>
+  const k = G.R.length, m = G.L[k], one = G.L.length === 1; let g = null, seen = 0, side = 0, shown = 0, at = 0, rev = 1, exact = null;
+  const e = screen(`<div class="photo"><img data-k="${k}" alt="Photo ${one ? '' : k + 1 + ' '}to find on the map" draggable="false"><p class="miss">This photo did not load.<button class="btn two" data-re>Try again</button></p><p class="wait" role="status"></p>${k ? '' : '<span class="ask">Where is this?</span>'}<div class="mini" aria-hidden="true"><span>Slide to look around</span><b><i></i></b></div><button class="sq exp" aria-label="Bigger photo" aria-expanded="false">${ic('big')}</button></div>
     <div class="hud">${one ? `<b class="vs">${G.vs.d >= 60 ? 'Beat ' + api.dist(G.vs.d) : 'One tap'}</b>` : `<div class="seg" role="img" aria-label="Photo ${k + 1} of 5">${G.L.map((_, i) => `<i class="${i < k ? 'done q' + SQ(G.R[i].p) : i === k ? 'now' : ''}"></i>`).join('')}</div><span class="sc num" aria-label="Points so far">${nf(sum(G.R))}</span>`}</div>
     <div class="gm"><canvas tabindex="0" role="application" aria-label="Map. Arrow keys move it, plus and minus zoom, Enter puts your pin in the middle."></canvas><i class="aim"></i><div class="zm"><button class="sq" data-z="1.8" aria-label="Zoom in">${ic('plus')}</button><button class="sq" data-z=".55" aria-label="Zoom out">${ic('minus')}</button></div><div class="bot"><div role="status" class="say"></div><button class="btn go" disabled>Tap the map</button></div></div>`, `Photo ${k + 1} of ${G.L.length}`, 'game');
   cur = G; pics(G.L); if (G.L[k + 1]) { const n = new Image(); n.src = 'p/' + G.L[k + 1].f; n.decode?.().catch(() => { }) }
-  const b = $('.go', e), ph = $('.photo', e), img = $('img', ph), ex = $('.exp', e), th = new Image(); th.src = 'th/' + m.f;
+  const b = $('.go', e), ph = $('.photo', e), img = $('img', ph), ex = $('.exp', e), mini = $('.mini', ph), th = new Image();
+  // Nobody should lock in a guess before the photo was there. The small copy stands in until the big one has loaded.
+  const say = () => { if (shown) return; b.disabled = !g || !seen; b.textContent = !g ? 'Tap the map' : seen ? 'Lock it in' : 'Loading the photo' }, ready = () => { seen = 1; $('.wait', e).textContent = ''; say() };
+  ph.style.backgroundImage = `url("th/${m.f}")`; th.onload = () => { ready(); gm?.dirty() }; th.onerror = () => { th.onerror = null; th.src = 'p/' + m.f }; th.src = 'th/' + m.f;
+  img.addEventListener('load', () => { ready(); look() }); img.addEventListener('lost', () => { ph.classList.add('gone'); ready() }); setTimeout(() => { if (!seen && e.isConnected) $('.wait', e).textContent = 'Loading the photo' }, 400);
   $('[data-re]', e).onclick = () => { ph.classList.remove('gone'); src(img, m) };
-  ex.onclick = () => { const f = ph.classList.toggle('full'); e.classList.toggle('wide', f); ph.scrollLeft = f ? (ph.scrollWidth - ph.clientWidth) / 2 : 0; ex.innerHTML = ic(f ? 'small' : 'big'); ex.setAttribute('aria-label', f ? 'Smaller photo' : 'Bigger photo'); ex.setAttribute('aria-expanded', f) }; img.onclick = () => ex.click();
-  const put = (x, y) => { if (shown) return; g = [x, y]; M.dirty(); if (b.disabled) { b.disabled = false; b.textContent = 'Lock it in' } };
+  // Bigger photo: as tall as the screen. When it is wider than the screen it slides, and a small copy of the whole photo shows which part is in view.
+  let mid = .5; const frm = $('i', mini), wide = () => ph.scrollWidth - ph.clientWidth > 4, look = () => {
+    const f = ph.classList.contains('full'), w = f && wide(); ph.classList.toggle('slide', w); if (!w) return; const l = mid * ph.scrollWidth - ph.clientWidth / 2; if (Math.abs(l - ph.scrollLeft) > 1) ph.scrollLeft = l;
+    mini.style.aspectRatio = img.naturalWidth / img.naturalHeight || 16 / 9; mini.style.backgroundImage = `url("${img.src}")`; frm.style.width = ph.clientWidth / ph.scrollWidth * 100 + '%'; frm.style.left = ph.scrollLeft / ph.scrollWidth * 100 + '%';
+  };
+  ph.onscroll = () => { if (!ph.classList.contains('slide') || !wide()) return; const n = (ph.scrollLeft + ph.clientWidth / 2) / ph.scrollWidth; if (Math.abs(n - mid) > .02) mini.classList.add('used'); mid = n; frm.style.left = ph.scrollLeft / ph.scrollWidth * 100 + '%' };
+  const slide = q => { if (q.type === 'pointerdown') mini.setPointerCapture(q.pointerId); else if (!mini.hasPointerCapture(q.pointerId)) return; const r = mini.getBoundingClientRect(); ph.scrollLeft = (q.clientX - r.left) / r.width * ph.scrollWidth - ph.clientWidth / 2 }; mini.onpointerdown = mini.onpointermove = slide;
+  ex.onclick = () => { const f = ph.classList.toggle('full'); e.classList.toggle('wide', f); for (const o of $$('.x,.hud,.gm', e)) o.inert = f; mid = .5; if (!f) ph.scrollLeft = 0; look(); ex.innerHTML = ic(f ? 'small' : 'big'); ex.setAttribute('aria-label', f ? 'Smaller photo' : 'Bigger photo'); ex.setAttribute('aria-expanded', f) }; img.onclick = () => ex.click(); addEventListener('resize', sized = look);
+  const drop = (x, y) => { if (shown) return; g = [x, y]; M.dirty(); say() };
   const M = gm = new GMap($('canvas', e), {
-    onPut: put, pin: () => shown ? null : g,
+    onPut: drop, pin: () => shown ? null : g,
     over(c, M) {
       if (!g) return; const a = [M.X(g[0]), M.Y(g[1])]; if (!shown) return tag(c, a[0], a[1], 1);
-      const q = [M.X(m.x), M.Y(m.y)]; line(c, a, [a[0] + (q[0] - a[0]) * rev, a[1] + (q[1] - a[1]) * rev]); if (rev > .98) frame(c, q[0], q[1], th, 84, 50, Math.abs(a[0] - q[0]) < 66 && a[1] <= q[1] + 40); tag(c, a[0], a[1], .8);
+      const q = [M.X(m.x), M.Y(m.y)]; line(c, a, [a[0] + (q[0] - a[0]) * rev, a[1] + (q[1] - a[1]) * rev]); if (rev > .98) side = frame(c, q[0], q[1], th, 84, 50, side, [a[0] - 16, a[1] - 38, a[0] + 16, a[1] + 2], M); tag(c, a[0], a[1], .8);
     }
   }); $$('[data-z]', e).forEach(z => z.onclick = () => M.fly(M.x, M.y, M.s * z.dataset.z, 240));
   M.pad = { t: 0, r: 0, l: 0, b: 84 }; M.home(0);
   function lock(quick) {
     if (!g || shown) return; shown = 1; at = performance.now(); const d = Math.round(Math.hypot(g[0] - m.x, g[1] - m.y)), p = points(d); G.R = [...G.R, { m: id(m), p, d, g: g.map(Math.round) }]; keep(G);
-    const last = G.R.length === G.L.length; $('.say', e).innerHTML = `<div class="res"><b class="${m.n.length > 22 ? 'm' : ''}">${E(m.n)}</b><span>${quick ? 'You already placed this one. ' : ''}${d < 60 ? 'Spot on' : `You were ${api.dist(d)} away`}</span><div class="pt num"><span class="sr">${p} points</span><i aria-hidden="true">0</i><small aria-hidden="true">points</small></div></div>`;
+    const last = G.R.length === G.L.length; $('.say', e).innerHTML = `<div class="res"><b class="${m.n.length > 22 ? 'm' : ''}">${E(m.n)}</b><span>${quick ? 'You already placed this one. ' : ''}${d < 60 ? 'Spot on' : `You were ${api.dist(d)} away`}</span><div class="pt num"><span class="sr">${p} points</span><i aria-hidden="true" style="min-width:${String(p).length}ch">0</i><small aria-hidden="true">points</small></div></div>`;
     b.disabled = false; b.textContent = one ? 'See who won' : last ? 'See my score' : 'Next photo'; if (one && G.vs.d == null) b.textContent = 'See how you did'; if (ph.classList.contains('full')) ex.click(); e.classList.add('told');
     const n = $('.pt i', e), now = $$('.seg i', e)[k], sc = $('.sc', e), was = sum(G.R) - p; M.pad = { t: innerWidth >= 900 ? 90 : 62, l: 0, r: 0, b: $('.bot', e).offsetHeight + 8 }; M.fit([g, [m.x, m.y]], innerWidth < 380 ? 44 : 56, 750, .45);
     const end = () => { rev = 1; n.textContent = p; if (now) now.className = 'done q' + SQ(p); if (sc) sc.textContent = nf(was + p); M.dirty() };
@@ -117,9 +141,9 @@ function round(G) {
   const old = G.kind === 'day' && dares()[id(m)]; if (old && old.t === G.n && okR(old)) { g = [...old.g]; b.disabled = false; lock(true) }
 }
 function keep(G) {
-  const r = G.R[G.R.length - 1]; if (G.kind === 'dare') { const s = dares(), k = Object.keys(s); if (k.length > 80) delete s[k[0]]; s[r.m] = { ...r, t: today() }; return api.store('dares', s) }
-  if (G.kind !== 'day') return; api.store('play', { d: G.n, r: G.R });
-  if (G.R.length === 5) { const s = api.store('streak') || { n: 0, d: -9 }; if (s.d !== G.n) api.store('streak', { n: s.d === G.n - 1 ? s.n + 1 : 1, d: G.n }) }
+  const r = G.R[G.R.length - 1]; if (G.kind === 'dare') { const s = dares(), k = Object.keys(s); if (k.length > 80) delete s[k[0]]; s[r.m] = { ...r, t: today() }; return put('dares', s) }
+  if (G.kind !== 'day') return; put('play', { d: G.n, r: G.R });
+  if (G.R.length === 5) { const s = get('streak') || { n: 0, d: -9 }; if (s.d !== G.n) put('streak', { n: s.d === G.n - 1 ? s.n + 1 : 1, d: G.n }) }
 }
 const left = () => { const n = new Date(), m = Math.ceil((new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n) / 6e4), h = Math.floor(m / 60); return h ? `${h} h ${m % 60} min` : `${m} min` };
 function result(G, fresh) {
@@ -145,7 +169,7 @@ const name14 = s => [...String(s).replace(/[\p{C}\p{Zl}\p{Zp}]/gu, '').replace(/
 const code = (m, d, nm) => `${id(m)}.${d == null ? 'x' : d}${nm ? '.' + encodeURIComponent(nm).replace(/[!'()*.~_-]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase()) : ''}`;
 function read(a) {
   const q = /^([\w-]{1,24})\.(x|\d{1,5})(?:\.(.*))?$/s.exec(a), m = q && byId().get(q[1]); if (!m) return null;
-  let n = q[3] || ''; try { n = decodeURIComponent(n) } catch { n = n.replace(/%[\da-f]{2}/gi, '') } return { m, d: q[2] === 'x' || +q[2] > 25e3 ? null : +q[2], nm: name14(n) };
+  let n = q[3] || ''; try { n = decodeURIComponent(n) } catch { n = n.replace(/%[\da-f]{0,2}/gi, '') } return { m, d: q[2] === 'x' || +q[2] > 25e3 ? null : +q[2], nm: name14(n) };
 }
 function dared(a) {
   const v = read(a); if (!v) return broken('This dare is broken', 'The link may have been cut off on the way. Ask your friend to send it again, or play today\'s five photos.');
@@ -163,16 +187,16 @@ function versus(G, before) {
 function send(P, k, G) {
   const e = screen(`<div class="send"><h1>Dare a friend</h1><div class="ph"><img data-k="${k}" alt="${E(P[k].m.n)}"></div>${P.length > 1 ? `<div class="th5" role="group" aria-label="Which photo?">${P.map((p, i) => `<button data-i="${i}" aria-pressed="${i === k}" aria-label="${E(p.m.n)}, ${away(p.d)}"><img data-k="${i}" data-th alt=""></button>`).join('')}</div>` : ''}
     <p class="lead" data-l></p><form><label for="play-nm">Your name</label><input id="play-nm" maxlength="14" autocomplete="nickname" enterkeyhint="send" placeholder="A friend"><button class="btn">${ic('send')}Send the dare</button></form><p class="next">The link carries only the photo, your distance and this name.</p>${G ? `<button class="btn two" data-b>Back</button>` : ''}</div>`, 'Dare a friend', 'pg');
-  pics(P.map(p => p.m)); const i = $('input', e), old = api.store('name'); if (typeof old === 'string') i.value = name14(old);
-  const say = () => { const d = P[k].d; $('[data-l]', e).innerHTML = `They see this photo and get one tap on the map. ${d == null ? 'No name, no hint.' : d < 60 ? 'You were <b>spot on</b>, so a draw is the best they can do.' : `They have to beat your <b>${api.dist(d)}</b>.`}` }; say();
+  pics(P.map(p => p.m)); const i = $('input', e), old = get('name'); if (typeof old === 'string') i.value = name14(old);
+  const say = () => { const d = P[k].d; $('[data-l]', e).innerHTML = `They see this photo and get one tap on the map. ${d == null ? 'They do not see what the place is called.' : d < 60 ? 'You were <b>spot on</b>, so a draw is the best they can do.' : `They have to beat your <b>${api.dist(d)}</b>.`}` }; say();
   $$('[data-i]', e).forEach(b => b.onclick = () => { k = +b.dataset.i; $$('[data-i]', e).forEach(q => q.setAttribute('aria-pressed', q === b)); const im = $('.ph img', e); im.alt = P[k].m.n; src(im, P[k].m); say() });
   const bk = $('[data-b]', e); if (bk) bk.onclick = () => G.kind === 'dare' ? versus(G, true) : result(G);
-  $('form', e).onsubmit = ev => { ev.preventDefault(); const nm = name14(i.value), { m, d } = P[k]; api.store('name', nm); i.blur(); share(`${d == null ? 'Where in GTA 6 is this?' : d < 60 ? 'I found the exact spot of this GTA 6 photo.' : `I got within ${api.dist(d)} of this place in GTA 6.`} You get one tap on the map. Can you ${d == null ? 'find it' : d < 60 ? 'match that' : 'beat me'}?${nm ? ' ' + nm : ''}\nUnofficial fan map: ${api.link('dare/' + code(m, d, nm))}`) };
+  $('form', e).onsubmit = ev => { ev.preventDefault(); const nm = name14(i.value), { m, d } = P[k]; put('name', nm); i.blur(); share(`${d == null ? 'Where in GTA 6 is this?' : d < 60 ? 'I found the exact spot of this GTA 6 photo.' : `I got within ${api.dist(d)} of this place in GTA 6.`} You get one tap on the map. Can you ${d == null ? 'find it' : d < 60 ? 'match that' : 'beat me'}?${nm ? ' ' + nm : ''}\nUnofficial fan map: ${api.link('dare/' + code(m, d, nm))}`) };
 }
 
 /* ---------- sending text ---------- */
 async function share(text) {
-  if (navigator.share && matchMedia('(pointer:coarse)').matches) try { return await navigator.share({ text }) } catch (x) { if (x?.name === 'AbortError') return }
+  if (busy) return; if (navigator.share && matchMedia('(pointer:coarse)').matches) try { busy = true; return await navigator.share({ text }) } catch (x) { if (/^(Abort|InvalidState)Error$/.test(x?.name)) return } finally { busy = false }
   try { await navigator.clipboard.writeText(text); return api.toast('Copied. Paste it into any chat.') } catch { }
   if (!L0) return; $('.copy')?.remove(); const w = document.createElement('div'); w.className = 'copy'; w.innerHTML = `<div role="group" aria-label="Copy this text"><h2>Copy this text</h2><textarea readonly rows="6" aria-label="Text to send"></textarea><button class="btn">Done</button></div>`; $('.scr').append(w); const t = $('textarea', w); t.value = text; $('button', w).onclick = () => w.remove(); t.focus(); t.select();
 }
@@ -241,9 +265,11 @@ class GMap {
 function tag(g, x, y, k) { g.save(); g.translate(x, y); g.scale(k, k); const p = new Path2D('M-17-44H9L17-36V-12L0 0L-17-12Z'); g.shadowColor = '#0009'; g.shadowBlur = 10; g.shadowOffsetY = 3; g.fillStyle = '#d4124f'; g.fill(p); g.shadowColor = 'transparent'; g.lineWidth = 2.4; g.lineJoin = 'miter'; g.strokeStyle = '#fff'; g.stroke(p); g.fillStyle = '#fff'; g.fillRect(-6, -31, 12, 12); g.restore() }
 function line(g, a, b) { g.save(); g.setLineDash([10, 7]); for (const [w, c] of [[5, '#080b18'], [3, '#ffd23f']]) { g.lineWidth = w; g.strokeStyle = c; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke() } g.restore() }
 function box(g, x, y) { g.fillStyle = '#080b18'; g.fillRect(x - 7, y - 7, 14, 14); g.fillStyle = '#ffd23f'; g.fillRect(x - 5, y - 5, 10, 10) }
-// The photo stands above the right place, or hangs below it when the guess is in the way.
-function frame(g, x, y, im, w, h, down) {
-  const l = Math.round(x - w / 2), t = Math.round(down ? y + 10 : y - h - 10), b = 3, e = t + h + b; g.save(); g.shadowColor = '#000a'; g.shadowBlur = 8; g.shadowOffsetY = 2; g.fillStyle = '#ffd23f'; g.beginPath(); for (const q of down ? [[l - b, t - b], [x - 8, t - b], [x, y], [x + 8, t - b], [l + w + b, t - b], [l + w + b, e], [l - b, e]] : [[l - b, t - b], [l + w + b, t - b], [l + w + b, e], [x + 8, e], [x, y], [x - 8, e], [l - b, e]]) g.lineTo(...q); g.closePath(); g.fill(); g.restore();
-  if (im.complete && im.naturalWidth) { const r = Math.max(w / im.naturalWidth, h / im.naturalHeight), sw = w / r, sh = h / r; g.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, l, t, w, h) }
+// The photo stands above the right place. When the guess, the panel or the edge is in the way it goes below, right or left. Returns the side it took.
+function frame(g, x, y, im, w, h, was, no, M) {
+  const Z = Math.max(y - h + 10, Math.min(y - h / 2, M.h - M.pad.b - h)), at = k => [[x - w / 2, y - h - 13], [x - w / 2, y + 13], [x + 23, Z], [x - w - 23, Z]][k].map(Math.round), ok = k => { const [l, t] = at(k); return l > 6 && t > 6 && l + w < M.w - 6 && t + h + 3 < M.h - M.pad.b + 4 && !(l - 3 < no[2] && l + w + 3 > no[0] && t - 3 < no[3] && t + h + 3 > no[1]) };
+  const k = ok(was) ? was : [0, 1, 2, 3].find(ok) ?? was, [l, t] = at(k), b = 3, X = Math.round(x), Y = Math.round(y), tip = [[[-8, -10], [8, -10]], [[-8, 10], [8, 10]], [[20, -8], [20, 8]], [[-20, -8], [-20, 8]]][k];
+  g.save(); g.shadowColor = '#000a'; g.shadowBlur = 8; g.shadowOffsetY = 2; g.fillStyle = '#ffd23f'; g.beginPath(); g.rect(l - b, t - b, w + 2 * b, h + 2 * b); g.moveTo(X, Y); for (const q of tip) g.lineTo(X + q[0], Y + q[1]); g.closePath(); g.fill(); g.restore();
+  if (im.complete && im.naturalWidth) { const r = Math.max(w / im.naturalWidth, h / im.naturalHeight), sw = w / r, sh = h / r; g.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, l, t, w, h) } return k;
 }
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => gm?.dirty());

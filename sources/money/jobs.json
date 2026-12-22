@@ -1,0 +1,1550 @@
+{
+ "_about": "Collected and checked 22 Dec 2026. Web pages could not be opened from this session; every web figure comes from search results that describe the pages in src. sure: true = at least two separate guides, or one recorded run in the game, agree on the amount or range; false = one source, or guides disagree. 'sure' rests on those search results, not on reading the pages. check = what the checker changed. min 0 and max 0 = pays no cash; null = not known; negative = you pay. All heist sums are the player's own share.",
+ "heists": [
+  {
+   "name": "Rob Vicki's Boss (Afternoon Delight)",
+   "chapter": 2,
+   "min": 10000,
+   "max": 10000,
+   "note": "Vicki sends your $10,000 the next day, through BuckMe. There is at least $1,800 more to take in the office.",
+   "best": "The share is the same whichever way you go. Take the cash in Frankie's office too; the safe code is 2008.",
+   "replay": false,
+   "confidence": "good",
+   "kind": "heist",
+   "src": [
+    "https://www.gta6heists.com/heists/rob-vickis-boss",
+    "https://www.gta6values.com/heists/rob-vickis-boss/",
+    "https://vicesoluce.fr/en/actus/gta-6-gains-par-mission-tableau-chapitre-par-chapitre",
+    "https://progressbar.gg/gta6/mission-payouts/",
+    "https://allthings.how/gta-6-afternoon-delight-walkthrough/",
+    "https://viced.gg/missions/afternoon-delight"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Credit Check",
+   "chapter": 3,
+   "min": 6000,
+   "max": 9000,
+   "note": "Three Fleeca banks. Most players got $6,000 and some got $9,000. The marked bills in the bag go to Valentina, they are not your pay. Also unlocks the dye pack jammer.",
+   "best": "Take as much as you can from all three banks. One guide says $9,000 needs about $60,000 to $70,000 in the bag; the exact rule is not known.",
+   "replay": false,
+   "confidence": "good",
+   "kind": "heist",
+   "src": [
+    "https://www.gta6heists.com/heists",
+    "https://www.gta6values.com/heists/",
+    "https://www.gamesradar.com/games/grand-theft-auto/gta-6-credit-check/",
+    "https://game8.co/games/GTA-6/archives/639299",
+    "https://www.powerpyx.com/gta-6-credit-check-meet-rauls-crew-walkthrough/"
+   ],
+   "sure": true,
+   "check": "Was a fixed $6,000. Two or more outlets report $9,000."
+  },
+  {
+   "name": "Yasmani's Jewelry Jobs",
+   "chapter": 3,
+   "min": 20000,
+   "max": null,
+   "note": "About $20,000 for the three pieces he asks for: about $6,300, $9,000 and $4,700. Anything else you take is sold on top. Also gives you the Snap Gun.",
+   "best": "Empty the rest of the shop too, not only the piece he wants.",
+   "replay": false,
+   "confidence": "good",
+   "kind": "heist",
+   "src": [
+    "https://www.gta6heists.com/heists",
+    "https://www.gtaboom.com/gta-6-side-job-payouts-by-employer-6468",
+    "https://www.gtabase.com/gta-6/strangers/yasmanis-jewelry-jobs",
+    "https://rankedboost.com/gta/yasmani-jobs/",
+    "https://zero1.gg/guides/gta-6-yasmanis-jewelry-jobs-walkthrough"
+   ],
+   "sure": true
+  },
+  {
+   "name": "The Cartel Heist",
+   "chapter": 3,
+   "min": 100000,
+   "max": 150000,
+   "note": "Your share, not the crew's: $150,000 for a perfect run, $100,000 to $120,000 otherwise. The roughly $10 million in the vault is not yours. The game calls the money an advance, but we found no report of a later payment.",
+   "best": "Bag all ten large stacks before the alarm goes off, and get the earlier prep jobs right.",
+   "replay": false,
+   "confidence": "good",
+   "kind": "heist",
+   "src": [
+    "https://howtovideogame.com/gta-6-cartel-heist-walkthrough/",
+    "https://www.pcgamer.com/games/grand-theft-auto/gta-6-perfect-cartel-heist/",
+    "https://www.videogameschronicle.com/guide/gta-6-the-cartel-heist-walkthrough-save-nicole-perfect-ending/",
+    "https://www.gta6heists.com/heists/cartel-heist",
+    "https://bromodding.com/gta-6-heists/",
+    "https://lootmapped.com/gta-6/walkthrough/the-cartel-heist/",
+    "https://www.gtabase.com/gta-6/missions/the-cartel-heist",
+    "https://www.gamesradar.com/games/grand-theft-auto/gta-6-cartel-heist-perfect-run/",
+    "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-the-cartel-heist-walkthrough-payout-vault/"
+   ],
+   "perfect": 150000,
+   "sure": true,
+   "check": "Perfect run $150,000 is agreed. Without it: GTABase and GamesRadar say $100,000 (up to $120,000 by GamesRadar), several others $120,000."
+  },
+  {
+   "name": "Fresh Evidence",
+   "chapter": 4,
+   "min": 10000,
+   "max": 10000,
+   "note": "Your share of the bonus from Royce. It comes the next day.",
+   "best": "The pay is fixed.",
+   "replay": false,
+   "confidence": "good",
+   "kind": "heist",
+   "src": [
+    "https://www.gta6heists.com/heists/fresh-evidence",
+    "https://viced.gg/missions/fresh-evidence",
+    "https://vicepedium.com/en/missions/fresh-evidence",
+    "https://gta.tech4gamers.com/gta-6/missions/fresh-evidence/",
+    "https://metaforge.app/gta-6/gta-6-fresh-evidence-walkthrough"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Power Play",
+   "chapter": 4,
+   "min": 40000,
+   "max": 40000,
+   "note": "Robbery of an armoured truck.",
+   "best": "The pay is fixed.",
+   "replay": false,
+   "confidence": "good",
+   "kind": "heist",
+   "src": [
+    "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-power-play-mission-walkthrough-40000-payout/",
+    "https://progressbar.gg/gta6/mission-payouts/",
+    "https://www.gtaboom.com/gta-6-most-profitable-missions-and-jobs-ca3d",
+    "https://stealthygaming.com/gta-6-power-play/",
+    "https://egamers.io/gta-6-power-play-walkthrough-kordells-crew-the-armored-truck-job-and-a-40000-payout/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "VCIA Takedown",
+   "chapter": 4,
+   "min": 250000,
+   "max": 250000,
+   "note": "Your share, paid into BuckMe at the end. The biggest single payment in the story. Nothing you do changes the money.",
+   "best": "The pay is fixed. Pick up Francisco's special LMG before you leave, because you cannot get it later.",
+   "replay": false,
+   "confidence": "good",
+   "kind": "heist",
+   "src": [
+    "https://www.gamesradar.com/games/grand-theft-auto/gta-6-vcia-takedown/",
+    "https://www.gta6heistguide.com/heists/vcia-takedown",
+    "https://www.gta6heists.com/heists",
+    "https://damnmodz.com/wiki/gta-6/missions/vcia-takedown/",
+    "https://stealthygaming.com/gta-6-vcia-takedown/",
+    "https://www.videogameschronicle.com/guide/gta-6-vcia-takedown-walkthrough-all-rewards-and-missable-weapons/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "That's Where the Money Is (Yasmani's vault job)",
+   "chapter": 4,
+   "min": 25560,
+   "max": 100000,
+   "note": "Optional bank job during the wait in Tie Up Loose Ends. It depends on how much you carry out: guides report $25,560, about $80,000 and about $100,000 in marked bills. It opens the bank vaults, which you can rob again.",
+   "best": "Sit at Cafe Orquidea in Ocean Beach to start it, empty the carts, then sell the bills to Yasmani.",
+   "replay": false,
+   "confidence": "fair",
+   "kind": "heist",
+   "src": [
+    "https://www.gta6heists.com/heists/tie-up-loose-ends",
+    "https://www.theclick.gg/gta-6-tie-up-loose-ends-walkthrough/",
+    "https://metaforge.app/gta-6/gta-6-wait-at-the-cafe-security-van-heist",
+    "https://www.powerpyx.com/gta-6-yasmani-tail-the-security-van-walkthrough/",
+    "https://www.gtaboom.com/how-to-rob-bank-vaults-in-gta-6-and-escape-the-cops-easily-e237",
+    "https://gta6guides.cc/missions/that-s-where-the-money-is/"
+   ],
+   "sure": false,
+   "check": "Was a single run ($25,560) under the wrong name."
+  },
+  {
+   "name": "Operation Savage Glory (Coast Guard Heist)",
+   "chapter": 5,
+   "min": 50000,
+   "max": 50000,
+   "note": "Paid by Giorgio into BuckMe. A second, much bigger line on screen is not explained by the game and is not counted here.",
+   "best": "The pay is fixed.",
+   "replay": false,
+   "confidence": "good",
+   "kind": "heist",
+   "src": [
+    "https://www.gta6heists.com/heists/coast-guard-heist",
+    "https://www.gtaboom.com/gta-6-operation-savage-glory-walkthrough-5aab",
+    "https://progressbar.gg/gta6/mission-payouts/",
+    "https://game8.co/games/GTA-6/archives/640552",
+    "https://rarethief.com/gta-vi-operation-savage-glory-walkthrough/",
+    "https://www.gta6heists.com/missions/operation-savage-glory"
+   ],
+   "sure": true
+  }
+ ],
+ "work": [
+  {
+   "name": "Island Dreams",
+   "min": 400,
+   "max": 400,
+   "note": "First dive for Kenton, Chapter 1. The same whatever you find.",
+   "from": "Kenton",
+   "confidence": "good",
+   "src": [
+    "https://www.gtaboom.com/gta-6-story-mission-payouts-in-order-f4d4",
+    "https://gta.wiki/w/Island_Dreams",
+    "https://www.gamesradar.com/games/grand-theft-auto/gta-6-chapter-1-walkthrough/11/",
+    "https://www.keengamer.com/articles/guides/gta-6-island-dreams-walkthrough-treasure-locations/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Donnie's Lost Drugs",
+   "min": 1200,
+   "max": 1200,
+   "note": "Chapter 1. Dive to the sunken boat and sell the find to Brian.",
+   "from": "Brian",
+   "confidence": "good",
+   "src": [
+    "mission payout search summary; page not identified",
+    "https://gta.tech4gamers.com/gta-6/missions/donnies-lost-drugs/",
+    "https://gameplaybrief.com/gta-6-donnies-lost-drugs/",
+    "https://heatlevel.miami/gta6/guides/best-paying-missions/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Clean Up After Donnie",
+   "min": 600,
+   "max": 600,
+   "note": "Chapter 1. The money turns up later in the mailbox at Jason's house.",
+   "from": "Donnie",
+   "confidence": "good",
+   "src": [
+    "payout tables on vicesoluce.fr, gtaboom.com or vicecityhustle.com; exact page not identified",
+    "https://thedroidguy.com/gta-6-clean-up-after-donnie-mission-1296250",
+    "https://www.ofzenandcomputing.com/gta-6-clean-up-after-donnie-mission-guide/",
+    "https://heatlevel.miami/gta6/guides/best-paying-missions/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Slam Dunk",
+   "min": 1700,
+   "max": 1700,
+   "note": "Chapter 2. Dr. Bill's body holds $1,000 to $1,145 more.",
+   "from": "Dunk",
+   "confidence": "good",
+   "src": [
+    "https://www.gtaboom.com/gta-6-story-mission-payouts-in-order-f4d4",
+    "https://vicesoluce.fr/en/actus/gta-6-gains-par-mission-tableau-chapitre-par-chapitre",
+    "https://www.gtabase.com/gta-6/missions/slam-dunk",
+    "https://game8.co/games/GTA-6/archives/638878"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Daily Driver",
+   "min": 1250,
+   "max": 1750,
+   "note": "Chapter 2. $1,250, plus $500 if the car arrives in good shape. Heavy damage can lower it.",
+   "from": "Moses",
+   "confidence": "good",
+   "src": [
+    "https://www.gtaboom.com/gta-6-story-mission-payouts-in-order-f4d4",
+    "https://vicesoluce.fr/en/actus/gta-6-gains-par-mission-tableau-chapitre-par-chapitre",
+    "https://progressbar.gg/gta6/mission-payouts/",
+    "https://gtaculture.com/missions/gta-6-daily-driver-mission",
+    "https://gta.guide/gta-6/missions/daily-driver",
+    "https://vicepedium.com/en/missions/daily-driver"
+   ],
+   "sure": true,
+   "check": "The old low of $910 had no second source."
+  },
+  {
+   "name": "Car Service",
+   "min": 3000,
+   "max": 3000,
+   "note": "Chapter 3. Also opens Randy as a buyer.",
+   "from": "Raul",
+   "confidence": "good",
+   "src": [
+    "https://vicesoluce.fr/en/actus/gta-6-gains-par-mission-tableau-chapitre-par-chapitre",
+    "https://www.vicecityhustle.com/guides/gta-6-mission-payouts",
+    "https://www.powerpyx.com/gta-6-car-service-steal-the-car-for-raul-walkthrough/",
+    "https://allthings.how/gta-6-car-service-walkthrough/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Child's Play",
+   "min": 30000,
+   "max": 30000,
+   "note": "Chapter 4. Your choice at the end does not change the money.",
+   "from": "Andrés",
+   "confidence": "good",
+   "src": [
+    "https://progressbar.gg/gta6/mission-payouts/",
+    "https://www.gtaboom.com/gta-6-most-profitable-missions-and-jobs-ca3d",
+    "https://www.gtabase.com/gta-6/missions/childs-play",
+    "https://viced.gg/missions/childs-play"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Headliners",
+   "min": null,
+   "max": 50000,
+   "note": "Chapter 4. Depends on which guests you give a VIP table. One recorded run with Donatello, the Game Developer and Jimmy paid $46,250. We found no lowest figure.",
+   "from": "Club VYB",
+   "confidence": "good",
+   "src": [
+    "https://www.videogameschronicle.com/guide/gta-6-headliners-best-vip-guests-to-choose-and-how-to-maximise-your-earnings/",
+    "https://gta6.house/library/activities/headliners",
+    "https://progressbar.gg/gta6/mission-payouts/",
+    "https://www.keengamer.com/articles/guides/gta-6-headliners-walkthrough-best-vip-choices-and-k17-pistol/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Steal Vehicles for Moses",
+   "min": 1400,
+   "max": 7150,
+   "note": "Per car on his list, plus $500 if it arrives in good shape. Other cars mostly bring $1,000 to $3,000. He refuses cars with a tracker.",
+   "from": "Moses",
+   "confidence": "good",
+   "src": [
+    "https://metaforge.app/gta-6/gta-6-steal-vehicles-for-moses",
+    "https://thedroidguy.com/gta-6-moses-vehicle-drop-offs-1303882",
+    "https://gtaculture.com/guides/gta-6-moses-vehicles",
+    "https://theleonidatracker.com/guides/gta-6-best-cars-to-sell-to-moses/",
+    "https://leonidamotorclub.com/gta-6/cars/moses/"
+   ],
+   "items": {
+    "Yosemite 1500": 1850,
+    "Futo": 1500,
+    "Hellion": 1400,
+    "Bandito": 3400,
+    "Vamos": 4200,
+    "Nightblade": 6500
+   },
+   "items_note": "Bandito $3,350 to $3,400, Nightblade $6,310 to $7,150, depending on the guide.",
+   "sure": true
+  },
+  {
+   "name": "Clonin' Keys, Makin' Gs (Zorrusso)",
+   "min": 21250,
+   "max": 31250,
+   "note": "Randy's first car for you. $21,250, plus $10,000 if it arrives in good shape. Also gives you the Key Cloner.",
+   "from": "Randy",
+   "confidence": "good",
+   "sure": true,
+   "check": "Added by the checker; split off from the wish list.",
+   "src": [
+    "https://www.gtaboom.com/gta-6-clonin-keys-makin-gs-walkthrough-809c",
+    "https://showgamer.com/en/prohozhdeniya-igr/8218-gta-6-prohozhdenie-zadaniya-rendi-kak-ugnat-zorrusso-i-poluchit-31-250",
+    "https://www.gtaboss.gg/gta-6/guides/gta-6-mission-clonin-keys-makin-gs"
+   ]
+  },
+  {
+   "name": "Randy's Wish List",
+   "min": 3150,
+   "max": 20615,
+   "note": "Per car, before a bonus for a clean car. Bonuses seen: $5,000 to $7,500. Guides differ: the Banshee is listed at $3,150 or $6,390, the Furia at $20,200 or $20,615.",
+   "from": "Randy",
+   "confidence": "fair",
+   "src": [
+    "https://www.gtaboom.com/gta-6-randys-wish-list-payouts-6813",
+    "https://sixstargames.com/guides/gta-6-randy-wish-list-cars/",
+    "https://gta-top.com/en/guides/gta-6-randys-wish-list",
+    "https://gta6.house/guides/gta-6-randys-wish-list-payouts-bonuses",
+    "https://www.gtaboss.gg/gta-6/guides/gta-6-randys-wish-list"
+   ],
+   "sure": false,
+   "check": "$21,250 and the $10,000 bonus belong to the Zorrusso job, which is now its own entry."
+  },
+  {
+   "name": "Delivery Day",
+   "min": 25000,
+   "max": 25000,
+   "note": "Randy's last job, once the list is done. The customized Tempesta comes a few days later.",
+   "from": "Randy",
+   "confidence": "good",
+   "src": [
+    "https://www.gtaboom.com/gta-6-delivery-day-walkthrough-e2c0",
+    "https://outputlag.com/guides/gta-6-randy-wishlist-cars/",
+    "https://gta6.house/guides/gta-6-randys-wish-list-payouts-bonuses"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Find Cars for Wyman",
+   "min": -7000,
+   "max": -6000,
+   "note": "You pay him: $1,500 for each of four cars. The fifth, the Deviant, costs $1,000 or nothing, guides differ. He sends you $50 for each of the 15 wrecks you scan, $750 in all. You keep the cars. Ultimate Edition only.",
+   "from": "Wyman",
+   "confidence": "fair",
+   "src": [
+    "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+    "https://bo3.gg/games/articles/gta-6-wymans-classic-car-collection",
+    "https://www.theclick.gg/gta-6-wyman-car-locations/",
+    "https://alcasthq.com/gta-6-barn-finds/",
+    "https://gta.media/gta-6-wymans-cars/"
+   ],
+   "sure": false
+  },
+  {
+   "name": "Yasmani's tip: Novak watch",
+   "min": 23500,
+   "max": 23500,
+   "note": "The tip costs $5,000 first, so about $18,500 is left. Rococo Rich, Ocean Beach. One recorded sale.",
+   "from": "Yasmani",
+   "confidence": "fair",
+   "src": [
+    "https://metaforge.app/gta-6/gta-6-yasmanis-watch-job",
+    "https://games.gg/grand-theft-auto-vi/guides/can-you-sell-watches-in-gta-6/",
+    "https://exploregta6.com/locations/low-end-jewelry/rococo-rich"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Yasmani's tip: Crowex watch",
+   "min": 28000,
+   "max": 28000,
+   "note": "The tip costs $5,000 first, so about $23,000 is left. In one of three Decor District jewelry stores. One recorded sale.",
+   "from": "Yasmani",
+   "confidence": "good",
+   "src": [
+    "https://metaforge.app/gta-6/gta-6-steal-the-crowex-watch",
+    "https://techstory.in/how-to-steal-the-crowex-watch-in-grand-theft-auto-vi/",
+    "https://metaforge.app/gta-6/gta-6-yasmanis-jewelry-jobs-walkthrough",
+    "https://www.gta-xtreme.com/en/gta-6-where-to-sell-watches"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Pete: Passing the Torch",
+   "min": 12000,
+   "max": 12000,
+   "note": "Three drops by plane.",
+   "from": "Pilot Pete",
+   "confidence": "good",
+   "src": [
+    "https://www.gtaboom.com/gta-6-side-job-payouts-by-employer-6468",
+    "https://gtadojo.com/guides/pilot-pete-missions",
+    "https://gta6-life.com/en/guides/the-last-mile-passing-the-torch-walkthrough/",
+    "https://www.guiasgta6.com/en/guides/gta-6-strangers-and-freaks-pilot-pete-missions/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Pete's other flights",
+   "min": 17000,
+   "max": 20000,
+   "note": "Per flight, four of them. $20,000 if all goes well; about $3,000 less if you wreck or damage the plane.",
+   "from": "Pilot Pete",
+   "confidence": "good",
+   "src": [
+    "https://www.gtaboom.com/gta-6-side-job-payouts-by-employer-6468",
+    "https://duuro.net/blog/gta-6-pilot-pete-missions",
+    "https://www.gtaboom.com/gta-6-over-and-out-walkthrough-b9e5",
+    "https://www.strategyguides.app/guides/gta-6/gta-6-the-last-mile-walkthrough",
+    "https://www.guiasgta6.com/en/guides/gta-6-strangers-and-freaks-pilot-pete-missions/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Billy: Thrillbilly dirt bike race",
+   "min": null,
+   "max": 2500,
+   "note": "For first place. One guide saw about $625 for third.",
+   "from": "Billy",
+   "confidence": "good",
+   "src": [
+    "https://www.gtaboom.com/gta-6-side-job-payouts-by-employer-6468",
+    "https://raiddex.com/en/gta-6/guides/side-missions",
+    "https://lootmapped.com/gta-6/walkthrough/billy-missions/",
+    "https://thedroidguy.com/gta-6-billy-missions-1294295"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Billy: Twist Wrist, Smash, Grab",
+   "min": 2000,
+   "max": 2000,
+   "note": "Always the same. Park the dirt bike in a garage afterwards to keep it.",
+   "from": "Billy",
+   "confidence": "good",
+   "src": [
+    "https://showgamer.com/en/guides/7835-prohozhdenie-gta-6-vykrutit-zapyaste-razbit-shvatit",
+    "https://leonidahub.org/en/news/billy-s-missions-in-gta-6-thrillbillies-twist-wrist-mall-rats-the-impaler-and-hometown-heroes-step-by-step-and-rewards",
+    "https://www.gta6heists.com/heists",
+    "https://lootmapped.com/gta-6/walkthrough/billy-missions/",
+    "https://vicecitypedia.com/en/guides/strangers-and-freaks/billy/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Billy: Mall Rats",
+   "min": 12000,
+   "max": 12000,
+   "note": "Jewelry store in the Ocean Beach mall.",
+   "from": "Billy",
+   "confidence": "good",
+   "src": [
+    "https://www.gta6heists.com/heists/mall-jewelry-heist",
+    "https://gta6.house/library/businesses/mall-rats",
+    "https://showgamer.com/en/guides/7836-prohozhdenie-gta-6-krys-iz-torgovogo-centra",
+    "https://lootmapped.com/gta-6/walkthrough/billy-missions/",
+    "https://vicecitypedia.com/en/guides/strangers-and-freaks/billy/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Billy: The Impaler",
+   "min": 0,
+   "max": 0,
+   "note": "No cash.",
+   "from": "Billy",
+   "confidence": "good",
+   "sure": true,
+   "check": "Added by the checker.",
+   "src": [
+    "https://vicecitypedia.com/en/guides/strangers-and-freaks/billy/",
+    "https://lootmapped.com/gta-6/walkthrough/billy-missions/"
+   ]
+  },
+  {
+   "name": "Billy: Hometown Heroes",
+   "min": 10000,
+   "max": 10000,
+   "note": "His last job.",
+   "from": "Billy",
+   "confidence": "good",
+   "src": [
+    "https://www.gtabase.com/gta-6/strangers/hometown-heroes",
+    "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-hometown-heroes-mission-walkthrough/",
+    "https://lootmapped.com/gta-6/walkthrough/billy-missions/",
+    "https://vicecitypedia.com/en/guides/strangers-and-freaks/billy/",
+    "https://www.gtaboom.com/gta-6-side-job-payouts-by-employer-6468"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Tyrone: Kitty Litter labs",
+   "min": 2000,
+   "max": 2500,
+   "note": "For each lab you destroy.",
+   "from": "Tyrone",
+   "confidence": "good",
+   "src": [
+    "https://www.gtaboom.com/gta-6-tyrone-kitty-litter-labs-guide-dcaa",
+    "https://www.gtabase.com/gta-6/strangers/take-out-kitty-litter",
+    "https://outputlag.com/guides/gta-6-kitty-litter-labs/",
+    "https://allthings.how/gta-6-kitty-litter-lab-locations/",
+    "https://gta6.house/library/items/kitty-litter"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Tyrone: Spin On This",
+   "min": 10000,
+   "max": 10000,
+   "note": "His last job. It comes after about 15 labs. One guide says $8,000. From then on he pays the best price for drugs.",
+   "from": "Tyrone",
+   "confidence": "good",
+   "src": [
+    "https://www.gtaboom.com/gta-6-tyrone-kitty-litter-labs-guide-dcaa",
+    "https://gta6versity.com/en/guides/gta-6-kitty-litter-labs-locations-spin-on-this",
+    "https://gta6.house/library/items/kitty-litter",
+    "https://gtaculture.com/guides/gta-6-kitty-litter-labs"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Vicki: Girls' Trip",
+   "min": 0,
+   "max": 0,
+   "note": "No profit. Vicki only sends back the $50 you paid for the pills.",
+   "from": "Vicki",
+   "confidence": "good",
+   "src": [
+    "https://www.gtaboom.com/gta-6-side-job-payouts-by-employer-6468",
+    "https://egamers.io/gta-6-girls-trip-find-painkillers-walkthrough-every-step-the-car-wash-choice-and-the-50-refund/",
+    "https://metaforge.app/gta-6/gta-6-girls-trip-walkthrough"
+   ],
+   "sure": true,
+   "check": "$50 was shown as pay; it is a refund."
+  },
+  {
+   "name": "Kirk: Search for the Skunk Ape",
+   "min": 1000,
+   "max": 1000,
+   "note": "His second job, the effigies, pays nothing.",
+   "from": "Kirk",
+   "confidence": "good",
+   "src": [
+    "https://gtarookie.com/gta-6/kirk-missions/",
+    "https://www.videogameschronicle.com/guide/gta-6-skunk-ape-questline-walkthrough-all-effigy-locations-and-choices/",
+    "https://lootmapped.com/gta-6/walkthrough/side-missions/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Kirk: Find Mr. Mangrove",
+   "min": 0,
+   "max": 10000,
+   "note": "$10,000 or $5,000 for shooting the ape. Most guides say you get the higher sum if you question and threaten Kirk first; one says it depends on whether you play Lucia or Jason. Shoot Kirk or nobody: nothing. You keep the rifle in any case.",
+   "from": "Kirk",
+   "confidence": "good",
+   "src": [
+    "https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove-walkthrough/",
+    "https://www.gtaboom.com/gta-6-help-kirk-find-mr-mangrove-walkthrough-198d",
+    "https://www.keengamer.com/articles/guides/gta-6-skunk-ape-walkthrough-all-effigy-locations-and-endings/",
+    "https://www.theclick.gg/gta-6-mr-mangrove-walkthrough/",
+    "https://guided.news/en/guides/gta-6-skunk-ape-kirk-tree-effigies/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Kyle: Check Out McKittrick Farm",
+   "min": 400,
+   "max": 400,
+   "note": "",
+   "from": "Kyle",
+   "confidence": "good",
+   "src": [
+    "https://raiddex.com/en/gta-6/guides/side-missions",
+    "https://duuro.net/blog/gta-6-strangers-and-freaks",
+    "https://www.keengamer.com/articles/guides/gta-6-kyle-mckittrick-red-hulk-questline-walkthrough/",
+    "https://outputlag.com/guides/gta-6-check-on-kyle-mission/",
+    "https://gtaplaybook.com/gta6/answers/kyle/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Kyle: Collect Chemicals",
+   "min": 1000,
+   "max": 1000,
+   "note": "",
+   "from": "Kyle",
+   "confidence": "good",
+   "src": [
+    "https://raiddex.com/en/gta-6/guides/side-missions",
+    "https://duuro.net/blog/gta-6-strangers-and-freaks",
+    "https://www.keengamer.com/articles/guides/gta-6-kyle-mckittrick-red-hulk-questline-walkthrough/",
+    "https://outputlag.com/guides/gta-6-check-on-kyle-mission/",
+    "https://gtaplaybook.com/gta6/answers/kyle/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Kyle: Buddy?",
+   "min": 0,
+   "max": 5000,
+   "note": "$5,000 from Mutandis if you stop Kyle. Nothing if you let him get away.",
+   "from": "Kyle",
+   "confidence": "good",
+   "src": [
+    "https://raiddex.com/en/gta-6/guides/side-missions",
+    "https://duuro.net/blog/gta-6-strangers-and-freaks",
+    "https://www.keengamer.com/articles/guides/gta-6-kyle-mckittrick-red-hulk-questline-walkthrough/",
+    "https://outputlag.com/guides/gta-6-check-on-kyle-mission/",
+    "https://gtaplaybook.com/gta6/answers/kyle/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Freddie: Retest Freddie's Defenses",
+   "min": 5000,
+   "max": 10000,
+   "note": "Guides disagree: PowerPyx says $10,000, GTABase $5,000, others something in between. After it you can have hurricane weather.",
+   "from": "Freddie",
+   "confidence": "fair",
+   "src": [
+    "https://gta6.wiki.fextralife.com/Retest_Freddie's_Defenses",
+    "https://thebestmods.com/gta-6/retest-freddies-defenses/",
+    "https://gtaforever.com/gta-6/hurricanes/",
+    "https://gta6bugs.com/missions/retest-freddies-defenses"
+   ],
+   "sure": false
+  },
+  {
+   "name": "Yago: Join a Street Race",
+   "min": null,
+   "max": 3000,
+   "note": "First place. Renting a car costs $600 to $900 and comes off that.",
+   "from": "Yago",
+   "confidence": "good",
+   "src": [
+    "https://gamertagmythras.com/blog/gta-6/gta-6-street-racing-guide",
+    "https://raiddex.com/en/gta-6/guides/side-missions",
+    "https://showgamer.com/en/prohozhdeniya-igr/8191-prohozhdenie-gta-6-ulichnaya-gonka-yago-vybor-mashiny-i-nagrada-3000",
+    "https://bo3.gg/games/articles/gta-6-yago-questline-all-four-missions-and-the-missable-race-against-yago"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Yago: Bumper to Bumper",
+   "min": 0,
+   "max": 500,
+   "note": "Guides disagree: $500 or no money at all.",
+   "from": "Yago",
+   "confidence": "weak",
+   "src": [
+    "https://raiddex.com/en/gta-6/guides/side-missions",
+    "https://bo3.gg/games/articles/gta-6-yago-questline-all-four-missions-and-the-missable-race-against-yago"
+   ],
+   "sure": false
+  },
+  {
+   "name": "Yago: Race Against Yago",
+   "min": null,
+   "max": 3800,
+   "note": "First place. You can miss this one.",
+   "from": "Yago",
+   "confidence": "good",
+   "src": [
+    "https://gamertagmythras.com/blog/gta-6/gta-6-street-racing-guide",
+    "https://raiddex.com/en/gta-6/guides/side-missions",
+    "https://bo3.gg/games/articles/gta-6-yago-questline-all-four-missions-and-the-missable-race-against-yago",
+    "https://alcasthq.com/gta-6-strangers-and-freaks/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Bret: Veteran Hunted",
+   "min": 500,
+   "max": 500,
+   "note": "Also gives you a unique hunting rifle, the Killtelligence SM-69, and lets you sell animals to Bret. Jason only.",
+   "from": "Bret",
+   "confidence": "good",
+   "src": [
+    "https://space4games.com/en/games-en/gta-6-bret-vogel-hunting-killtelligence-guide/",
+    "https://duuro.net/blog/gta-6-strangers-and-freaks",
+    "https://www.gtabase.com/gta-6/strangers/veteran-hunted",
+    "https://www.theclick.gg/gta-6-veteran-hunted-walkthrough/"
+   ],
+   "sure": true,
+   "check": "The gold sniper rifle in the old note is not what guides describe."
+  },
+  {
+   "name": "Hunting: ordinary animals",
+   "min": 220,
+   "max": 3650,
+   "note": "Per animal, for the prices we found; smaller animals can pay less. Doe $220 to $380, boar $275 to $480, buck $290 to $505, alligator about $570, albino alligator up to $3,650. Clean kills pay most, ruined ones nothing.",
+   "from": "Bret",
+   "confidence": "good",
+   "src": [
+    "https://viced.gg/animals/category/hunting",
+    "https://www.gta6heists.com/money/hunting",
+    "https://howtovideogame.com/gta-6-sell-animals/",
+    "https://conquestcapped.com/guides/gta-6/hunting-fishing/",
+    "https://damnmodz.com/wiki/gta-6/guides/hunting/",
+    "https://www.rosenberryrooms.com/best-animals-to-hunt-in-gta-6"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Hunting: unique animals",
+   "min": 6400,
+   "max": 28250,
+   "note": "Per animal. The low figure is for a good carcass, the high one for a perfect kill. A ruined one pays nothing. Only Jason can sell them, to Bret.",
+   "from": "Bret",
+   "confidence": "good",
+   "src": [
+    "https://beebom.com/best-animals-to-hunt-in-gta-6/",
+    "https://www.gtavl.com/news/gta-6-legendary-animals/",
+    "https://damnmodz.com/wiki/gta-6/guides/hunting/",
+    "https://conquestcapped.com/guides/gta-6/legendary-animals/",
+    "https://www.leonidatake.com/hunting/",
+    "https://vicelegend.com/en/database/animals/legendary-animals"
+   ],
+   "items": {
+    "Unique Crocodile": 28250,
+    "Golf Course Alligator": 25000,
+    "Karkinos (giant crab)": 20250,
+    "Unique Wild Boar": 18250,
+    "Unique White Fox": 18250,
+    "Unique Coyote": 16750,
+    "Unique Panther": 15000,
+    "Unique Swamp Alligator": 13750,
+    "Unique Black Bear": 12000,
+    "Unique Buck": 11250,
+    "Gang Panther": 13000
+   },
+   "items_good": {
+    "Unique Crocodile": 16250,
+    "Golf Course Alligator": 14250,
+    "Karkinos (giant crab)": 11500,
+    "Unique Wild Boar": 10500,
+    "Unique White Fox": 10500,
+    "Unique Coyote": 9500,
+    "Unique Panther": 8600,
+    "Unique Swamp Alligator": 7900,
+    "Gang Panther": 7400,
+    "Unique Black Bear": 6800,
+    "Unique Buck": 6400
+   },
+   "sure": true
+  },
+  {
+   "name": "Fishing",
+   "min": 0,
+   "max": 0,
+   "note": "You let every fish go, so there is nothing to sell. Cal's challenge pays no cash either.",
+   "from": "Cal",
+   "confidence": "good",
+   "src": [
+    "https://www.vicecityhustle.com/guides/gta-6-fishing-money-system",
+    "https://timesaver.gg/blog/gta-6-fishing",
+    "https://conquestcapped.com/guides/gta-6/hunting-fishing/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Taxi, rideshare and food delivery",
+   "min": 0,
+   "max": 0,
+   "note": "You cannot work as a driver. You can only ride as a passenger.",
+   "from": "",
+   "confidence": "good",
+   "src": [
+    "https://happygamer.com/gta-6-uber-taxi-driver-job-189976/",
+    "https://gta-top.com/en/gta-6/jobs",
+    "https://www.boostbasegg.com/gta-6/guides/can-you-get-a-job-in-gta-6"
+   ],
+   "sure": true
+  }
+ ],
+ "types": {
+  "cards": {
+   "min": 20,
+   "max": 8500,
+   "per": "each",
+   "note": "Ordinary cards sell for about $20, silver and gold ones for hundreds or more. The top price is $8,500, for a gold Leroy Rook or Quinton Allen. Pawn shops buy them. Sold cards still count in Progress.",
+   "confidence": "good",
+   "src": [
+    "https://meowdb.com/gta6/collectibles/cards",
+    "https://allthings.how/gta-6-should-you-sell-collectible-cards/",
+    "https://gta6resell.com/cards",
+    "https://screenrant.com/gta-6-most-valuable-trading-card-locations/",
+    "https://gta6.house/guides/gta-6-most-valuable-collectible-cards",
+    "https://leonidapedia.wiki/collectibles/vice-city-narcos"
+   ],
+   "sure": true,
+   "check": "Top was $6,000 (silver Leroy Rook). Newer lists agree on $8,500 for gold; one older guide still has $6,000."
+  },
+  "cards-jack-of-hearts": {
+   "min": 9600,
+   "max": 10100,
+   "per": "set",
+   "note": "$100 to $650 a card, depending on the colour. Guides give $9,600 or $10,100 for all 36; the card prices add up to $9,600.",
+   "confidence": "fair",
+   "src": [
+    "https://gta6.house/library/businesses/pawn-shop",
+    "https://gta6.house/guides/gta-6-jack-of-hearts-cards-locations",
+    "https://gta6resell.com/cards"
+   ],
+   "sure": false
+  },
+  "cards-nine1nine": {
+   "min": 9600,
+   "max": 9600,
+   "per": "set",
+   "note": "All 36 together. One card brings $100 (pink) to $650 (gold).",
+   "confidence": "good",
+   "src": [
+    "https://gta6.house/library/items/nine1nine-collectible-cards",
+    "https://gta6resell.com/cards"
+   ],
+   "sure": true
+  },
+  "cards-delights": {
+   "min": 820,
+   "max": 820,
+   "per": "set",
+   "note": "All 18 together. Jason's card is worth $350 and Vicki's $150, the other 16 are $20 each. Jason's card can be missed.",
+   "confidence": "good",
+   "src": [
+    "https://gta6.house/library/items/delights-collectible-cards",
+    "https://gta6.house/guides/gta-6-delights-card-locations",
+    "https://gamerant.com/gta-6-all-delights-dancers-cards-locations/",
+    "https://game8.co/games/GTA-6/archives/638661"
+   ],
+   "sure": true
+  },
+  "cards-eduni": {
+   "min": 50,
+   "max": 600,
+   "per": "each",
+   "note": "Pink $50, light blue $75, orange $125, bronze $150, silver $300, gold $600.",
+   "confidence": "weak",
+   "src": [
+    "https://gta6resell.com/cards",
+    "https://thegameswiki.com/gta6/wiki/ed-comics-universe-cards",
+    "https://game8.co/games/GTA-6/archives/638661"
+   ],
+   "sure": false,
+   "check": "The set total ($5,400) came from one list whose totals do not always add up, so it is gone."
+  },
+  "cards-ratface": {
+   "min": 50,
+   "max": 175,
+   "per": "each",
+   "note": "Maroon about $50, blue about $75, purple $125 to $175.",
+   "confidence": "weak",
+   "src": [
+    "https://gta6resell.com/cards",
+    "https://thegameswiki.com/gta6/wiki/the-legends-of-ratface-cards",
+    "https://game8.co/games/GTA-6/archives/638661"
+   ],
+   "sure": false,
+   "check": "The old prices (150/300/600) belong to the Ratface card in the Ed Comics set. This set has no bronze, silver or gold."
+  },
+  "cards-bywrestling": {
+   "min": 20,
+   "max": 150,
+   "per": "each",
+   "note": "Cheap cards. The best is listed at $75 or $150, guides differ.",
+   "confidence": "weak",
+   "src": [
+    "https://gta6resell.com/cards"
+   ],
+   "sure": false,
+   "check": "Set total removed: one list only."
+  },
+  "cards-clubfutbol": {
+   "min": null,
+   "max": 2400,
+   "per": "each",
+   "note": "The silver Leon Correo is listed at $1,500, his gold one at $2,400.",
+   "confidence": "weak",
+   "src": [
+    "https://gta6resell.com/cards",
+    "https://game8.co/games/GTA-6/archives/638661"
+   ],
+   "sure": false,
+   "check": "Set total ($18,155) removed: one list only."
+  },
+  "cards-narcos": {
+   "min": 20,
+   "max": 8500,
+   "per": "each",
+   "note": "Leroy Rook is the one to look for: bronze $4,800, silver $6,000, gold $8,500. Ordinary cards bring about $20.",
+   "confidence": "good",
+   "src": [
+    "https://meowdb.com/gta6/collectibles/cards",
+    "https://gta6resell.com/cards",
+    "https://www.gta6heists.com/money/collectible-cards",
+    "https://screenrant.com/gta-6-most-valuable-trading-card-locations/",
+    "https://gta6.house/guides/gta-6-most-valuable-collectible-cards",
+    "https://leonidapedia.wiki/collectibles/vice-city-narcos"
+   ],
+   "sure": true
+  },
+  "cards-pounders": {
+   "min": null,
+   "max": 2700,
+   "per": "each",
+   "note": "Laki Maivia: bronze $1,350 in several guides; silver $1,800 and gold $2,700 in one.",
+   "confidence": "fair",
+   "src": [
+    "https://meowdb.com/gta6/collectibles/cards",
+    "https://game8.co/games/GTA-6/archives/638661",
+    "https://www.keengamer.com/articles/guides/all-collectible-cards-in-gta-6-locations-sets-prices-and-rewards/"
+   ],
+   "sure": false
+  },
+  "cards-panic": {
+   "min": 20,
+   "max": 8500,
+   "per": "each",
+   "note": "Ordinary cards bring about $20. The gold Quinton Allen brings $8,500. Set totals differ too much to give one.",
+   "confidence": "good",
+   "src": [
+    "https://allthings.how/gta-6-should-you-sell-collectible-cards/",
+    "https://www.gta6heists.com/map",
+    "https://screenrant.com/gta-6-most-valuable-trading-card-locations/",
+    "https://gta6.house/guides/gta-6-most-valuable-collectible-cards"
+   ],
+   "sure": true
+  },
+  "doubloons": {
+   "min": 200,
+   "max": 400,
+   "per": "each",
+   "note": "$400 from Kenton, $200 at a pawn shop. So take them to Kenton. A few players saw only $200 there.",
+   "confidence": "good",
+   "src": [
+    "https://www.vicecityhustle.com/guides/gta-6-kentons-treasures",
+    "https://conquestcapped.com/guides/gta-6/keep-or-sell/",
+    "https://retrobroker.com/en-US/us/blog/kentons-treasure-locations-gta-6-map",
+    "https://gta.wiki/w/Kenton_Rees",
+    "https://allgtaworld.com/guides/gta-6-underwater-discoveries",
+    "https://mapmaster.io/games/grand-theft-auto-6/guides/Kenton%20Treasure"
+   ],
+   "sure": true
+  },
+  "kenton-treasures": {
+   "min": 200,
+   "max": 200,
+   "per": "each",
+   "note": "Per named treasure, sold to Kenton. A guide says he adds a bonus for a full set. Loose doubloons in the wreck are extra.",
+   "confidence": "good",
+   "src": [
+    "https://retrobroker.com/en-US/us/blog/kentons-treasure-locations-gta-6-map",
+    "https://www.pushsquare.com/guides/gta-6-underwater-discoveries-locations-and-kentons-treasures",
+    "https://raiddex.com/en/gta-6/guides/diving-treasure",
+    "https://outputlag.com/guides/gta-6-treasure-locations/"
+   ],
+   "sure": true
+  },
+  "meteorites": {
+   "min": 50,
+   "max": 50,
+   "per": "each",
+   "note": "The same at Kenton's shop and at pawn shops.",
+   "confidence": "good",
+   "src": [
+    "https://gta6.house/library/items/meteorite",
+    "https://gta6-maps.net/categories/meteorites",
+    "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-meteorites-where-to-find-and-sell/",
+    "https://timesaver.gg/blog/gta-6-meteorites",
+    "https://metaforge.app/gta-6/gta-6-meteorite-locations"
+   ],
+   "sure": true
+  },
+  "cocaine-flamingos": {
+   "min": 160,
+   "max": 3200,
+   "per": "each",
+   "note": "Depends on the size and the buyer. A small one holds a half brick: $160 to $200 early on, about $800 from Tyrone once his jobs are done. Big ones hold more, up to $2,400 or $3,200.",
+   "confidence": "fair",
+   "src": [
+    "https://www.gtavibes.com/guides/gta-6-cocaine-flamingos-how-to-find",
+    "https://oploot.com/blog/gta-6-cocaine-flamingos-locations",
+    "https://exploregta6.com/locations/cocaine-flamingo",
+    "https://www.playstationtrophies.org/game/grand-theft-auto-6/guide/gta-6-all-cocaine-flamingos-locations",
+    "https://www.gtabase.com/gta-6/map/?feature=cocaine-flamingos"
+   ],
+   "sure": true
+  },
+  "scoop-containers": {
+   "min": 0,
+   "max": 3000,
+   "per": "each",
+   "note": "Very mixed: some are empty, some hold a few hundred dollars or drugs. 17 or 18 hide a whole car or bike. The best one, the Black Widow Emerus, sells for about $30,000.",
+   "confidence": "fair",
+   "src": [
+    "site/photos.json (player notes from the open map data already in the project)",
+    "https://www.gtaboom.com/gta-6-scoop-container-locations-all-17-free-vehicles-b7c6",
+    "https://www.hotcars.com/gta-6-shipping-container-cars/",
+    "https://alcasthq.com/gta-6-black-widow-emerus/",
+    "https://progressbar.gg/gta6/scoop-containers/"
+   ],
+   "sure": false
+  },
+  "loot-boxes": {
+   "min": 72,
+   "max": 1338,
+   "per": "each",
+   "note": "What players wrote down, mostly $72 to $550. Contents are random: cash, a card, jewelry or drugs.",
+   "confidence": "fair",
+   "src": [
+    "site/photos.json (player notes from the open map data already in the project)",
+    "https://mapmaster.io/games/grand-theft-auto-6/guides/Yellow%20Loot%20Boxes",
+    "https://www.gtabase.com/gta-6/map/?feature=yellow-loot-box"
+   ],
+   "sure": false
+  },
+  "luxury-watches": {
+   "min": 0,
+   "max": 0,
+   "per": "each",
+   "note": "Nobody buys them. They go into your wardrobe. Only the two watches from Yasmani's paid tips can be sold.",
+   "confidence": "good",
+   "src": [
+    "https://outputlag.com/guides/gta-6-luxury-watches/",
+    "https://games.gg/grand-theft-auto-vi/guides/can-you-sell-watches-in-gta-6/",
+    "https://gamertagmythras.com/blog/gta-6/gta-6-luxury-watch-locations",
+    "https://www.gtabase.com/gta-6/articles/can-you-sell-luxury-watches-in-gta-6",
+    "https://gamerant.com/gta-6-what-to-do-with-stolen-watches/"
+   ],
+   "sure": true
+  },
+  "unique-weapons": {
+   "min": 0,
+   "max": 0,
+   "per": "each",
+   "note": "Weapons cannot be sold. They stay in your locker.",
+   "confidence": "good",
+   "src": [
+    "https://gameboost.com/blog/can-you-sell-guns-gta-6",
+    "https://conquestcapped.com/guides/gta-6/unique-weapons/"
+   ],
+   "sure": true
+  },
+  "ahol-street-art": {
+   "min": 0,
+   "max": 0,
+   "per": "all",
+   "note": "No cash. Scanning all 112 gives you the painted Ahol Blista.",
+   "confidence": "fair",
+   "src": [
+    "https://metaforge.app/gta-6/gta-6-ahol-street-art-locations",
+    "https://gta.tech4gamers.com/gta-6/collectibles/ahol-street-art/",
+    "https://allthings.how/gta-6-ahol-street-art-locations/",
+    "https://leonidahub.org/en/news/ahol-street-art-geographies-of-trash-in-gta-6-all-112-locations-with-map"
+   ],
+   "sure": true
+  },
+  "bottles": {
+   "min": 0,
+   "max": 0,
+   "per": "all",
+   "note": "No cash. You get the story and nothing else.",
+   "confidence": "good",
+   "src": [
+    "https://metaforge.app/gta-6/gta-6-messages-in-a-bottle-locations",
+    "https://gta6bugs.com/easter-eggs/messages-in-bottles-shoeless-keys",
+    "https://www.theclick.gg/gta-6-messages-in-bottles/"
+   ],
+   "sure": true
+  },
+  "effigies": {
+   "min": 0,
+   "max": 0,
+   "per": "all",
+   "note": "No cash for finding them. Three are enough. They lead to Kirk's last job, which pays up to $10,000.",
+   "confidence": "good",
+   "src": [
+    "https://gtarookie.com/gta-6/kirk-missions/",
+    "https://www.videogameschronicle.com/guide/gta-6-skunk-ape-questline-walkthrough-all-effigy-locations-and-choices/",
+    "https://heistatlas.com/en/database/missions/search-for-tree-effigies/",
+    "https://gta6walk.com/guides/tree-effigies/"
+   ],
+   "sure": true
+  },
+  "waink-scans": {
+   "min": 0,
+   "max": 0,
+   "per": "each",
+   "note": "No cash. 100 scans give a trophy.",
+   "confidence": "good",
+   "src": [
+    "https://gta.tech4gamers.com/gta-6/collectibles/waink-locations/",
+    "https://thedroidguy.com/gta-6-waink-scan-locations-1295228",
+    "https://gta6walk.com/activities/waink-scanning/",
+    "https://gta6guides.cc/guides/gta-6-waink-scans/"
+   ],
+   "sure": true
+  },
+  "wyman": {
+   "min": 50,
+   "max": 50,
+   "per": "each",
+   "note": "Wyman sends $50 for each wreck you scan, 15 in all. Having him rebuild a car costs you $1,500.",
+   "confidence": "good",
+   "src": [
+    "https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations/",
+    "https://www.theclick.gg/gta-6-wyman-car-locations/",
+    "https://bo3.gg/games/articles/gta-6-wymans-classic-car-collection",
+    "https://gta6walk.com/activities/waink-scanning/",
+    "https://alcasthq.com/gta-6-barn-finds/"
+   ],
+   "sure": true,
+   "check": "Was 'no cash'. Several guides, one naming IGN, report $50 a scan."
+  },
+  "drone-races": {
+   "min": 750,
+   "max": 3000,
+   "per": "each",
+   "note": "The first race at a shop pays $750, the second $1,500, the third $3,000. Entry is $250 in most guides, $500 in some.",
+   "confidence": "good",
+   "src": [
+    "https://gta6guides.cc/guides/gta-6-drone-races/",
+    "https://raiddex.com/en/gta-6/guides/drone-races",
+    "https://metaforge.app/gta-6/drone-races-top-fun",
+    "https://insider-gaming.com/drone-races-gta-6/"
+   ],
+   "sure": true
+  },
+  "races": {
+   "min": 1500,
+   "max": 6000,
+   "per": "each",
+   "note": "First place in the nine Hit 'n' Run street races: $1,500 for Shoreline, $6,000 for Beach Blast. The entry fee ($150 to $500) and any rental come off. We found no prizes for the other race tracks.",
+   "confidence": "good",
+   "src": [
+    "https://gta6.house/library/activities/hit-n-run-vc",
+    "https://www.strategyguides.app/guides/gta-6/gta-6-hit-n-run-vc-street-race",
+    "https://www.vicepaddock.com/en/circuits/hit-n-run-vc",
+    "https://www.gta6heists.com/money/street-races"
+   ],
+   "sure": true
+  },
+  "stunt-jumps": {
+   "min": 0,
+   "max": 0,
+   "per": "each",
+   "note": "No cash for a single jump. Doing all 130 gives a reward, probably the Berserker Sanchez. One guide also reports $40,000.",
+   "confidence": "fair",
+   "src": [
+    "https://libertycity.net/guides/gta-6/10731-gta-6-stunt-jumps-all-130-locations-how.html",
+    "https://gtaforever.com/gta-6/stunts/",
+    "https://www.igrandtheftauto.com/gta6/guides/stunt-jumps",
+    "https://gamertagmythras.com/blog/gta-6/gta-6-stunt-jump-locations"
+   ],
+   "sure": true
+  },
+  "under-the-bridge": {
+   "min": 0,
+   "max": 0,
+   "per": "all",
+   "note": "No cash. The reward is said to be the Black Dragon Maverick helicopter.",
+   "confidence": "fair",
+   "src": [
+    "https://timesaver.gg/blog/gta-6-stunts",
+    "https://gta-top.com/en/gta-6/collectibles/stunts",
+    "https://bromodding.com/gta-6-under-the-bridge/"
+   ],
+   "sure": true
+  },
+  "knife-flights": {
+   "min": 0,
+   "max": 0,
+   "per": "all",
+   "note": "No cash. Some players got a Black Dragon Mallard plane; what exactly unlocks it is not settled.",
+   "confidence": "fair",
+   "src": [
+    "https://metaforge.app/gta-6/knife-flights-locations",
+    "https://timesaver.gg/blog/gta-6-stunts",
+    "https://gta.guide/gta-6/guides/knife-flight-locations"
+   ],
+   "sure": true
+  },
+  "base-jumps": {
+   "min": 0,
+   "max": 0,
+   "per": "each",
+   "note": "Most guides say a jump pays nothing. One reports $20,000 for doing all 25, others say there is no reward.",
+   "confidence": "weak",
+   "src": [
+    "https://allthings.how/gta-6-base-jump-locations/",
+    "https://gta6guides.cc/guides/gta-6-base-jumping/",
+    "https://gamertagmythras.com/blog/gta-6/gta-6-base-jump-locations",
+    "https://gta.guide/gta-6/guides/base-jump-locations",
+    "https://www.gtavice.net/guides/base-jumps"
+   ],
+   "sure": false
+  },
+  "shooting-ranges": {
+   "min": 0,
+   "max": 0,
+   "per": "each",
+   "note": "No cash. The rewards are cheats and weapon colours. Entry costs $5 and a challenge $10.",
+   "confidence": "good",
+   "src": [
+    "https://www.gta6heists.com/money/cheat-codes/shooting-range",
+    "https://happygamer.com/gta-6-shooting-ranges-gold-medals-185493/",
+    "https://gta6walk.com/guides/shooting-ranges/"
+   ],
+   "sure": true
+  },
+  "golf": {
+   "min": 0,
+   "max": 0,
+   "per": "each",
+   "note": "No cash prize found, only Focus.",
+   "confidence": "fair",
+   "src": [
+    "https://lootmapped.com/gta-6/activities/",
+    "https://outputlag.com/guides/gta-6-activities-minigames/"
+   ],
+   "sure": false
+  },
+  "mini-golf": {
+   "min": 0,
+   "max": 0,
+   "per": "each",
+   "note": "No cash, small gifts such as a hat. Nine holes cost $10 and 18 cost $15. Dino Golf is free.",
+   "confidence": "good",
+   "src": [
+    "https://vicepedium.com/en/activities/mini-golf",
+    "https://pro-gamer.gg/gta-6-all-mini-golf-course-locations-rewards-focus-guide/",
+    "https://gamerant.com/gta-6-mini-golf-locations-rewards/"
+   ],
+   "sure": true
+  },
+  "basketball": {
+   "min": 0,
+   "max": 0,
+   "per": "each",
+   "note": "No cash found. Hoops raise your Focus.",
+   "confidence": "fair",
+   "src": [
+    "https://allgtaworld.com/guides/gta-6-side-activities",
+    "https://retrobroker.com/en-AU/dk/blog/basketball-minigames-gta-6-guide",
+    "https://gta6.house/library/activities/basketball"
+   ],
+   "sure": false
+  },
+  "fishing": {
+   "min": 0,
+   "max": 0,
+   "per": "each",
+   "note": "No cash. You let every fish go, and it raises your Focus.",
+   "confidence": "good",
+   "src": [
+    "https://www.vicecityhustle.com/guides/gta-6-fishing-money-system",
+    "https://timesaver.gg/blog/gta-6-fishing"
+   ],
+   "sure": true
+  },
+  "pool": {
+   "min": 5,
+   "max": 100,
+   "per": "each",
+   "note": "Small bets. The highest is $100 at Skeeter's; one guide says a win gives you your bet back plus the same again. Only some tables have an opponent.",
+   "confidence": "fair",
+   "src": [
+    "https://thethumbwars.com/gta-6-pool-players-locations-and-how-much-you-can-win/",
+    "https://allgtaworld.com/guides/gta-6-pool",
+    "https://egamers.io/gta-6-casino-is-there-one/",
+    "https://gtascoop.com/guides/gta-6-pool-locations/"
+   ],
+   "sure": false
+  },
+  "random-events": {
+   "min": 200,
+   "max": 17000,
+   "per": "each",
+   "note": "Most are worth a few hundred dollars up to about $1,800. A few pay five figures: the man in the fox suit $12,500 to $15,000, the shootout leftovers in Peregrine Bay about $17,000.",
+   "confidence": "fair",
+   "src": [
+    "site/photos.json (player notes from the open map data already in the project)",
+    "https://rankedboost.com/gta/random-events/",
+    "https://gta6guides.cc/guides/gta-6-random-events/",
+    "https://gta-top.com/en/gta-6/random-events",
+    "https://timesaver.gg/blog/gta-6-random-events",
+    "https://gamertagmythras.com/blog/gta-6/gta-6-random-events-guide"
+   ],
+   "sure": false,
+   "check": "$20,000 for the fox suit had one source; Game Rant says $12,500 and Dexerto $15,000."
+  },
+  "rare-animals": {
+   "min": 2100,
+   "max": 13750,
+   "per": "each",
+   "note": "The albino alligator pays $2,100 to $3,650 and the Unique Swamp Alligator up to $13,750. Bret is the buyer.",
+   "confidence": "good",
+   "src": [
+    "https://www.gtavl.com/news/gta-6-legendary-animals/",
+    "https://beebom.com/best-animals-to-hunt-in-gta-6/",
+    "https://damnmodz.com/wiki/gta-6/guides/hunting/",
+    "https://conquestcapped.com/guides/gta-6/hunting-fishing/"
+   ],
+   "sure": true
+  },
+  "contact-cars": {
+   "min": 1400,
+   "max": 21250,
+   "per": "each",
+   "note": "Moses pays $1,400 to about $7,000 a car, Randy $3,150 to $21,250, plus a bonus for a clean car. Wyman's cars earn nothing.",
+   "confidence": "good",
+   "src": [
+    "https://metaforge.app/gta-6/gta-6-steal-vehicles-for-moses",
+    "https://sixstargames.com/guides/gta-6-randy-wish-list-cars/",
+    "https://gta-top.com/en/guides/gta-6-randys-wish-list",
+    "https://gta6.house/guides/gta-6-randys-wish-list-payouts-bonuses",
+    "https://gtaculture.com/guides/gta-6-moses-vehicles"
+   ],
+   "sure": true
+  }
+ },
+ "secrets": {
+  "Skunk Ape": {
+   "min": 1000,
+   "max": 11000,
+   "note": "$1,000 for the first job, nothing for the second. The last one pays $5,000 or $10,000 if you shoot the ape.",
+   "confidence": "good",
+   "src": [
+    "https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove-walkthrough/",
+    "https://www.gtaboom.com/gta-6-help-kirk-find-mr-mangrove-walkthrough-198d",
+    "https://gtarookie.com/gta-6/kirk-missions/",
+    "https://www.theclick.gg/gta-6-mr-mangrove-walkthrough/"
+   ],
+   "sure": true
+  },
+  "Giant crab": {
+   "min": 1000,
+   "max": 20250,
+   "note": "Three separate sums: about $1,100 in the lab safe, about $10,000 in marked bills in the boathouse, and $11,500 to $20,250 from Bret for the crab.",
+   "confidence": "good",
+   "src": [
+    "https://www.magicgameworld.com/gta-6-where-karkinos-goes-after-escaping-the-crabshack-and-how-to-get-paid-by-bret/",
+    "https://www.gtabase.com/gta-6/animals/karkinos",
+    "https://gta6-life.com/en/guides/gta-6-giant-crab-safe-code/",
+    "https://space4games.com/en/games-en/gta-6-crab-lab-password-safe-code-guide/",
+    "https://powerupgaming.co.uk/2026/11/27/gta-6-crab-lab-puzzle-password-safe-boathouse-code/",
+    "https://gta6.house/guides/gta-6-giant-crab-karkinos-walkthrough-crabshack-vf5"
+   ],
+   "parts": [
+    {
+     "what": "Lab safe",
+     "min": 1000,
+     "max": 1107
+    },
+    {
+     "what": "Marked bills in the boathouse",
+     "min": 8000,
+     "max": 10000
+    },
+    {
+     "what": "The crab, sold to Bret",
+     "min": 11500,
+     "max": 20250
+    }
+   ],
+   "sure": true,
+   "check": "The boathouse money was missing."
+  },
+  "Ghost ship and the Cursed Knife": {
+   "min": 0,
+   "max": 0,
+   "note": "No cash, only the knife.",
+   "confidence": "good",
+   "src": [
+    "https://www.keengamer.com/articles/guides/gta-6-ghost-ship-walkthrough-and-cursed-knife-location/",
+    "https://www.gtabase.com/gta-6/weapons/cursed-knife",
+    "https://www.pushsquare.com/guides/gta-6-ghost-ship-walkthrough"
+   ],
+   "sure": true
+  },
+  "Code 7304 and the cabin": {
+   "min": 60000,
+   "max": 67200,
+   "note": "What the jewellery brings. Yasmani pays the full $67,200; a weak fence pays far less, Dunk about $19,200. The knife cannot be sold.",
+   "confidence": "good",
+   "src": [
+    "https://www.rosenberryrooms.com/this-secret-gta-6-cabin-holds-70000-and-a-legendary-knife",
+    "https://pro-gamer.gg/gta-6-evergreen-cabin-guide-keypad-code-7304-tallaloko-knife/",
+    "https://gta6.house/library/locations/evergreen-cabin",
+    "https://beebom.com/gta-6-secret-cabin-location-70k-loot-tallaloko-knife/"
+   ],
+   "sure": true
+  },
+  "Marbelle Hotel": {
+   "min": 234,
+   "max": 350,
+   "note": "$234 in most guides, about $350 in one, next to the Crowex watch in the ground floor safe. The code is 955214.",
+   "confidence": "good",
+   "src": [
+    "https://gta6.house/library/locations/marbelle-hotel",
+    "https://thedroidguy.com/gta-6-marbelle-hotel-safe-code-1308097",
+    "https://www.talkesport.com/gta-6/gta-6-marbelle-hotel-safe-code/",
+    "https://gta6bugs.com/easter-eggs/marbelle-hotel-silent-hill"
+   ],
+   "sure": true
+  },
+  "Hyde Island manhunt": {
+   "min": 10000,
+   "max": 30000,
+   "note": "Cash in the bag plus money in BuckMe. Recorded: $20,000 plus $10,000, and $15,000 plus $15,000. Some players got less. Bank your cash first, because you can only carry so much.",
+   "confidence": "good",
+   "src": [
+    "https://www.gtabase.com/gta-6/strangers/manhunt-hyde-island",
+    "https://gta6.house/guides/gta-6-manhunt-hyde-island-hunter",
+    "https://www.dexerto.com/wikis/gta-6/easter-eggs/hyde-island-hunt-easter-egg-manhuntsaw/",
+    "https://www.gtaboom.com/gta-6-saw-manhunt-easter-egg-88e3",
+    "https://retrobroker.com/en-US/us/blog/gta-6-hyde-island-manhunt"
+   ],
+   "sure": true
+  },
+  "Capri pentagram": {
+   "min": 0,
+   "max": 0,
+   "note": "No cash. Some guides report a small boost to a stat.",
+   "confidence": "good",
+   "src": [
+    "https://www.gtavibes.com/guides/gta-6-demon-ritual-pentagram-capri-warehouse",
+    "https://www.gtaboom.com/gta-6-capri-warehouse-satanic-ritual-walkthrough-470d",
+    "https://www.videogameschronicle.com/guide/gta-6-satanic-ritual-guide-where-to-find-the-capri-pentagram-and-how-to-defeat-the-demon/"
+   ],
+   "sure": true
+  },
+  "Killer Karen": {
+   "min": 0,
+   "max": 0,
+   "note": "No cash. You can take her knife and the dirt bike.",
+   "confidence": "good",
+   "src": [
+    "https://gta6.house/library/locations/lake-bonner",
+    "https://www.videogameschronicle.com/guide/gta-6-killer-karen-mission-guide/",
+    "https://powerupgaming.co.uk/2026/12/06/gta-6-how-to-catch-the-serial-killer-karen/",
+    "https://gtascoop.com/guides/gta-6-lake-bonner-serial-killer/"
+   ],
+   "sure": true
+  },
+  "President Russo conspiracy": {
+   "min": 0,
+   "max": 0,
+   "note": "No cash, only the guns, the tank and the Focus boost.",
+   "confidence": "good",
+   "src": [
+    "https://www.gamespot.com/articles/gta-6-bunker-president-russo/",
+    "https://rarethief.com/gta-vi-president-russos-bunker-guide/",
+    "https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards/"
+   ],
+   "sure": true
+  },
+  "Free Truffade Thrax": {
+   "min": 21250,
+   "max": 23375,
+   "note": "What the car sells for. Keeping it costs $70,000 to register, unless it is your free first one with Moses (some guides).",
+   "confidence": "good",
+   "src": [
+    "https://leonidaracing.com/cars/vehicles/truffade-thrax/andrew-nodes-thrax/",
+    "https://gta6walk.com/vehicles/andrew-nodes-thrax/",
+    "https://metaforge.app/gta-6/gta-6-best-cars-to-sell-and-register",
+    "https://www.gtaboss.gg/gta-6/vehicles/truffade-andrew-nodes-thrax",
+    "https://alcasthq.com/gta-6-thrax/"
+   ],
+   "sure": true
+  },
+  "Fast & Furious car": {
+   "min": 915,
+   "max": 1850,
+   "note": "What the car sells for, most often about $1,100. Registering it costs $6,750, so it is worth more as a keeper.",
+   "confidence": "good",
+   "src": [
+    "https://alcasthq.com/gta-6-paul-walker-car/",
+    "https://gtatown.com/garage/vehicles/maibatsu-penumbra-ff-97",
+    "https://gamerblurb.com/articles/97-penumbra-ff-gta-6-location-guide",
+    "https://rarethief.com/gta-vi-paul-walkers-fast-and-furious-car-location-maibatsu-97-penumbra-ff/",
+    "https://meowdb.com/gta6/vehicles/maibatsu-penumbra-ff"
+   ],
+   "sure": true
+  },
+  "Free Pixel Elegy in Capri": {
+   "min": 9975,
+   "max": 11000,
+   "note": "What the car sells for, about $10,000. Registering it costs $4,250.",
+   "confidence": "good",
+   "src": [
+    "https://alcasthq.com/gta-6-pixel-elegy/",
+    "https://tracker.gg/gta6/vehicles/pixel-elegy",
+    "https://gta6racecars.com/vehicles/pixel-elegy",
+    "https://www.hotcars.com/gta-6-shipping-container-cars/",
+    "https://rarethief.com/gta-vi-skyline-gt-r-r33-location-annis-pixel-elegy/",
+    "https://meowdb.com/gta6/vehicles/annis-pixel-elegy"
+   ],
+   "sure": true,
+   "check": "$16,650 belongs to another car in the same list; $4,235 is one outlier."
+  }
+ }
+}

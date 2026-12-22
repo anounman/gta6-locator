@@ -23,19 +23,25 @@
 #ov-play .gi .in{position:relative;z-index:2;margin-top:auto;padding:80px 16px calc(18px + var(--sb));max-width:640px;width:100%}
 #ov-play .gi h1{font-weight:900;letter-spacing:-.012em;margin-bottom:14px}#ov-play .fit span{display:block;width:max-content;line-height:.9;white-space:nowrap}
 #ov-play .gi .tx{margin-bottom:18px}#ov-play .gi p{font-size:18px;line-height:1.4;max-width:36ch;text-wrap:pretty}
-#ov-play .gi .btn.two{background:light-dark(#dfe5ee,#1c2142)}
+#ov-play .gi .btn.two{background:#dfe5ee}:root[data-dark] #ov-play .gi .btn.two{background:#1c2142}
 #ov-play .duel{display:flex;gap:4px;margin-top:14px}#ov-play .duel div{flex:1;background:#080b18e6;border-top:6px solid #ffffff4d;padding:11px 12px 12px}#ov-play .duel .won{border-color:var(--sig)}
 #ov-play .duel small{display:block;font-size:15.5px;font-weight:600;line-height:1.2;color:#d6d7e6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ov-play .duel b{display:block;font:900 42px/.9 var(--disp);text-transform:uppercase;margin-top:7px;white-space:nowrap}#ov-play .duel .won b{color:var(--sig)}
 
 /* ---------- a round ---------- */
 #ov-play .game{display:grid;grid-template-rows:45% 55%;background:var(--ink)}
-#ov-play .photo{position:relative;overflow:hidden;background:#05070f;color:#fff}#ov-play .photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in;animation:play-in .42s var(--ease)}
+#ov-play .photo{position:relative;overflow:hidden;background:#05070f center/cover no-repeat;color:#fff}#ov-play .photo.full{background-image:none!important}#ov-play .gone>img{visibility:hidden}
+#ov-play .wait{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}#ov-play .wait:empty,#ov-play .gone .wait{display:none}
+#ov-play .photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in;animation:play-in .42s var(--ease)}
 #ov-play .photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#080b18b8,#080b1800 36%)}
 #ov-play .exp{position:absolute;z-index:3;right:0;bottom:0;width:52px;height:52px;background:#080b18d9;color:#fff}
 #ov-play .ask{position:absolute;z-index:2;left:0;bottom:0;background:#080b18d9;font:900 26px/1 var(--disp);text-transform:uppercase;height:52px;display:flex;align-items:center;padding:0 26px 0 16px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);pointer-events:none}
 #ov-play .miss{display:none}#ov-play .gone .miss{position:absolute;inset:64px 16px 52px;display:grid;place-content:center;gap:12px;text-align:center}
 #ov-play .photo.full{position:fixed;inset:0;z-index:12;overflow:auto hidden;overscroll-behavior:contain;scrollbar-width:none}#ov-play .photo.full>img{position:static;height:100%;width:auto;max-width:none;cursor:zoom-out;animation:none}#ov-play .photo.full::after,#ov-play .full .ask,#ov-play .wide .hud,#ov-play .told .ask{display:none}
 #ov-play .photo.full .exp{position:fixed;right:12px;bottom:calc(12px + var(--sb));width:60px;height:60px;background:var(--rasp)}
+/* the whole photo in small, with a frame around the part in view */
+#ov-play .mini{display:none}#ov-play .slide .mini{display:block;position:fixed;z-index:13;left:12px;bottom:calc(12px + var(--sb));width:min(60vw,232px);background:#05070f center/cover no-repeat;outline:3px solid #080b18;touch-action:none;cursor:ew-resize}
+#ov-play .mini i{position:absolute;top:0;bottom:0;border:3px solid var(--sig);box-shadow:0 0 0 999px #080b1880;pointer-events:none}#ov-play .mini b{position:absolute;inset:0;overflow:hidden}
+#ov-play .mini span{position:absolute;z-index:1;left:-3px;bottom:calc(100% + 3px);background:var(--ink);font:800 19px/1 var(--disp);text-transform:uppercase;padding:10px 14px;white-space:nowrap;transition:opacity .3s}#ov-play .used span{opacity:0}
 #ov-play .hud{position:absolute;z-index:4;left:76px;right:14px;top:calc(12px + var(--st));height:52px;display:flex;align-items:center;gap:14px;color:#fff;pointer-events:none}
 #ov-play .seg{flex:1;display:flex;gap:4px;transform:skewX(-14deg);max-width:340px}#ov-play .seg i{flex:1;height:11px;background:#ffffff59}#ov-play .seg .now{background:#fff}#ov-play .seg .done{background:var(--q)}
 #ov-play .sc{font:900 32px/1 var(--disp);min-width:62px;text-align:right;margin-left:auto;text-shadow:0 1px 10px #080b18}#ov-play .vs{margin-left:auto;font:900 26px/1 var(--disp);text-transform:uppercase;text-shadow:0 1px 10px #080b18;white-space:nowrap}
@@ -47,14 +53,14 @@
 #ov-play .bot .btn{min-height:60px;font-size:27px;font-weight:900}#ov-play .bot .btn:disabled{background:#080b18e6;color:#fff;cursor:default;filter:none}
 #ov-play .res{background:var(--panel);display:grid;grid-template-columns:1fr auto;gap:5px 14px;padding:14px 16px 13px;align-items:start;animation:play-up .35s var(--ease)}
 #ov-play .res b{font:900 32px/.92 var(--disp);text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}#ov-play .res b.m{font-size:25px}#ov-play .res>span{font-size:16px;line-height:1.3;color:var(--dim)}
-#ov-play .pt{grid-area:1/2/3/3;align-self:center;text-align:right;font:900 56px/.85 var(--disp);color:light-dark(var(--raspink),var(--sig))}#ov-play .pt i{font-style:normal}#ov-play .pt small{display:block;font:500 14px/1.2 Barlow,sans-serif;color:var(--dim);margin-top:5px}
+#ov-play .pt{grid-area:1/2/3/3;align-self:center;text-align:right;font:900 56px/.85 var(--disp);color:var(--raspink)}:root[data-dark] #ov-play .pt{color:var(--sig)}#ov-play .pt i{display:block;font-style:normal}#ov-play .pt small{display:block;font:500 14px/1.2 Barlow,sans-serif;color:var(--dim);margin-top:5px}
 
 /* ---------- score ---------- */
 #ov-play .end,#ov-play .send{max-width:640px;margin:0 auto;padding:calc(84px + var(--st)) 16px calc(24px + var(--sb))}
 #ov-play .no{position:fixed;z-index:7;left:80px;top:calc(12px + var(--st));height:52px;display:flex;align-items:center;font:800 22px/1 var(--disp);text-transform:uppercase;color:var(--dim)}
 #ov-play .end h1{font-size:clamp(96px,33vw,158px);font-weight:900;line-height:.76;letter-spacing:-.015em}
 #ov-play .of{font-size:18px;line-height:1.4;margin:20px 0 14px}#ov-play .of b{color:var(--raspink)}
-#ov-play .list{margin:0 0 14px}#ov-play .row,#ov-play .row .im{min-height:62px}#ov-play .row{padding:0 14px 0 0}#ov-play .row b{font-size:20px}#ov-play .row b.m{font-size:17px}#ov-play .row small{margin-top:3px}#ov-play .row u{font-size:28px}
+#ov-play .list{margin:0 0 14px}#ov-play .row,#ov-play .row .im{min-height:62px}#ov-play .row{padding:0 14px 0 0}#ov-play .row b{font-size:20px;-webkit-line-clamp:3}#ov-play .row b.m{font-size:17px}#ov-play .row small{margin-top:3px}#ov-play .row u{font-size:28px}
 #ov-play .next{font-size:15.5px;line-height:1.4;color:var(--dim);margin-top:14px}#ov-play .next .lk{display:inline-flex}
 #ov-play .all{margin:18px -16px 0}#ov-play .all canvas{width:100%;height:320px}#ov-play .all figcaption{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.3;color:var(--dim);padding:10px 16px 0}
 
@@ -74,6 +80,7 @@
   #ov-play .game{grid-template-rows:none;grid-template-columns:58% 42%}#ov-play .hud{right:calc(42% + 16px)}
   #ov-play .photo.full{overflow:hidden}#ov-play .photo.full>img{width:100%;object-fit:contain}
 }
+@media(orientation:landscape) and (max-height:560px) and (max-width:899px){#ov-play .res{padding:9px 14px 8px;gap:3px 12px}#ov-play .res b{font-size:clamp(20px,3.5vw,24px)}#ov-play .res b.m{font-size:20px}#ov-play .res>span{font-size:15px}#ov-play .pt{font-size:42px}#ov-play .pt small{margin-top:2px}#ov-play .bot .btn{min-height:50px}}
 @media(min-width:900px){
   #ov-play .pg::before{content:none}#ov-play .no{position:absolute}#ov-play .x{left:20px;top:20px}#ov-play .hud{left:88px;top:20px}#ov-play .ask{font-size:44px;height:76px;padding:0 40px 0 28px}#ov-play .exp{width:60px;height:60px}#ov-play .zm{right:20px;top:20px}#ov-play .bot{padding:0 20px 20px}#ov-play .res b{font-size:38px}#ov-play .pt{font-size:68px}
   #ov-play .gi .in{padding:90px 0 44px 48px;max-width:620px}#ov-play .gi::before{background:linear-gradient(#080b1866,#080b1800 26%),linear-gradient(75deg,#080b18f0 18%,#080b18a6 42%,#080b1800 68%)}#ov-play .gi p{font-size:20px}

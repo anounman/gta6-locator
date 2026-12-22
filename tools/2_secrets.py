@@ -11,7 +11,8 @@ def add(name,x,y,area,note='',cat='easter-eggs'):
     if area not in m['areas']: m['areas'].append(area)
     p=[name,cid.index(cat),x,y,m['areas'].index(area),note]; P.append(p); return p
 G=[]
-def g(t,when,how,get,pins,route=0): G.append({'t':t,'w':when,'h':how,'r':get,'p':[key(q) for q in pins],'o':route})
+# need: (how many, of what) when things must be found before the car on the list can be taken
+def g(t,when,how,get,pins,route=0,need=None): G.append({'t':t,'w':when,'h':how,'r':get,'p':[key(q) for q in pins],'o':route,**({'n':need[0],'k':need[1]} if need else {})})
 subs=sorted(find('LPL Substation'),key=lambda p:re.search(r'(\d\d)\.',p[0])[1]); assert len(subs)==12
 tower=find('Badger R&D Tower','easter-eggs');react=find('Reactor 2')
 g('Portal to 2002 Vice City','Finish between 7 PM and 6 AM',['Climb the Badger R&D tower in Key Lento. Pull the power lever upstairs, then press the button next to the TV.','Visit the 12 LPL substations in the order below and hit the marked switch at each one.','Go to Reactor 2 at the power station and pull the lever.','Do not fast travel, use auto-drive or switch character on the way, or the run resets. A helicopter is quickest.'],"Tommy Vercetti's shirt and a motorcycle",tower+subs+react,1)
@@ -33,7 +34,7 @@ g('Capri pentagram','Bring a Molotov',['Find the abandoned warehouse north-west 
 kk=add('Killer Karen, Lake Bonner',48,3512,'Waning Sands','Approximate position: around the lake')
 g('Killer Karen','After midnight',['Look for the four bodies around Lake Bonner. The last container needs the cut-off tool from Chapter 3.',"Use the side door of Karen's house and take the notebook."],'Loot and a dirt bike',[kk])
 no=[p for p in find('^No Flusher Tags')]
-g('Free Truffade Thrax','Any time',['Scan any 10 of the 15 No Flusher toilet tags in Vice Beach with the WAiNK app.'],"Andrew Node's Thrax, a free supercar",no+find("Andrew Node's Thrax"))
+g('Free Truffade Thrax','Any time',['Scan any 10 of the 15 No Flusher toilet tags in Vice Beach with the WAiNK app.'],"Andrew Node's Thrax, a free supercar",no+find("Andrew Node's Thrax"),need=(10,'No Flusher tags'))
 g('Fast & Furious car','From the start',['Break into the villa garage on Vespucci Island.','Inside is the green Penumbra FF.'],'The car',find('Penumbra'))
 yard=add('Construction site, free Pixel Elegy',-7040,-120,'Capri','Approximate position: by the start of the long pier, next to a white apartment block')
 g('Free Pixel Elegy in Capri','Needs the cut-off tool from Chapter 3',['Go to the construction yard beside the Capri pier and find the yellow SCOOP container.','Use the excavator to push the toilet and pallet away from its doors.','Cut the doors open.'],'Annis Pixel Elegy',[yard])

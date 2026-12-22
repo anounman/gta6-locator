@@ -1,0 +1,4075 @@
+{
+ "about": {
+  "date": "2026-12-22",
+  "method": "Checked twice, both times through web search results: the guide pages themselves could not be opened. min/max are what the in-game map card shows as take, before the robbery; runs are what players really got.",
+  "sure": "true: two independent sites (or one site and the card text in our open map data) agree, or the range is wide enough to hold what they show. false: one site, or a clash that is not solved.",
+  "varies": "true: the card changes with the story and after a robbery. captures lists each range that was read, with its site.",
+  "est_again": "true: refill times are disputed. Do not show hours.",
+  "car_sell": "car_sell_min/max: sale value of the special car in extra. car_sure as sure."
+ },
+ "types": {
+  "banks": {
+   "min": 5000,
+   "max": 45000,
+   "security": "Low to high",
+   "needs": "A gun. Dye pack jammer to sell the marked bills",
+   "from": "Chapter 3, after Credit Check",
+   "again": "Yes, after it has been closed for a while: up to about a day in the game. Go back too early and it holds less. The exact times are disputed",
+   "marked": true,
+   "loot": "Marked bills",
+   "note": "These numbers are for the 14 small banks (tellers and office safe). For the 8 vaults see 'bank-vaults'.",
+   "est_again": true,
+   "src": [
+    "https://www.gta6heists.com/robberies/bank",
+    "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+    "https://gtaplaybook.com/gta6/robberies/",
+    "https://gta6-japan.com/en/guides/robbery-lockdown-and-recovery-timers/",
+    "https://alcasthq.com/gta-6-robberies/",
+    "https://games.gg/grand-theft-auto-vi/guides/can-you-repeat-robberies-in-gta-6/",
+    "https://gamerant.com/can-you-rob-same-place-multiple-times-do-shop-keepers-respawn-gta-6/",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security"
+   ],
+   "sure": true
+  },
+  "jewelry-stores": {
+   "min": 1000,
+   "max": 25000,
+   "security": "Low to medium",
+   "needs": "Something to smash the cases; the back-room safe needs its code or a sticky bomb",
+   "from": "Chapter 3, with Yasmani's jewelry jobs",
+   "again": "Yes, after it has been closed for a while: up to about a day in the game. Go back too early and it holds less. The exact times are disputed",
+   "marked": false,
+   "loot": "Jewelry, some cash in the safe",
+   "note": "Three levels: up to $10,000, $9,000 to $20,000, and $14,000 to $25,000. Richardson shows $4,500 to $12,000. That is the map's estimate; watched runs often ended lower. Empty the safe too.",
+   "est_again": true,
+   "src": [
+    "https://www.gta6activities.com/activities/jewelry-store-robbery",
+    "https://gta6communitywiki.com/tips/jewelry-stores",
+    "https://leonidahub.org/en/guides/heists/list",
+    "https://alcasthq.com/gta-6-robberies/",
+    "https://gta6-japan.com/en/guides/robbery-lockdown-and-recovery-timers/",
+    "https://gamerant.com/can-you-rob-same-place-multiple-times-do-shop-keepers-respawn-gta-6/",
+    "https://games.gg/grand-theft-auto-vi/guides/can-you-repeat-robberies-in-gta-6/",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations",
+    "https://tracker.gg/gta6/map/high-end-jewelry-stores"
+   ],
+   "sure": true
+  },
+  "payday-loans": {
+   "min": 2000,
+   "max": 25000,
+   "security": "Medium to high",
+   "needs": "A gun. Dye pack jammer to sell the marked bills",
+   "from": "Chapter 3, after Credit Check",
+   "again": "Yes, after it has been closed for a while: up to about a day in the game. Go back too early and it holds less. The exact times are disputed",
+   "marked": true,
+   "loot": "Marked bills",
+   "note": "Five of the seven show $5,000 to $15,000. Little Cuba shows most, Cash Flow least.",
+   "est_again": true,
+   "src": [
+    "https://bo3.gg/games/articles/gta-6-payday-loans-locations-all-7-stores-payouts-and-how-to-rob-them",
+    "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+    "https://www.gta6heists.com/robberies/payday-loan-robbery",
+    "https://gta6-japan.com/en/guides/robbery-lockdown-and-recovery-timers/",
+    "https://games.gg/grand-theft-auto-vi/guides/can-you-repeat-robberies-in-gta-6/",
+    "https://gamerant.com/can-you-rob-same-place-multiple-times-do-shop-keepers-respawn-gta-6/",
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "sure": true
+  },
+  "pawn-shops": {
+   "min": 1000,
+   "max": 12000,
+   "security": "Low to medium",
+   "needs": "Something to smash the cases; the back-room safe needs its code or a sticky bomb",
+   "from": "Chapter 2, after Coffee Break",
+   "again": "Yes, after it has been closed for a while: up to about a day in the game. Go back too early and it holds less. The exact times are disputed",
+   "marked": false,
+   "loot": "Jewelry and cash",
+   "note": "Only 15 of our pawn shop pins are robbery targets in the game. Ten show $4,500 to $12,000, five show $1,000 to $10,000.",
+   "est_again": true,
+   "src": [
+    "https://gta6communitywiki.com/tips/jewelry-stores",
+    "https://www.gta6activities.com/activities/jewelry-store-robbery",
+    "https://www.gta6heists.com/robberies/casa-de-empeno",
+    "https://alcasthq.com/gta-6-robberies/",
+    "https://gta6-japan.com/en/guides/robbery-lockdown-and-recovery-timers/",
+    "https://gamerant.com/can-you-rob-same-place-multiple-times-do-shop-keepers-respawn-gta-6/",
+    "https://games.gg/grand-theft-auto-vi/guides/can-you-repeat-robberies-in-gta-6/",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://bloxodes.com/articles/gta-6-how-to-rob-a-store",
+    "https://allthings.how/gta-6-smash-and-grab-locations/"
+   ],
+   "sure": true
+  },
+  "convenience-stores": {
+   "min": 50,
+   "max": 3000,
+   "security": "Low",
+   "needs": "A gun",
+   "from": "From the start. The map lists them (Stick Ups) from Chapter 2",
+   "again": "Yes, after it has been closed for a while: up to about a day in the game. Go back too early and it holds less. The exact times are disputed",
+   "marked": false,
+   "loot": "Cash",
+   "note": "The till holds little; most of the money is in the back-room safe. Watched runs: $64 to $937.",
+   "est_again": true,
+   "src": [
+    "https://tracker.gg/gta6/map/convenience-stores",
+    "https://www.gta6activities.com/money/payouts",
+    "https://www.gta6heists.com/robberies/local-store",
+    "https://gamerant.com/can-you-rob-same-place-multiple-times-do-shop-keepers-respawn-gta-6/",
+    "https://gta6-japan.com/en/guides/robbery-lockdown-and-recovery-timers/",
+    "https://games.gg/grand-theft-auto-vi/guides/can-you-repeat-robberies-in-gta-6/",
+    "https://powerupgaming.co.uk/2026/11/25/gta-6-how-to-unlock-stick-ups-and-rob-stores/",
+    "https://allthings.how/gta-6-convenience-store-locations/",
+    "https://meowdb.com/gta6/stick-ups"
+   ],
+   "sure": true
+  },
+  "liquor-stores": {
+   "min": 50,
+   "max": 3000,
+   "security": "Low",
+   "needs": "A gun",
+   "from": "From the start. The map lists them (Stick Ups) from Chapter 2",
+   "again": "Yes, after it has been closed for a while: up to about a day in the game. Go back too early and it holds less. The exact times are disputed",
+   "marked": false,
+   "loot": "Cash",
+   "note": "Watched runs: $420 to about $1,200, most of it from the back room.",
+   "est_again": true,
+   "src": [
+    "https://www.gta6activities.com/money/payouts",
+    "https://www.gta6heists.com/robberies/local-store",
+    "https://gamerant.com/can-you-rob-same-place-multiple-times-do-shop-keepers-respawn-gta-6/",
+    "https://gta6-japan.com/en/guides/robbery-lockdown-and-recovery-timers/",
+    "https://games.gg/grand-theft-auto-vi/guides/can-you-repeat-robberies-in-gta-6/",
+    "https://powerupgaming.co.uk/2026/11/25/gta-6-how-to-unlock-stick-ups-and-rob-stores/",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://tracker.gg/gta6/map/liquor-stores",
+    "https://allthings.how/gta-6-stick-up-locations/",
+    "https://meowdb.com/gta6/stick-ups"
+   ],
+   "sure": true
+  },
+  "fast-food": {
+   "min": 100,
+   "max": 3000,
+   "security": "Low",
+   "needs": "A gun",
+   "from": "From the start. The map lists them (Stick Ups) from Chapter 2",
+   "again": "Yes, after it has been closed for a while: up to about a day in the game. Go back too early and it holds less. The exact times are disputed",
+   "marked": false,
+   "loot": "Cash",
+   "note": "Cards show $100 to $1,000, $500 to $2,000 or $1,000 to $3,000. 17 places are on the robbery list. No watched run was found.",
+   "src": [
+    "https://mapmaster.io/games/grand-theft-auto-6/guides/Fast%20Food%20Store",
+    "https://gamerant.com/can-you-rob-same-place-multiple-times-do-shop-keepers-respawn-gta-6/",
+    "https://games.gg/grand-theft-auto-vi/guides/can-you-repeat-robberies-in-gta-6/",
+    "https://gta6-japan.com/en/guides/robbery-lockdown-and-recovery-timers/",
+    "https://powerupgaming.co.uk/2026/11/25/gta-6-how-to-unlock-stick-ups-and-rob-stores/",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://allthings.how/gta-6-stick-up-locations/"
+   ],
+   "est_again": true,
+   "sure": true
+  },
+  "gun-stores": {
+   "min": null,
+   "max": null,
+   "security": null,
+   "needs": "",
+   "from": "",
+   "again": null,
+   "marked": false,
+   "loot": "",
+   "note": "Do not show a value. Two sites report one hold-up in Southwind for about $2,160, but two others say gun stores cannot be robbed.",
+   "src": [
+    "https://www.gta6activities.com/money/payouts",
+    "https://www.gta6heists.com/robberies/local-store",
+    "https://thegameswiki.com/gta6/wiki/robberies-and-heists",
+    "https://stealthygaming.com/?p=37561"
+   ],
+   "sure": false
+  },
+  "illegal-operations": {
+   "min": 1700,
+   "max": 47200,
+   "security": "Mostly high",
+   "needs": "Guns, or go in quietly. Stash bags and a car to carry it",
+   "from": "Chapter 1 on; more open with each chapter",
+   "again": "Yes, the gang comes back later, with less at first. Nobody has confirmed how long it takes. Unique guns, watches and cars do not come back",
+   "marked": false,
+   "loot": "Cash, drugs, sometimes jewelry",
+   "note": "The map card grows with the story and shrinks after a robbery, so guides show different numbers for the same place. Sell the drugs to Tyrone.",
+   "est_again": true,
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-illegal-operations",
+    "https://www.vicecityhustle.com/guides/gta-6-gang-hideouts-illegal-operations",
+    "https://insider-gaming.com/can-you-repeat-robberies-in-gta-6-make-more-money-fast/",
+    "https://gta6-japan.com/en/guides/robbery-lockdown-and-recovery-timers/",
+    "https://games.gg/grand-theft-auto-vi/guides/can-you-repeat-robberies-in-gta-6/",
+    "https://meowdb.com/gta6/robberies",
+    "https://conquestcapped.com/guides/gta-6/gang-hideouts/",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/",
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "varies": true,
+   "sure": true
+  },
+  "criminal-compounds": {
+   "min": 900,
+   "max": 37000,
+   "security": "Low to high",
+   "needs": "Guns, or go in quietly",
+   "from": "Opens with the story",
+   "again": "Yes, the gang comes back later, with less at first. Nobody has confirmed how long it takes. Unique guns, watches and cars do not come back",
+   "marked": false,
+   "loot": "Cash, drugs; some hold a rare car",
+   "note": "The map card grows with the story and shrinks after a robbery. A rare car can be worth more than all the rest.",
+   "est_again": true,
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://meowdb.com/gta6/gangs",
+    "https://tracker.gg/gta6/map/criminal-operations",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-illegal-operations",
+    "https://gta6-japan.com/en/guides/robbery-lockdown-and-recovery-timers/",
+    "https://games.gg/grand-theft-auto-vi/guides/can-you-repeat-robberies-in-gta-6/",
+    "https://meowdb.com/gta6/robberies",
+    "https://conquestcapped.com/guides/gta-6/gang-hideouts/",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/",
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "varies": true,
+   "sure": true
+  },
+  "towable-atms": {
+   "min": 6000,
+   "max": 10000,
+   "security": null,
+   "needs": "A winch on a pickup (about $1,840 at One-Eyed Willie's) or a tow truck. Dye pack jammer to sell the bills",
+   "from": "Winch any time a mod shop sells it; jammer in Chapter 3, after Credit Check",
+   "again": null,
+   "marked": true,
+   "loot": "Marked bills",
+   "note": "Most hold $7,000 to $8,000; a few hold much less. Yasmani's own ATM jobs pay about $10,000 to $13,000 each.",
+   "src": [
+    "https://alcasthq.com/gta-6-atm-robbery/",
+    "https://www.keengamer.com/articles/guides/gta-6-atm-robbery-guide-how-to-make-100k-fast/",
+    "https://www.gta6values.com/robberies/towable-atms/",
+    "https://timesaver.gg/blog/gta-6-atm-robbery",
+    "https://metaforge.app/gta-6/gta-6-yasmani-atm-jobs-payday-loans"
+   ],
+   "sure": true
+  },
+  "safes": {
+   "min": null,
+   "max": null,
+   "security": null,
+   "needs": "The code, a person who knows it, or a sticky bomb (burns part of the cash)",
+   "from": "",
+   "again": null,
+   "marked": false,
+   "loot": "Cash, sometimes jewelry or drugs",
+   "note": "No usual amount. Safes seen in gang places held $984 to $9,769. Blowing one open burns part of the cash.",
+   "src": [
+    "https://www.gta6activities.com/safe-codes",
+    "https://www.gta6activities.com/activities/compound-raids",
+    "https://www.gta6heists.com/robberies/local-store"
+   ],
+   "sure": false
+  },
+  "loot-boxes": {
+   "min": null,
+   "max": null,
+   "security": null,
+   "needs": "",
+   "from": "",
+   "again": null,
+   "marked": false,
+   "loot": "Random: cash, a card, jewelry or drugs",
+   "note": "Contents are random. No amount is confirmed, and nobody has confirmed whether they refill.",
+   "src": [
+    "https://www.gtabase.com/gta-6/map/?feature=yellow-loot-box",
+    "https://weplayvi.com/gta-6/guides/scoop-containers-loot-boxes-and-stashes"
+   ],
+   "sure": false
+  }
+ },
+ "other": {
+  "bank-vaults": {
+   "min": 65000,
+   "max": 205000,
+   "security": "Medium to high",
+   "needs": "A guard who opens the vault during a van delivery, dye pack jammer. Yasmani sells van tips for $10,000",
+   "from": "End of Chapter 4, after Yasmani's optional job That's Where the Money Is",
+   "again": "Yes, with a new van. No confirmed time",
+   "marked": true,
+   "loot": "Marked bills; jewelry in the deposit boxes",
+   "note": "The door only opens when the guard carries a delivery in. Jewelry in the deposit boxes comes on top. Sales seen for one vault: $73,000 to $217,600. Sell at his shop; one run lost 15% at the drop-off.",
+   "est_again": true,
+   "src": [
+    "https://oploot.com/blog/gta-6-bank-vault-robbery-guide",
+    "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+    "https://www.gta6heists.com/robberies/how-to-open-bank-vaults",
+    "https://www.gta6heists.com/robberies/bank",
+    "https://timesaver.gg/blog/gta-6-bank-vaults",
+    "https://www.gta6activities.com/money/payouts",
+    "https://gta6-japan.com/en/guides/robbery-lockdown-and-recovery-timers/",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://meowdb.com/gta6/bank-vaults",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/"
+   ],
+   "sure": true
+  },
+  "armored-trucks": {
+   "min": 9720,
+   "max": 21600,
+   "security": null,
+   "needs": "Sticky bomb or angle grinder for the back doors",
+   "from": "Chapter 4",
+   "again": "Yes",
+   "marked": true,
+   "loot": "Marked bills",
+   "note": "Only two watched trucks, $9,720 and $21,600. Not a real range.",
+   "src": [
+    "https://www.gta6heists.com/money/armored-truck-robbery",
+    "https://gitm.gg/guides/gta-6-armored-truck/",
+    "https://gta6.house/library/activities/armored-truck-robbery",
+    "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-armored-truck-locations-routes-how-to-rob-one/"
+   ],
+   "sure": false
+  },
+  "smash-and-grabs": {
+   "note": "The game's name for 20 jewelry stores and 15 pawn shops together. See those two types.",
+   "src": [
+    "https://www.gta6activities.com/activities/jewelry-store-robbery",
+    "https://gta6communitywiki.com/tips/jewelry-stores",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "min": 1000,
+   "max": 25000,
+   "sure": true
+  }
+ },
+ "places": {
+  "Lombank - Downtown": {
+   "min": 135000,
+   "max": 205000,
+   "note": "Vault. Deposit-box jewelry comes on top.",
+   "kind": "vault",
+   "runs": [
+    {
+     "sold": 217600,
+     "what": "$199,600 marked bills, $18,000 jewelry, sold to Yasmani",
+     "src": "https://www.gta6activities.com/money/payouts"
+    }
+   ],
+   "src": [
+    "https://oploot.com/blog/gta-6-bank-vault-robbery-guide",
+    "https://timesaver.gg/blog/gta-6-bank-vaults",
+    "https://www.gta6activities.com/money/payouts",
+    "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://meowdb.com/gta6/bank-vaults",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/"
+   ],
+   "type": "banks",
+   "openmap": [
+    135000,
+    205000
+   ],
+   "sure": true,
+   "security": "High"
+  },
+  "Lombank - Ocean Beach": {
+   "note": "Three pins share this name. Use the position.",
+   "spots": [
+    {
+     "x": 1651,
+     "y": 32,
+     "min": 135000,
+     "max": 205000,
+     "kind": "vault",
+     "src": [
+      "https://oploot.com/blog/gta-6-bank-vault-robbery-guide",
+      "https://timesaver.gg/blog/gta-6-bank-vaults",
+      "https://www.powerpyx.com/gta-6-all-bank-jobs-locations-bank-vaults/",
+      "open map data (Leonida-Map, text of the in-game map card)",
+      "https://meowdb.com/gta6/bank-vaults",
+      "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/"
+     ],
+     "security": "High",
+     "sure": true
+    },
+    {
+     "x": 1401,
+     "y": 363,
+     "min": 75000,
+     "max": 135000,
+     "kind": "vault",
+     "src": [
+      "https://oploot.com/blog/gta-6-bank-vault-robbery-guide",
+      "https://timesaver.gg/blog/gta-6-bank-vaults",
+      "open map data (Leonida-Map, text of the in-game map card)",
+      "https://meowdb.com/gta6/bank-vaults",
+      "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/"
+     ],
+     "security": "Medium",
+     "sure": true
+    },
+    {
+     "x": 1755,
+     "y": 1303,
+     "min": 15000,
+     "max": 45000,
+     "kind": "teller",
+     "src": [
+      "open map data (Leonida-Map, text of the in-game map card)",
+      "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+      "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security"
+     ],
+     "security": "High",
+     "sure": true
+    }
+   ],
+   "runs": [
+    {
+     "sold": 78600,
+     "what": "Sold to Yasmani; the video does not make clear which branch. Its map card showed $70,000 to $120,000",
+     "src": "https://www.gta6heists.com/robberies/rob-banks-without-cops"
+    }
+   ],
+   "src": [
+    "https://oploot.com/blog/gta-6-bank-vault-robbery-guide",
+    "https://timesaver.gg/blog/gta-6-bank-vaults",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security",
+    "https://meowdb.com/gta6/bank-vaults"
+   ],
+   "sure": true,
+   "type": "banks"
+  },
+  "Fleeca - VCIA": {
+   "min": 93000,
+   "max": 150000,
+   "note": "Vault. Most cards show $100,000 to $150,000, one save showed $93,000 to $130,000.",
+   "kind": "vault",
+   "src": [
+    "https://oploot.com/blog/gta-6-bank-vault-robbery-guide",
+    "https://timesaver.gg/blog/gta-6-bank-vaults",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://meowdb.com/gta6/bank-vaults",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/"
+   ],
+   "type": "banks",
+   "openmap": [
+    100000,
+    150000
+   ],
+   "sure": true,
+   "security": "High",
+   "runs": [
+    {
+     "sold": 146000,
+     "what": "$143,600 marked bills and $2,400 jewelry, sold to Yasmani",
+     "src": "https://metaforge.app/gta-6/gta-6-fleeca-vcia-airport-bank-job"
+    }
+   ]
+  },
+  "Fleeca - Downtown": {
+   "min": 100000,
+   "max": 150000,
+   "note": "Vault.",
+   "kind": "vault",
+   "src": [
+    "https://oploot.com/blog/gta-6-bank-vault-robbery-guide",
+    "https://timesaver.gg/blog/gta-6-bank-vaults",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://meowdb.com/gta6/bank-vaults",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/"
+   ],
+   "type": "banks",
+   "openmap": [
+    100000,
+    150000
+   ],
+   "sure": true,
+   "security": "High"
+  },
+  "Fleeca - Tequesta": {
+   "min": 65000,
+   "max": 110000,
+   "note": "Vault, the smallest of the eight.",
+   "kind": "vault",
+   "runs": [
+    {
+     "sold": 73000,
+     "what": "Sold to Yasmani",
+     "src": "https://www.gta6heists.com/robberies/rob-banks-without-cops"
+    }
+   ],
+   "src": [
+    "https://oploot.com/blog/gta-6-bank-vault-robbery-guide",
+    "https://timesaver.gg/blog/gta-6-bank-vaults",
+    "https://www.gta6heists.com/robberies/rob-banks-without-cops",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://meowdb.com/gta6/bank-vaults",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/"
+   ],
+   "type": "banks",
+   "openmap": [
+    65000,
+    110000
+   ],
+   "sure": true,
+   "security": "High"
+  },
+  "ShoreFront - Ocean Beach": {
+   "note": "Two pins share this name. Use the position.",
+   "spots": [
+    {
+     "x": 1777,
+     "y": 1152,
+     "min": 95000,
+     "max": 140000,
+     "kind": "vault",
+     "src": [
+      "https://oploot.com/blog/gta-6-bank-vault-robbery-guide",
+      "https://timesaver.gg/blog/gta-6-bank-vaults",
+      "open map data (Leonida-Map, text of the in-game map card)",
+      "https://meowdb.com/gta6/bank-vaults",
+      "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/"
+     ],
+     "security": "High",
+     "sure": true
+    },
+    {
+     "x": 1622,
+     "y": 237,
+     "min": 5000,
+     "max": 15000,
+     "kind": "teller",
+     "src": [
+      "open map data (Leonida-Map, text of the in-game map card)",
+      "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+      "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security"
+     ],
+     "security": "Low",
+     "sure": true
+    }
+   ],
+   "src": [
+    "https://oploot.com/blog/gta-6-bank-vault-robbery-guide",
+    "https://timesaver.gg/blog/gta-6-bank-vaults",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security",
+    "https://meowdb.com/gta6/bank-vaults"
+   ],
+   "sure": true,
+   "type": "banks"
+  },
+  "Fleeca - Ocean Beach": {
+   "note": "Two pins share this name. Use the position.",
+   "spots": [
+    {
+     "x": 1691,
+     "y": 58,
+     "min": 75000,
+     "max": 135000,
+     "kind": "vault",
+     "src": [
+      "https://oploot.com/blog/gta-6-bank-vault-robbery-guide",
+      "https://timesaver.gg/blog/gta-6-bank-vaults",
+      "open map data (Leonida-Map, text of the in-game map card)",
+      "https://meowdb.com/gta6/bank-vaults",
+      "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/"
+     ],
+     "security": null,
+     "sure": true
+    },
+    {
+     "x": 1798,
+     "y": 516,
+     "min": 5000,
+     "max": 15000,
+     "kind": "teller",
+     "src": [
+      "open map data (Leonida-Map, text of the in-game map card)",
+      "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+      "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security"
+     ],
+     "security": "Medium",
+     "sure": true
+    }
+   ],
+   "src": [
+    "https://oploot.com/blog/gta-6-bank-vault-robbery-guide",
+    "https://timesaver.gg/blog/gta-6-bank-vaults",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://meowdb.com/gta6/bank-vaults",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security"
+   ],
+   "sure": true,
+   "type": "banks"
+  },
+  "Lombank - Bayside": {
+   "min": 15000,
+   "max": 45000,
+   "note": "Small bank.",
+   "kind": "teller",
+   "runs": [
+    {
+     "got": 26640,
+     "what": "Marked bills: $11,340 from the tills, $15,300 from the office safe",
+     "src": "https://www.gta6heists.com/robberies/lombank-bayside"
+    }
+   ],
+   "src": [
+    "https://www.gta6heists.com/robberies/lombank-bayside",
+    "https://www.gta6heists.com/robberies/bank",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security"
+   ],
+   "type": "banks",
+   "openmap": [
+    15000,
+    45000
+   ],
+   "sure": true,
+   "security": "Medium"
+  },
+  "ShoreFront - Watson Bay": {
+   "min": 5000,
+   "max": 20000,
+   "note": "Small bank.",
+   "kind": "teller",
+   "runs": [
+    {
+     "sold": 14940,
+     "what": "Marked bills; Yasmani paid the full amount",
+     "src": "https://www.gta6heists.com/robberies/shorefront-watson-bay"
+    }
+   ],
+   "src": [
+    "https://www.gta6heists.com/robberies/shorefront-watson-bay",
+    "https://www.gta6activities.com/safe-codes",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security"
+   ],
+   "type": "banks",
+   "openmap": [
+    5000,
+    20000
+   ],
+   "sure": true,
+   "security": "Medium"
+  },
+  "Fleeca - Key Lento": {
+   "min": 5000,
+   "max": 20000,
+   "note": "Small bank.",
+   "kind": "teller",
+   "runs": [
+    {
+     "got": 4000,
+     "what": "From the safe only; dye packs ruined the other $11,500",
+     "src": "https://www.gta6activities.com/heists"
+    }
+   ],
+   "src": [
+    "https://www.gta6heists.com/robberies/bank",
+    "https://www.gta6activities.com/safe-codes",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security"
+   ],
+   "type": "banks",
+   "openmap": [
+    5000,
+    20000
+   ],
+   "sure": true,
+   "security": "Medium"
+  },
+  "Payday Loans Store - Little Cuba": {
+   "min": 15000,
+   "max": 25000,
+   "note": "The best paying loan store.",
+   "src": [
+    "https://bo3.gg/games/articles/gta-6-payday-loans-locations-all-7-stores-payouts-and-how-to-rob-them",
+    "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "type": "payday-loans",
+   "openmap": [
+    15000,
+    25000
+   ],
+   "sure": true,
+   "security": "High"
+  },
+  "Cash Flow": {
+   "min": 2000,
+   "max": 10000,
+   "note": "The lowest paying loan store.",
+   "src": [
+    "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+    "https://bo3.gg/games/articles/gta-6-payday-loans-locations-all-7-stores-payouts-and-how-to-rob-them",
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "type": "payday-loans",
+   "openmap": [
+    2000,
+    10000
+   ],
+   "sure": true,
+   "security": "Medium"
+  },
+  "Covgari": {
+   "min": 14000,
+   "max": 25000,
+   "note": "High-end.",
+   "src": [
+    "https://gta6communitywiki.com/tips/jewelry-stores",
+    "https://leonidahub.org/en/guides/heists/list",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "type": "jewelry-stores",
+   "openmap": [
+    14000,
+    25000
+   ],
+   "sure": true,
+   "security": "Medium"
+  },
+  "Kowalski": {
+   "min": 14000,
+   "max": 25000,
+   "note": "",
+   "src": [
+    "https://leonidahub.org/en/guides/heists/list",
+    "https://www.gta6activities.com/activities/jewelry-store-robbery",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "type": "jewelry-stores",
+   "openmap": [
+    14000,
+    25000
+   ],
+   "sure": true,
+   "security": "Medium"
+  },
+  "Skala": {
+   "min": 14000,
+   "max": 25000,
+   "note": "",
+   "src": [
+    "https://leonidahub.org/en/guides/heists/list",
+    "https://www.gta6activities.com/activities/jewelry-store-robbery",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "type": "jewelry-stores",
+   "openmap": [
+    14000,
+    25000
+   ],
+   "sure": true,
+   "security": "Medium"
+  },
+  "Blanc & Giroux": {
+   "min": 14000,
+   "max": 25000,
+   "note": "",
+   "src": [
+    "https://gta6communitywiki.com/tips/jewelry-stores",
+    "https://leonidahub.org/en/guides/heists/list",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "type": "jewelry-stores",
+   "openmap": [
+    14000,
+    25000
+   ],
+   "sure": true,
+   "security": "Medium"
+  },
+  "Roval Jewelry": {
+   "min": 14000,
+   "max": 25000,
+   "note": "",
+   "src": [
+    "https://gta6communitywiki.com/tips/jewelry-stores",
+    "https://leonidahub.org/en/guides/heists/list",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "type": "jewelry-stores",
+   "openmap": [
+    14000,
+    25000
+   ],
+   "sure": true,
+   "security": "Medium"
+  },
+  "Legendary Custom Jewelry": {
+   "min": 14000,
+   "max": 25000,
+   "note": "",
+   "src": [
+    "https://www.gta6activities.com/activities/jewelry-store-robbery",
+    "https://leonidahub.org/en/guides/heists/list",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "type": "jewelry-stores",
+   "openmap": [
+    14000,
+    25000
+   ],
+   "sure": true,
+   "security": "Medium"
+  },
+  "Donovan Banks & Co.": {
+   "min": 14000,
+   "max": 25000,
+   "note": "",
+   "src": [
+    "https://leonidahub.org/en/guides/heists/list",
+    "https://gta6communitywiki.com/tips/jewelry-stores",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "type": "jewelry-stores",
+   "openmap": [
+    14000,
+    25000
+   ],
+   "sure": true,
+   "security": "Medium"
+  },
+  "ICEGEM Diamonds & Watches": {
+   "min": 14000,
+   "max": 25000,
+   "note": "The one run seen ended far below this.",
+   "runs": [
+    {
+     "got": 3200,
+     "what": "Jewelry only; cases gave $140 to $450 each",
+     "src": "https://www.gta6heists.com/robberies/icegem-diamonds-and-watches"
+    }
+   ],
+   "src": [
+    "https://www.gta6heists.com/robberies/icegem-diamonds-and-watches",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "type": "jewelry-stores",
+   "openmap": [
+    14000,
+    25000
+   ],
+   "sure": true,
+   "security": "Medium"
+  },
+  "Victoria Lee Jeweler": {
+   "min": 9000,
+   "max": 20000,
+   "note": "",
+   "runs": [
+    {
+     "got": 18656,
+     "what": "$16,080 jewelry, $2,576 in the safe",
+     "src": "https://www.gta6activities.com/activities/jewelry-store-robbery"
+    }
+   ],
+   "src": [
+    "https://www.gta6activities.com/activities/jewelry-store-robbery",
+    "https://gta6communitywiki.com/tips/jewelry-stores",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "type": "jewelry-stores",
+   "openmap": [
+    9000,
+    20000
+   ],
+   "sure": true,
+   "security": "Medium"
+  },
+  "Plush": {
+   "min": 9000,
+   "max": 20000,
+   "note": "",
+   "src": [
+    "https://gta6communitywiki.com/tips/jewelry-stores",
+    "https://leonidahub.org/en/guides/heists/list",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "type": "jewelry-stores",
+   "openmap": [
+    9000,
+    20000
+   ],
+   "sure": true,
+   "security": "Medium"
+  },
+  "Peacock": {
+   "min": 9000,
+   "max": 20000,
+   "note": "",
+   "src": [
+    "https://gta6communitywiki.com/tips/jewelry-stores",
+    "https://leonidahub.org/en/guides/heists/list",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "type": "jewelry-stores",
+   "openmap": [
+    9000,
+    20000
+   ],
+   "sure": true,
+   "security": "Medium"
+  },
+  "All That Glitters": {
+   "min": 9000,
+   "max": 20000,
+   "note": "",
+   "src": [
+    "https://gta6communitywiki.com/tips/jewelry-stores",
+    "https://leonidahub.org/en/guides/heists/list",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "type": "jewelry-stores",
+   "openmap": [
+    9000,
+    20000
+   ],
+   "sure": true,
+   "security": "Medium"
+  },
+  "Crown Jewels": {
+   "min": 1000,
+   "max": 10000,
+   "note": "",
+   "src": [
+    "https://gta6communitywiki.com/tips/jewelry-stores",
+    "https://leonidahub.org/en/guides/heists/list",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "type": "jewelry-stores",
+   "openmap": [
+    1000,
+    10000
+   ],
+   "sure": true,
+   "security": "Low"
+  },
+  "The Jewelry Place": {
+   "min": 1000,
+   "max": 10000,
+   "note": "",
+   "src": [
+    "https://gta6communitywiki.com/tips/jewelry-stores",
+    "https://leonidahub.org/en/guides/heists/list",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "type": "jewelry-stores",
+   "openmap": [
+    1000,
+    10000
+   ],
+   "sure": true,
+   "security": "Low"
+  },
+  "The Siren's Chest": {
+   "min": 1000,
+   "max": 10000,
+   "note": "",
+   "src": [
+    "https://www.gta6activities.com/activities/jewelry-store-robbery",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "type": "jewelry-stores",
+   "openmap": [
+    1000,
+    10000
+   ],
+   "sure": true,
+   "security": "Low"
+  },
+  "Avery Pawn": {
+   "min": 1000,
+   "max": 10000,
+   "note": "",
+   "runs": [
+    {
+     "got": 1358,
+     "what": "$1,350 of it jewelry; safe not included",
+     "src": "https://www.gta6activities.com/safe-codes"
+    }
+   ],
+   "src": [
+    "https://gta6communitywiki.com/tips/jewelry-stores",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://bloxodes.com/articles/gta-6-how-to-rob-a-store",
+    "https://allthings.how/gta-6-smash-and-grab-locations/"
+   ],
+   "type": "pawn-shops",
+   "openmap": [
+    1000,
+    10000
+   ],
+   "sure": true,
+   "security": "Low"
+  },
+  "Vice City Pawn": {
+   "min": 4500,
+   "max": 12000,
+   "note": "",
+   "src": [
+    "https://gta6communitywiki.com/tips/jewelry-stores",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://bloxodes.com/articles/gta-6-how-to-rob-a-store",
+    "https://allthings.how/gta-6-smash-and-grab-locations/"
+   ],
+   "type": "pawn-shops",
+   "openmap": [
+    4500,
+    12000
+   ],
+   "sure": true,
+   "security": "Low"
+  },
+  "Casa de Empeño": {
+   "min": 4500,
+   "max": 12000,
+   "note": "The run was during Yasmani's jewelry job, so the chain made up part of it.",
+   "runs": [
+    {
+     "got": 10737,
+     "what": "$1,127 cash plus $9,610 from Yasmani for the chain and jewelry",
+     "src": "https://www.gta6heists.com/robberies/casa-de-empeno"
+    }
+   ],
+   "src": [
+    "https://www.gta6heists.com/robberies/casa-de-empeno",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://bloxodes.com/articles/gta-6-how-to-rob-a-store",
+    "https://allthings.how/gta-6-smash-and-grab-locations/"
+   ],
+   "type": "pawn-shops",
+   "sure": true,
+   "security": "Medium",
+   "openmap": [
+    4500,
+    12000
+   ]
+  },
+  "Three Sheets Liquor": {
+   "min": 100,
+   "max": 1000,
+   "note": "The one run seen paid a little more than the card says.",
+   "runs": [
+    {
+     "got": 1208,
+     "what": "Till $140, safe $968, $100 more",
+     "src": "https://www.gta6activities.com/safe-codes"
+    }
+   ],
+   "src": [
+    "https://www.gta6heists.com/robberies/local-store",
+    "https://www.gta6activities.com/safe-codes",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://tracker.gg/gta6/map/liquor-stores"
+   ],
+   "type": "liquor-stores",
+   "sure": true,
+   "security": "Low",
+   "openmap": [
+    100,
+    1000
+   ]
+  },
+  "One Stop Liquor - Key Lento": {
+   "min": 100,
+   "max": 1000,
+   "note": "",
+   "runs": [
+    {
+     "got": 420,
+     "what": "Till $191, back room $229",
+     "src": "https://www.gta6activities.com/money/payouts"
+    }
+   ],
+   "src": [
+    "https://www.gta6activities.com/money/payouts",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://tracker.gg/gta6/map/liquor-stores"
+   ],
+   "type": "liquor-stores",
+   "openmap": [
+    100,
+    1000
+   ],
+   "sure": true,
+   "security": "Low"
+  },
+  "Uncle Jack's Liquor - Port Gellhorn": {
+   "min": 50,
+   "max": 1000,
+   "note": "$100 to $1,000 on most cards, $50 to $500 in one save.",
+   "runs": [
+    {
+     "got": 526,
+     "what": "One hold-up",
+     "src": "https://www.gta6activities.com/money/payouts"
+    }
+   ],
+   "src": [
+    "https://www.gta6activities.com/money/payouts",
+    "https://allthings.how/gta-6-stick-up-locations/",
+    "https://meowdb.com/gta6/stick-ups"
+   ],
+   "type": "liquor-stores",
+   "sure": true,
+   "security": "Low"
+  },
+  "Sarena's Bargain Store": {
+   "min": null,
+   "max": null,
+   "note": "",
+   "runs": [
+    {
+     "got": 64,
+     "what": "Till only",
+     "src": "https://www.gta6activities.com/safe-codes"
+    }
+   ],
+   "src": [
+    "https://www.gta6activities.com/safe-codes"
+   ],
+   "type": "convenience-stores",
+   "sure": false
+  },
+  "Xero Food Mart - Southwind": {
+   "min": 500,
+   "max": 2000,
+   "note": "Card range from one site.",
+   "runs": [
+    {
+     "got": 937,
+     "what": "One hold-up",
+     "src": "https://www.gta6activities.com/money/payouts"
+    }
+   ],
+   "src": [
+    "https://www.gta6activities.com/money/payouts",
+    "https://meowdb.com/gta6/stick-ups"
+   ],
+   "type": "convenience-stores",
+   "sure": false,
+   "security": "Low"
+  },
+  "M7: Weed Grow": {
+   "min": 9400,
+   "max": 36200,
+   "note": "Weed. No big safe.",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/",
+    "https://meowdb.com/gta6/robberies"
+   ],
+   "type": "illegal-operations",
+   "sure": true,
+   "varies": true,
+   "captures": [
+    {
+     "min": 17600,
+     "max": 36200,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 17600,
+     "max": 36200,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    },
+    {
+     "min": 9400,
+     "max": 19800,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 12600,
+     "max": 32200,
+     "src": "https://meowdb.com/gta6/robberies"
+    }
+   ],
+   "extra": "Verdant Buccaneer",
+   "car_sell_min": 7085,
+   "car_sell_max": 7085,
+   "car_sure": false,
+   "car_src": [
+    "https://thegameswiki.com/gta6/wiki/standout-vehicles"
+   ]
+  },
+  "M7: Nova Auto Junkyard": {
+   "min": 10500,
+   "max": 27100,
+   "note": "",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-illegal-operations",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/",
+    "https://meowdb.com/gta6/robberies",
+    "https://game8.co/games/GTA-6/archives/638612"
+   ],
+   "type": "illegal-operations",
+   "sure": true,
+   "varies": true,
+   "captures": [
+    {
+     "min": 20700,
+     "max": 27100,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 14700,
+     "max": 20100,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    },
+    {
+     "min": 10500,
+     "max": 11500,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 10500,
+     "max": 13700,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    }
+   ],
+   "extra": "Teniente Manana",
+   "car_sell_min": 3770,
+   "car_sell_max": 3770,
+   "car_sure": false,
+   "car_src": [
+    "https://thegameswiki.com/gta6/wiki/standout-vehicles"
+   ]
+  },
+  "Kolt & Associates: Brooks Boatworks": {
+   "min": 5300,
+   "max": 42600,
+   "note": "Grows with the story: $5,300 to $7,900 early, up to $42,600 late.",
+   "extra": "Smuggler Caracara",
+   "runs": [
+    {
+     "got": 5520,
+     "what": "About $5,000 cash and $520 of pills",
+     "src": "https://www.vicecityhustle.com/guides/gta-6-gang-hideouts-illegal-operations"
+    }
+   ],
+   "src": [
+    "https://www.vicecityhustle.com/guides/gta-6-gang-hideouts-illegal-operations",
+    "https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-illegal-operations",
+    "https://meowdb.com/gta6/robberies",
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "type": "illegal-operations",
+   "openmap": [
+    30100,
+    42600
+   ],
+   "sure": true,
+   "security": "High",
+   "varies": true,
+   "captures": [
+    {
+     "min": 5300,
+     "max": 7900,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 5300,
+     "max": 7900,
+     "src": "https://www.vicecityhustle.com/guides/gta-6-gang-hideouts-illegal-operations"
+    },
+    {
+     "min": 15300,
+     "max": 21500,
+     "src": "https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-illegal-operations"
+    },
+    {
+     "min": 30100,
+     "max": 42600,
+     "src": "open map data (Leonida-Map, text of the in-game map card)"
+    }
+   ],
+   "car_sell_min": 6325,
+   "car_sell_max": 6325,
+   "car_sure": false,
+   "car_src": [
+    "https://thegameswiki.com/gta6/wiki/standout-vehicles"
+   ]
+  },
+  "Kolt & Associates: Stash House": {
+   "min": 1800,
+   "max": 13200,
+   "note": "",
+   "runs": [
+    {
+     "got": 3000,
+     "what": "All cash",
+     "src": "https://www.gta6heists.com/robberies/kolt-stash-house"
+    }
+   ],
+   "src": [
+    "https://www.gta6heists.com/robberies/kolt-stash-house",
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://meowdb.com/gta6/robberies",
+    "https://www.gta6heists.com/robberies"
+   ],
+   "type": "illegal-operations",
+   "sure": true,
+   "varies": true,
+   "captures": [
+    {
+     "min": 1800,
+     "max": 2200,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 2000,
+     "max": 2600,
+     "src": "https://www.gta6heists.com/robberies"
+    },
+    {
+     "min": 10000,
+     "max": 13200,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    }
+   ]
+  },
+  "Kolt & Associates: La Cascara Motel": {
+   "min": 10000,
+   "max": 47200,
+   "note": "Early cards stop near $12,000, later ones reach $47,200.",
+   "runs": [
+    {
+     "got": 24580,
+     "what": "Sold to Tyrone",
+     "src": "https://www.gta6activities.com/activities/compound-raids"
+    },
+    {
+     "got": 5720,
+     "what": "One building only, early in the story",
+     "src": "https://www.gta6heists.com/robberies/la-cascara-motel"
+    }
+   ],
+   "src": [
+    "https://www.gta6activities.com/activities/compound-raids",
+    "https://www.gta6activities.com/money/payouts",
+    "https://www.gta6heists.com/robberies",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://conquestcapped.com/guides/gta-6/gang-hideouts/"
+   ],
+   "type": "illegal-operations",
+   "openmap": [
+    21600,
+    47200
+   ],
+   "sure": true,
+   "security": "High",
+   "varies": true,
+   "captures": [
+    {
+     "min": 10000,
+     "max": 12000,
+     "src": "https://www.gta6heists.com/robberies"
+    },
+    {
+     "min": 14600,
+     "max": 32100,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    },
+    {
+     "min": 27600,
+     "max": 46100,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 21600,
+     "max": 47200,
+     "src": "open map data (Leonida-Map, text of the in-game map card)"
+    },
+    {
+     "min": 21600,
+     "max": 47200,
+     "src": "https://conquestcapped.com/guides/gta-6/gang-hideouts/"
+    }
+   ]
+  },
+  "Kolt & Associates: Kingpin Bowling": {
+   "min": 4300,
+   "max": 29500,
+   "note": "",
+   "runs": [
+    {
+     "got": 540,
+     "what": "Cash only, plus a luxury watch",
+     "src": "https://www.vicecityhustle.com/guides/gta-6-gang-hideouts-illegal-operations"
+    }
+   ],
+   "src": [
+    "https://www.gta6activities.com/activities/compound-raids",
+    "https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-illegal-operations",
+    "https://meowdb.com/gta6/robberies",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://conquestcapped.com/guides/gta-6/gang-hideouts/"
+   ],
+   "type": "illegal-operations",
+   "openmap": [
+    15100,
+    25600
+   ],
+   "sure": true,
+   "security": "High",
+   "varies": true,
+   "captures": [
+    {
+     "min": 4300,
+     "max": 5500,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 5100,
+     "max": 7100,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 15100,
+     "max": 25600,
+     "src": "open map data (Leonida-Map, text of the in-game map card)"
+    },
+    {
+     "min": 15100,
+     "max": 25600,
+     "src": "https://conquestcapped.com/guides/gta-6/gang-hideouts/"
+    },
+    {
+     "min": 21100,
+     "max": 29500,
+     "src": "https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-illegal-operations"
+    }
+   ]
+  },
+  "Final Chapter: Hog Stars Garage": {
+   "min": 5300,
+   "max": 8500,
+   "note": "Two other lists say up to $35,000 without saying what they count.",
+   "extra": "Devil's Rope Gauntlet",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://itemlevel.net/gta-6-how-to-clear-hog-stars-garage-all-key-valuables-locations-safe-code/",
+    "https://game8.co/games/GTA-6/archives/638612"
+   ],
+   "type": "illegal-operations",
+   "sure": false,
+   "varies": false,
+   "captures": [
+    {
+     "min": 5300,
+     "max": 8500,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 5300,
+     "max": 8500,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    }
+   ],
+   "car_sell_min": 20000,
+   "car_sell_max": 21900,
+   "car_sure": true,
+   "car_src": [
+    "https://meowdb.com/gta6/keep-or-sell",
+    "https://conquestcapped.com/guides/gta-6/keep-or-sell/"
+   ]
+  },
+  "Final Chapter: Irons Building Supply": {
+   "min": 7000,
+   "max": 24600,
+   "note": "One run also sold a car from here for $6,440.",
+   "src": [
+    "https://www.vicecityhustle.com/guides/gta-6-gang-hideouts-illegal-operations",
+    "https://meowdb.com/gta6/gangs",
+    "https://meowdb.com/gta6/robberies",
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/",
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "type": "illegal-operations",
+   "openmap": [
+    9400,
+    24600
+   ],
+   "sure": true,
+   "security": "High",
+   "varies": true,
+   "captures": [
+    {
+     "min": 7000,
+     "max": 8000,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 7000,
+     "max": 13600,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 7000,
+     "max": 13600,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    },
+    {
+     "min": 9400,
+     "max": 20200,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    },
+    {
+     "min": 9400,
+     "max": 24600,
+     "src": "open map data (Leonida-Map, text of the in-game map card)"
+    }
+   ],
+   "runs": [
+    {
+     "got": 13200,
+     "what": "Cocaine, no cash",
+     "src": "https://www.gta6heists.com/robberies/irons-building-supply"
+    }
+   ]
+  },
+  "Final Chapter: Biker Hideout": {
+   "min": 6100,
+   "max": 26600,
+   "note": "",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://tracker.gg/gta6/robberies/biker-hideout",
+    "https://www.vicecityhustle.com/guides/gta-6-gang-hideouts-illegal-operations",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "https://tracker.gg/gta6/robberies",
+    "https://meowdb.com/gta6/robberies",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+   ],
+   "type": "illegal-operations",
+   "sure": true,
+   "varies": true,
+   "captures": [
+    {
+     "min": 6100,
+     "max": 9300,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 6100,
+     "max": 9300,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    },
+    {
+     "min": 7500,
+     "max": 10000,
+     "src": "https://tracker.gg/gta6/robberies"
+    },
+    {
+     "min": 10100,
+     "max": 11100,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 20200,
+     "max": 26600,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    }
+   ]
+  },
+  "Final Chapter: Farm Fix Meth Lab": {
+   "min": 3400,
+   "max": 26300,
+   "note": "One site also shows a card up to $37,600.",
+   "src": [
+    "https://www.vicecityhustle.com/guides/gta-6-gang-hideouts-illegal-operations",
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://meowdb.com/gta6/gangs",
+    "https://meowdb.com/gta6/robberies",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+   ],
+   "type": "illegal-operations",
+   "sure": true,
+   "varies": true,
+   "captures": [
+    {
+     "min": 3400,
+     "max": 5400,
+     "src": "https://www.vicecityhustle.com/guides/gta-6-gang-hideouts-illegal-operations"
+    },
+    {
+     "min": 4200,
+     "max": 6200,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 7200,
+     "max": 12600,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 7200,
+     "max": 8200,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 11200,
+     "max": 16600,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    },
+    {
+     "min": 16500,
+     "max": 26300,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    }
+   ]
+  },
+  "San4San: Sound4Sound Studio": {
+   "min": 3500,
+   "max": 18900,
+   "note": "",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://meowdb.com/gta6/robberies",
+    "https://www.gta6heists.com/robberies",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "type": "illegal-operations",
+   "openmap": [
+    8000,
+    18900
+   ],
+   "sure": true,
+   "security": "High",
+   "varies": true,
+   "captures": [
+    {
+     "min": 3500,
+     "max": 4600,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 3500,
+     "max": 4600,
+     "src": "https://www.gta6heists.com/robberies"
+    },
+    {
+     "min": 7200,
+     "max": 14600,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 7200,
+     "max": 14600,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    },
+    {
+     "min": 8000,
+     "max": 18900,
+     "src": "open map data (Leonida-Map, text of the in-game map card)"
+    }
+   ],
+   "extra": "Bourbon Windsor",
+   "car_sell_min": 24000,
+   "car_sell_max": 24000,
+   "car_sure": false,
+   "car_src": [
+    "https://conquestcapped.com/guides/gta-6/keep-or-sell/"
+   ]
+  },
+  "San4San: La Perle Trap House": {
+   "min": 2900,
+   "max": 7500,
+   "note": "Two sites with exactly the same numbers, maybe one copied the other.",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://game8.co/games/GTA-6/archives/638612"
+   ],
+   "type": "illegal-operations",
+   "sure": false,
+   "varies": false,
+   "captures": [
+    {
+     "min": 2900,
+     "max": 7500,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 2900,
+     "max": 7500,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    }
+   ],
+   "extra": "Charred Toros"
+  },
+  "San4San: Illegal Sneaker Trade": {
+   "min": 9800,
+   "max": 12900,
+   "note": "One site only.",
+   "runs": [
+    {
+     "got": 1744,
+     "what": "One safe only",
+     "src": "https://www.gta6activities.com/safe-codes"
+    }
+   ],
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+   ],
+   "type": "illegal-operations",
+   "sure": false,
+   "varies": false,
+   "captures": [
+    {
+     "min": 9800,
+     "max": 12900,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    }
+   ]
+  },
+  "San4San: Janjak's Garage": {
+   "min": 7300,
+   "max": 19800,
+   "note": "",
+   "runs": [
+    {
+     "got": 9131,
+     "what": "From the safe alone",
+     "src": "https://www.gta6activities.com/activities/compound-raids"
+    }
+   ],
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://tracker.gg/gta6/robberies/janjak-s-garage",
+    "https://www.gta6activities.com/activities/compound-raids",
+    "https://tracker.gg/gta6/robberies",
+    "https://meowdb.com/gta6/robberies",
+    "https://www.gta6heists.com/robberies",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+   ],
+   "type": "illegal-operations",
+   "sure": true,
+   "varies": true,
+   "captures": [
+    {
+     "min": 7300,
+     "max": 14600,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 11300,
+     "max": 14500,
+     "src": "https://tracker.gg/gta6/robberies"
+    },
+    {
+     "min": 11300,
+     "max": 16800,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 11300,
+     "max": 16800,
+     "src": "https://www.gta6heists.com/robberies"
+    },
+    {
+     "min": 14300,
+     "max": 19800,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    }
+   ],
+   "extra": "Pink Gin Tulip"
+  },
+  "San4San: Parlor Apartments": {
+   "min": 2600,
+   "max": 16800,
+   "note": "",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/",
+    "https://game8.co/games/GTA-6/archives/638612"
+   ],
+   "type": "illegal-operations",
+   "sure": true,
+   "varies": true,
+   "captures": [
+    {
+     "min": 2600,
+     "max": 3200,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    },
+    {
+     "min": 5900,
+     "max": 10300,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    },
+    {
+     "min": 10700,
+     "max": 16800,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    }
+   ]
+  },
+  "The Guardia Brothers: Saber Shipping Facility": {
+   "min": 10100,
+   "max": 23900,
+   "note": "Its office map gives safe codes for two other places. Go here first.",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://tracker.gg/gta6/robberies/saber-shipping-facility",
+    "https://tracker.gg/gta6/robberies",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+   ],
+   "type": "illegal-operations",
+   "sure": true,
+   "varies": true,
+   "captures": [
+    {
+     "min": 10100,
+     "max": 19900,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 10100,
+     "max": 19900,
+     "src": "https://tracker.gg/gta6/robberies"
+    },
+    {
+     "min": 14100,
+     "max": 23900,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    }
+   ]
+  },
+  "The Guardia Brothers: Saber Shipping Yard": {
+   "min": 11200,
+   "max": 22000,
+   "note": "Cocaine.",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/",
+    "https://www.gta6heists.com/robberies"
+   ],
+   "type": "illegal-operations",
+   "sure": true,
+   "varies": true,
+   "captures": [
+    {
+     "min": 11200,
+     "max": 16600,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 11200,
+     "max": 16600,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    },
+    {
+     "min": 13000,
+     "max": 22000,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    },
+    {
+     "min": 13000,
+     "max": 22000,
+     "src": "https://www.gta6heists.com/robberies"
+    }
+   ],
+   "runs": [
+    {
+     "got": 15436,
+     "what": "$9,769 of it from the safe",
+     "src": "https://www.gta6heists.com/robberies/saber-shipping-yard"
+    }
+   ],
+   "extra": "Cherry Bomb Chino",
+   "car_sell_min": 12400,
+   "car_sell_max": 13700,
+   "car_sure": true,
+   "car_src": [
+    "https://www.keengamer.com/articles/guides/gta-6-all-guardia-brothers-robbery-locations-safe-codes-and-loot/",
+    "https://conquestcapped.com/guides/gta-6/keep-or-sell/"
+   ]
+  },
+  "The Guardia Brothers: Casa Guardia": {
+   "min": 16400,
+   "max": 24000,
+   "note": "Cash, jewelry and pills.",
+   "runs": [
+    {
+     "got": 24674,
+     "what": "Cash, goods and the car",
+     "src": "https://www.gta6activities.com/activities/compound-raids"
+    },
+    {
+     "got": 16317,
+     "what": "Another run",
+     "src": "https://www.gta6heists.com/robberies/casa-guardia"
+    }
+   ],
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "https://www.gta6heists.com/robberies"
+   ],
+   "type": "illegal-operations",
+   "sure": true,
+   "varies": false,
+   "captures": [
+    {
+     "min": 16400,
+     "max": 24000,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 16400,
+     "max": 24000,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    },
+    {
+     "min": 16400,
+     "max": 24000,
+     "src": "https://www.gta6heists.com/robberies"
+    }
+   ],
+   "extra": "Nightlight Schafter",
+   "car_sell_min": 9350,
+   "car_sell_max": 9350,
+   "car_sure": false,
+   "car_src": [
+    "https://www.keengamer.com/articles/guides/gta-6-all-guardia-brothers-robbery-locations-safe-codes-and-loot/"
+   ]
+  },
+  "PTT Youngin$: Illegal Goods Store": {
+   "min": 7400,
+   "max": 13600,
+   "note": "Ultimate Edition only.",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://www.gta6heists.com/robberies",
+    "https://gta.wiki/w/Illegal_Goods_Store"
+   ],
+   "type": "illegal-operations",
+   "sure": true,
+   "varies": true,
+   "captures": [
+    {
+     "min": 7400,
+     "max": 11800,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 7400,
+     "max": 11800,
+     "src": "https://www.gta6heists.com/robberies"
+    },
+    {
+     "min": 8200,
+     "max": 13600,
+     "src": "https://gta.wiki/w/Illegal_Goods_Store"
+    }
+   ],
+   "runs": [
+    {
+     "got": 8965,
+     "what": "One run",
+     "src": "https://www.gta6heists.com/robberies/illegal-goods-store"
+    }
+   ]
+  },
+  "PTT Youngin$: Kamar Devon Community Center": {
+   "min": 6200,
+   "max": 13300,
+   "note": "",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-illegal-operations",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "https://www.gta6heists.com/robberies"
+   ],
+   "type": "illegal-operations",
+   "sure": true,
+   "varies": false,
+   "captures": [
+    {
+     "min": 6200,
+     "max": 13300,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 6200,
+     "max": 13300,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    },
+    {
+     "min": 6200,
+     "max": 13300,
+     "src": "https://www.gta6heists.com/robberies"
+    }
+   ],
+   "runs": [
+    {
+     "got": 5100,
+     "what": "One run, probably missed some loot",
+     "src": "https://www.gta6heists.com/robberies/kamar-devon-community-center"
+    }
+   ]
+  },
+  "PTT Youngin$: Southside Trap House": {
+   "min": 4300,
+   "max": 13000,
+   "note": "",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://itemlevel.net/gta-6-southside-trap-house-key-valuables/"
+   ],
+   "type": "illegal-operations",
+   "sure": true,
+   "varies": false,
+   "captures": [
+    {
+     "min": 4300,
+     "max": 13000,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 4300,
+     "max": 13000,
+     "src": "https://itemlevel.net/gta-6-southside-trap-house-key-valuables/"
+    }
+   ]
+  },
+  "La Polilla Negra: Watson Bay Safehouse": {
+   "min": 6200,
+   "max": 13600,
+   "note": "",
+   "extra": "Black Moth Kamacho",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://meowdb.com/gta6/robberies"
+   ],
+   "type": "illegal-operations",
+   "sure": true,
+   "varies": true,
+   "captures": [
+    {
+     "min": 6200,
+     "max": 9600,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 10200,
+     "max": 13600,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    }
+   ],
+   "car_sell_min": 16300,
+   "car_sell_max": 16300,
+   "car_sure": false,
+   "car_src": [
+    "https://conquestcapped.com/guides/gta-6/keep-or-sell/"
+   ]
+  },
+  "La Polilla Negra: Palmer Fishing Warehouse": {
+   "min": 4400,
+   "max": 13200,
+   "note": "Cash and cocaine.",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "https://meowdb.com/gta6/robberies"
+   ],
+   "type": "illegal-operations",
+   "sure": true,
+   "varies": true,
+   "captures": [
+    {
+     "min": 4400,
+     "max": 6400,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 4400,
+     "max": 6400,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    },
+    {
+     "min": 7400,
+     "max": 13200,
+     "src": "https://meowdb.com/gta6/robberies"
+    }
+   ]
+  },
+  "Kingfishers: Fishing Shacks": {
+   "min": 1700,
+   "max": 16000,
+   "note": "Cocaine, so sell it to a fence.",
+   "runs": [
+    {
+     "got_min": 2400,
+     "got_max": 4400,
+     "what": "Cocaine",
+     "src": "https://www.gta6heists.com/robberies/fishing-shacks"
+    }
+   ],
+   "src": [
+    "https://www.gta6heists.com/robberies/fishing-shacks",
+    "https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-illegal-operations",
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://www.gta6heists.com/robberies",
+    "https://meowdb.com/gta6/robberies",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+   ],
+   "type": "illegal-operations",
+   "openmap": [
+    4000,
+    16000
+   ],
+   "sure": true,
+   "security": "High",
+   "varies": true,
+   "captures": [
+    {
+     "min": 1700,
+     "max": 1900,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 1900,
+     "max": 2400,
+     "src": "https://www.gta6heists.com/robberies"
+    },
+    {
+     "min": 2400,
+     "max": 7200,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 4000,
+     "max": 16000,
+     "src": "open map data (Leonida-Map, text of the in-game map card)"
+    },
+    {
+     "min": 4000,
+     "max": 16000,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    }
+   ]
+  },
+  "Kingfishers: Sunrise RV Park": {
+   "min": 10700,
+   "max": 42200,
+   "note": "Less after the gang comes back.",
+   "src": [
+    "https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-illegal-operations",
+    "https://www.vicecityhustle.com/guides/gta-6-gang-hideouts-illegal-operations",
+    "https://meowdb.com/gta6/robberies",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/",
+    "https://conquestcapped.com/guides/gta-6/gang-hideouts/"
+   ],
+   "type": "illegal-operations",
+   "openmap": [
+    23800,
+    42200
+   ],
+   "sure": true,
+   "security": "High",
+   "varies": true,
+   "captures": [
+    {
+     "min": 10700,
+     "max": 17900,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 23800,
+     "max": 42200,
+     "src": "open map data (Leonida-Map, text of the in-game map card)"
+    },
+    {
+     "min": 23800,
+     "max": 42200,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    },
+    {
+     "min": 23800,
+     "max": 42200,
+     "src": "https://conquestcapped.com/guides/gta-6/gang-hideouts/"
+    }
+   ]
+  },
+  "Carter Mining Boathouse": {
+   "min": 13000,
+   "max": 37000,
+   "note": "",
+   "src": [
+    "https://meowdb.com/gta6/gangs",
+    "https://meowdb.com/gta6/robberies",
+    "https://game8.co/games/GTA-6/archives/638612"
+   ],
+   "type": "criminal-compounds",
+   "sure": true,
+   "varies": true,
+   "captures": [
+    {
+     "min": 13000,
+     "max": 14000,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 13000,
+     "max": 22000,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    },
+    {
+     "min": 18000,
+     "max": 37000,
+     "src": "https://meowdb.com/gta6/robberies"
+    }
+   ]
+  },
+  "Walker Farm": {
+   "min": 6900,
+   "max": 26200,
+   "note": "",
+   "src": [
+    "https://meowdb.com/gta6/gangs",
+    "https://meowdb.com/gta6/robberies",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/",
+    "https://thegameswiki.com/gta6/wiki/illegal-operations"
+   ],
+   "type": "criminal-compounds",
+   "sure": true,
+   "varies": true,
+   "captures": [
+    {
+     "min": 6900,
+     "max": 7900,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 6900,
+     "max": 7900,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    },
+    {
+     "min": 6900,
+     "max": 13300,
+     "src": "https://thegameswiki.com/gta6/wiki/illegal-operations"
+    },
+    {
+     "min": 9800,
+     "max": 26200,
+     "src": "https://meowdb.com/gta6/robberies"
+    }
+   ]
+  },
+  "Barbershop Weed Front": {
+   "min": 2300,
+   "max": 13500,
+   "note": "Guides call it Backroom Weed Front.",
+   "runs": [
+    {
+     "got": 1922,
+     "what": "Back room of the Pearl House salon",
+     "src": "https://www.gta6activities.com/money/payouts"
+    }
+   ],
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "https://meowdb.com/gta6/robberies",
+    "https://conquestcapped.com/guides/gta-6/gang-hideouts/",
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "type": "criminal-compounds",
+   "openmap": [
+    7000,
+    13500
+   ],
+   "sure": true,
+   "security": "Low",
+   "varies": true,
+   "captures": [
+    {
+     "min": 2300,
+     "max": 2400,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 3800,
+     "max": 6300,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    },
+    {
+     "min": 3800,
+     "max": 6300,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 7000,
+     "max": 13500,
+     "src": "https://conquestcapped.com/guides/gta-6/gang-hideouts/"
+    },
+    {
+     "min": 7000,
+     "max": 13500,
+     "src": "open map data (Leonida-Map, text of the in-game map card)"
+    }
+   ]
+  },
+  "Gas Station Meth Front": {
+   "min": 6300,
+   "max": 14400,
+   "note": "Meth.",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://conquestcapped.com/guides/gta-6/gang-hideouts/"
+   ],
+   "type": "criminal-compounds",
+   "openmap": [
+    8100,
+    14400
+   ],
+   "sure": true,
+   "security": "Low",
+   "varies": true,
+   "captures": [
+    {
+     "min": 6300,
+     "max": 10500,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 6300,
+     "max": 10500,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    },
+    {
+     "min": 8100,
+     "max": 14400,
+     "src": "open map data (Leonida-Map, text of the in-game map card)"
+    },
+    {
+     "min": 8100,
+     "max": 14400,
+     "src": "https://conquestcapped.com/guides/gta-6/gang-hideouts/"
+    }
+   ]
+  },
+  "Cigar Import": {
+   "min": 4700,
+   "max": 10500,
+   "note": "",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://conquestcapped.com/guides/gta-6/gang-hideouts/",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+   ],
+   "type": "criminal-compounds",
+   "sure": true,
+   "openmap": [
+    9500,
+    10500
+   ],
+   "security": "Low",
+   "varies": true,
+   "captures": [
+    {
+     "min": 4700,
+     "max": 5700,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 9500,
+     "max": 10500,
+     "src": "open map data (Leonida-Map, text of the in-game map card)"
+    },
+    {
+     "min": 9500,
+     "max": 10500,
+     "src": "https://conquestcapped.com/guides/gta-6/gang-hideouts/"
+    },
+    {
+     "min": 9500,
+     "max": 10500,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    }
+   ]
+  },
+  "Vespucci Mansion": {
+   "min": 5200,
+   "max": 20000,
+   "note": "The car inside is worth more than the rest.",
+   "extra": "Royal Ruby Emerus",
+   "car_sell_min": 30000,
+   "car_sell_max": 33000,
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://tracker.gg/gta6/map/criminal-operations",
+    "https://meowdb.com/gta6/gangs",
+    "https://meowdb.com/gta6/keep-or-sell",
+    "https://meowdb.com/gta6/robberies",
+    "https://tracker.gg/gta6/robberies",
+    "https://game8.co/games/GTA-6/archives/638612"
+   ],
+   "type": "criminal-compounds",
+   "sure": true,
+   "varies": true,
+   "captures": [
+    {
+     "min": 5200,
+     "max": 13600,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 5200,
+     "max": 10400,
+     "src": "https://tracker.gg/gta6/robberies"
+    },
+    {
+     "min": 8200,
+     "max": 19800,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 11600,
+     "max": 20000,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 11600,
+     "max": 20000,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    }
+   ],
+   "car_sure": true,
+   "car_src": [
+    "https://meowdb.com/gta6/keep-or-sell",
+    "https://conquestcapped.com/guides/gta-6/keep-or-sell/"
+   ]
+  },
+  "Leonida Carrier Warehouse": {
+   "min": 2500,
+   "max": 13600,
+   "note": "Gunrunner Kamacho and a luxury watch inside.",
+   "extra": "Gunrunner Kamacho",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://meowdb.com/gta6/robberies",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+   ],
+   "type": "criminal-compounds",
+   "openmap": [
+    12000,
+    13600
+   ],
+   "sure": true,
+   "security": "High",
+   "varies": true,
+   "captures": [
+    {
+     "min": 2500,
+     "max": 3500,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 5000,
+     "max": 6000,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 5000,
+     "max": 6000,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    },
+    {
+     "min": 12000,
+     "max": 13600,
+     "src": "open map data (Leonida-Map, text of the in-game map card)"
+    },
+    {
+     "min": 12000,
+     "max": 13000,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    }
+   ]
+  },
+  "Ocean Beach Lab": {
+   "min": 6200,
+   "max": 19100,
+   "note": "",
+   "src": [
+    "https://meowdb.com/gta6/gangs",
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://meowdb.com/gta6/robberies",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+   ],
+   "type": "criminal-compounds",
+   "sure": true,
+   "varies": true,
+   "captures": [
+    {
+     "min": 6200,
+     "max": 7200,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 6200,
+     "max": 11000,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 6200,
+     "max": 17200,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    },
+    {
+     "min": 6500,
+     "max": 19100,
+     "src": "https://meowdb.com/gta6/robberies"
+    }
+   ]
+  },
+  "Chatfield Storage & Logistics": {
+   "min": 2200,
+   "max": 13000,
+   "note": "The car inside is worth more than the rest.",
+   "extra": "Purple Drank Emerus",
+   "car_sell_min": 27620,
+   "car_sell_max": 33000,
+   "src": [
+    "https://tracker.gg/gta6/robberies/chatfield-storage-logistics",
+    "https://tracker.gg/gta6/map/criminal-operations",
+    "https://conquestcapped.com/guides/gta-6/keep-or-sell/",
+    "https://meowdb.com/gta6/robberies",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+   ],
+   "type": "criminal-compounds",
+   "openmap": [
+    5500,
+    6500
+   ],
+   "sure": true,
+   "security": "High",
+   "varies": true,
+   "captures": [
+    {
+     "min": 2200,
+     "max": 3000,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 5500,
+     "max": 6500,
+     "src": "open map data (Leonida-Map, text of the in-game map card)"
+    },
+    {
+     "min": 9000,
+     "max": 10000,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 9000,
+     "max": 10000,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    },
+    {
+     "min": 12000,
+     "max": 13000,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    }
+   ],
+   "car_sure": true,
+   "car_src": [
+    "https://meowdb.com/gta6/keep-or-sell",
+    "https://conquestcapped.com/guides/gta-6/keep-or-sell/"
+   ]
+  },
+  "Industrial Weed Grow": {
+   "min": 15200,
+   "max": 28500,
+   "note": "Another list gives $17,600 to $36,200, probably copied from the M7 Weed Grow line.",
+   "extra": "Cultivator Sandking",
+   "src": [
+    "https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-illegal-operations",
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+   ],
+   "type": "criminal-compounds",
+   "sure": false,
+   "varies": false,
+   "captures": [
+    {
+     "min": 15200,
+     "max": 28500,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 15200,
+     "max": 28500,
+     "src": "https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-illegal-operations"
+    }
+   ],
+   "car_sell_min": 16095,
+   "car_sell_max": 16170,
+   "car_sure": false,
+   "car_src": [
+    "https://thegameswiki.com/gta6/wiki/standout-vehicles"
+   ]
+  },
+  "Slator Towing Inc": {
+   "min": 1500,
+   "max": 7500,
+   "note": "",
+   "extra": "Bloodbath Phoenix",
+   "src": [
+    "https://www.nexzyapp.com/games/grand-theft-auto-vi/guide/gta-6-illegal-operations",
+    "https://tracker.gg/gta6/map/criminal-operations",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "https://www.gta6heists.com/robberies",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://meowdb.com/gta6/robberies",
+    "https://tracker.gg/gta6/robberies"
+   ],
+   "type": "criminal-compounds",
+   "openmap": [
+    5500,
+    7500
+   ],
+   "sure": true,
+   "security": "High",
+   "varies": true,
+   "captures": [
+    {
+     "min": 1500,
+     "max": 2000,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    },
+    {
+     "min": 3000,
+     "max": 4000,
+     "src": "https://www.gta6heists.com/robberies"
+    },
+    {
+     "min": 5500,
+     "max": 7500,
+     "src": "open map data (Leonida-Map, text of the in-game map card)"
+    },
+    {
+     "min": 5500,
+     "max": 7500,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 5500,
+     "max": 7500,
+     "src": "https://tracker.gg/gta6/robberies"
+    }
+   ],
+   "runs": [
+    {
+     "got": 3218,
+     "what": "Cash, $2,847 of it from the safe",
+     "src": "https://www.gta6activities.com/money/payouts"
+    }
+   ],
+   "car_sell_min": 8200,
+   "car_sell_max": 8350,
+   "car_sure": false,
+   "car_src": [
+    "https://meowdb.com/gta6/keep-or-sell"
+   ]
+  },
+  "Mill Station Radar Base": {
+   "min": 8900,
+   "max": 25800,
+   "note": "",
+   "src": [
+    "https://meowdb.com/gta6/gangs",
+    "https://meowdb.com/gta6/robberies",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/",
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://thegameswiki.com/gta6/wiki/illegal-operations"
+   ],
+   "type": "criminal-compounds",
+   "sure": true,
+   "varies": true,
+   "captures": [
+    {
+     "min": 8900,
+     "max": 22800,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 8900,
+     "max": 22800,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    },
+    {
+     "min": 12900,
+     "max": 25800,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 12900,
+     "max": 25800,
+     "src": "https://thegameswiki.com/gta6/wiki/illegal-operations"
+    }
+   ],
+   "runs": [
+    {
+     "got": 2588,
+     "what": "Cash only",
+     "src": "https://www.gta6activities.com/money/payouts"
+    }
+   ]
+  },
+  "Exotic Animals Front": {
+   "min": 900,
+   "max": 7000,
+   "note": "",
+   "src": [
+    "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/",
+    "https://game8.co/games/GTA-6/archives/638612",
+    "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/",
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://conquestcapped.com/guides/gta-6/gang-hideouts/"
+   ],
+   "type": "criminal-compounds",
+   "sure": true,
+   "openmap": [
+    5000,
+    7000
+   ],
+   "security": "Medium",
+   "varies": true,
+   "captures": [
+    {
+     "min": 900,
+     "max": 1100,
+     "src": "https://www.keengamer.com/articles/guides/how-to-rob-illegal-operations-in-gta-6-all-9-gangs-and-the-pest-control-trophy/"
+    },
+    {
+     "min": 2500,
+     "max": 3500,
+     "src": "https://insider-gaming.com/all-illegal-operations-locations-key-valuables-in-gta-6/"
+    },
+    {
+     "min": 2500,
+     "max": 3500,
+     "src": "https://game8.co/games/GTA-6/archives/638612"
+    },
+    {
+     "min": 5000,
+     "max": 7000,
+     "src": "open map data (Leonida-Map, text of the in-game map card)"
+    },
+    {
+     "min": 5000,
+     "max": 7000,
+     "src": "https://conquestcapped.com/guides/gta-6/gang-hideouts/"
+    }
+   ]
+  },
+  "Fleeca - Washington Beach": {
+   "note": "Small bank.",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security"
+   ],
+   "min": 10000,
+   "max": 30000,
+   "security": "High",
+   "type": "banks",
+   "openmap": [
+    10000,
+    30000
+   ],
+   "sure": true,
+   "kind": "teller"
+  },
+  "Gibson Brothers Bank": {
+   "note": "Small bank. Our pin is a landmark, not in the banks group.",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security"
+   ],
+   "min": 10000,
+   "max": 30000,
+   "security": "High",
+   "type": "banks",
+   "openmap": [
+    10000,
+    30000
+   ],
+   "sure": true,
+   "kind": "teller",
+   "pin": "landmark"
+  },
+  "Lombank - Peacock Bay": {
+   "note": "Small bank.",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security"
+   ],
+   "min": 5000,
+   "max": 20000,
+   "security": "Medium",
+   "type": "banks",
+   "openmap": [
+    5000,
+    20000
+   ],
+   "sure": true,
+   "kind": "teller"
+  },
+  "Fleeca - Peacock Bay": {
+   "note": "Small bank.",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security"
+   ],
+   "min": 5000,
+   "max": 20000,
+   "security": "High",
+   "type": "banks",
+   "openmap": [
+    5000,
+    20000
+   ],
+   "sure": true,
+   "kind": "teller"
+  },
+  "ShoreFront - Downtown": {
+   "note": "Small bank.",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security"
+   ],
+   "min": 5000,
+   "max": 15000,
+   "security": "Medium",
+   "type": "banks",
+   "openmap": [
+    5000,
+    15000
+   ],
+   "sure": true,
+   "kind": "teller"
+  },
+  "ShoreFront - Rockridge": {
+   "note": "Small bank.",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security"
+   ],
+   "min": 5000,
+   "max": 20000,
+   "security": "Medium",
+   "type": "banks",
+   "openmap": [
+    5000,
+    20000
+   ],
+   "sure": true,
+   "kind": "teller"
+  },
+  "Druthers State Bank": {
+   "note": "Small bank. Our pin is a landmark, not in the banks group.",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security"
+   ],
+   "min": 15000,
+   "max": 45000,
+   "security": "High",
+   "type": "banks",
+   "openmap": [
+    15000,
+    45000
+   ],
+   "sure": true,
+   "kind": "teller",
+   "pin": "landmark"
+  },
+  "ShoreFront - Ambrosia": {
+   "note": "Small bank.",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://games.gg/grand-theft-auto-vi/guides/all-bank-locations-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-bank-locations-security"
+   ],
+   "min": 5000,
+   "max": 15000,
+   "security": "Medium",
+   "type": "banks",
+   "openmap": [
+    5000,
+    15000
+   ],
+   "sure": true,
+   "kind": "teller"
+  },
+  "Pollo Diablo - Hamlet": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 100,
+   "max": 1000,
+   "security": "Low",
+   "type": "fast-food",
+   "openmap": [
+    100,
+    1000
+   ],
+   "sure": false
+  },
+  "Frank's Waffles": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://allthings.how/gta-6-stick-up-locations/"
+   ],
+   "min": 1000,
+   "max": 3000,
+   "security": "Low",
+   "type": "fast-food",
+   "openmap": [
+    1000,
+    3000
+   ],
+   "sure": true
+  },
+  "Marbles - Salton": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 100,
+   "max": 1000,
+   "security": "Low",
+   "type": "fast-food",
+   "openmap": [
+    100,
+    1000
+   ],
+   "sure": false
+  },
+  "Pollo Diablo - VCIA": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 500,
+   "max": 2000,
+   "security": "Low",
+   "type": "fast-food",
+   "openmap": [
+    500,
+    2000
+   ],
+   "sure": false
+  },
+  "Chacey's - Salton": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 100,
+   "max": 1000,
+   "security": "Low",
+   "type": "fast-food",
+   "openmap": [
+    100,
+    1000
+   ],
+   "sure": false
+  },
+  "Marbles - West Vice-Dale County": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 100,
+   "max": 1000,
+   "security": "Low",
+   "type": "fast-food",
+   "openmap": [
+    100,
+    1000
+   ],
+   "sure": false
+  },
+  "Peewees - Rockridge": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 500,
+   "max": 2000,
+   "security": "Low",
+   "type": "fast-food",
+   "openmap": [
+    500,
+    2000
+   ],
+   "sure": false
+  },
+  "Burger Shot - Ocean Beach": {
+   "note": "Two pins share this name. Use the position.",
+   "spots": [
+    {
+     "x": 1721,
+     "y": 188,
+     "src": [
+      "open map data (Leonida-Map, text of the in-game map card)"
+     ],
+     "min": 1000,
+     "max": 3000,
+     "security": "Low",
+     "sure": false
+    }
+   ],
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "type": "fast-food",
+   "sure": false
+  },
+  "Pollo Diablo - Ocean Beach": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 1000,
+   "max": 3000,
+   "security": "Low",
+   "type": "fast-food",
+   "openmap": [
+    1000,
+    3000
+   ],
+   "sure": false
+  },
+  "Taco Bomb - Belville": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 1000,
+   "max": 3000,
+   "security": "Low",
+   "type": "fast-food",
+   "openmap": [
+    1000,
+    3000
+   ],
+   "sure": false
+  },
+  "Peewees - Belville": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 1000,
+   "max": 3000,
+   "security": "Low",
+   "type": "fast-food",
+   "openmap": [
+    1000,
+    3000
+   ],
+   "sure": false
+  },
+  "Taco Bomb - Waning Sands": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 500,
+   "max": 2000,
+   "security": "Low",
+   "type": "fast-food",
+   "openmap": [
+    500,
+    2000
+   ],
+   "sure": false
+  },
+  "Pollo Diablo - Waning Sands": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 500,
+   "max": 2000,
+   "security": "Low",
+   "type": "fast-food",
+   "openmap": [
+    500,
+    2000
+   ],
+   "sure": false
+  },
+  "Taco Bomb - Gellhorn": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 100,
+   "max": 1000,
+   "security": "Low",
+   "type": "fast-food",
+   "openmap": [
+    100,
+    1000
+   ],
+   "sure": false
+  },
+  "Marbles - Ambrosia": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 500,
+   "max": 2000,
+   "security": "Low",
+   "type": "fast-food",
+   "openmap": [
+    500,
+    2000
+   ],
+   "sure": false
+  },
+  "Taco Bomb - West Kalaga": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 500,
+   "max": 2000,
+   "security": "Low",
+   "type": "fast-food",
+   "openmap": [
+    500,
+    2000
+   ],
+   "sure": false
+  },
+  "Pollo Diablo - Millport": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 500,
+   "max": 2000,
+   "security": "Low",
+   "type": "fast-food",
+   "openmap": [
+    500,
+    2000
+   ],
+   "sure": false
+  },
+  "Kingfishers: Manatee Motel": {
+   "min": 1700,
+   "max": 6200,
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://meowdb.com/gta6/robberies",
+    "https://conquestcapped.com/guides/gta-6/gang-hideouts/",
+    "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+   ],
+   "type": "illegal-operations",
+   "sure": true,
+   "openmap": [
+    2800,
+    6200
+   ],
+   "security": "High",
+   "varies": true,
+   "captures": [
+    {
+     "min": 1700,
+     "max": 1900,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 1800,
+     "max": 4400,
+     "src": "https://meowdb.com/gta6/robberies"
+    },
+    {
+     "min": 2800,
+     "max": 6200,
+     "src": "open map data (Leonida-Map, text of the in-game map card)"
+    },
+    {
+     "min": 2800,
+     "max": 6200,
+     "src": "https://conquestcapped.com/guides/gta-6/gang-hideouts/"
+    },
+    {
+     "min": 2800,
+     "max": 6200,
+     "src": "https://sportsdigest.in/gta-6-illegal-operations-guide/230365/"
+    }
+   ]
+  },
+  "Kolt & Associates: June Warehouse": {
+   "min": 5800,
+   "max": 10200,
+   "note": "One site saw about $3,300 to $5,900 in cash and drugs per run.",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "type": "illegal-operations",
+   "sure": false,
+   "openmap": [
+    5800,
+    10200
+   ],
+   "security": "High",
+   "varies": false,
+   "captures": [
+    {
+     "min": 5800,
+     "max": 10200,
+     "src": "open map data (Leonida-Map, text of the in-game map card)"
+    }
+   ],
+   "extra": "Truth & Justice Caracara",
+   "car_sell_min": 5900,
+   "car_sell_max": 6500,
+   "car_sure": true,
+   "car_src": [
+    "https://thegameswiki.com/gta6/wiki/standout-vehicles",
+    "https://conquestcapped.com/guides/gta-6/keep-or-sell/"
+   ]
+  },
+  "Discount Liquors": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 100,
+   "max": 1000,
+   "security": "Low",
+   "type": "liquor-stores",
+   "openmap": [
+    100,
+    1000
+   ],
+   "sure": false
+  },
+  "Uncle Jack's Liquor - Tequesta": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 500,
+   "max": 2000,
+   "security": "Low",
+   "type": "liquor-stores",
+   "openmap": [
+    500,
+    2000
+   ],
+   "sure": false
+  },
+  "Liquor Store": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 100,
+   "max": 1000,
+   "security": "Low",
+   "type": "liquor-stores",
+   "openmap": [
+    100,
+    1000
+   ],
+   "sure": false
+  },
+  "Palmis Liquor": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 100,
+   "max": 1000,
+   "security": "Low",
+   "type": "liquor-stores",
+   "openmap": [
+    100,
+    1000
+   ],
+   "sure": false
+  },
+  "Dutch Courage": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 100,
+   "max": 1000,
+   "security": "Low",
+   "type": "liquor-stores",
+   "openmap": [
+    100,
+    1000
+   ],
+   "sure": false
+  },
+  "Uncle Jack's Liquor - Bayside": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 500,
+   "max": 2000,
+   "security": "Low",
+   "type": "liquor-stores",
+   "openmap": [
+    500,
+    2000
+   ],
+   "sure": false
+  },
+  "Zak's Liquor": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 100,
+   "max": 1000,
+   "security": "Low",
+   "type": "liquor-stores",
+   "openmap": [
+    100,
+    1000
+   ],
+   "sure": false
+  },
+  "One Stop Liquor - Ocean Beach": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 1000,
+   "max": 3000,
+   "security": "Low",
+   "type": "liquor-stores",
+   "openmap": [
+    1000,
+    3000
+   ],
+   "sure": false
+  },
+  "Corked Wine Bank": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://allthings.how/gta-6-stick-up-locations/"
+   ],
+   "min": 1000,
+   "max": 3000,
+   "security": "Low",
+   "type": "liquor-stores",
+   "openmap": [
+    1000,
+    3000
+   ],
+   "sure": true
+  },
+  "Ocean Beach Liquor": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)"
+   ],
+   "min": 1000,
+   "max": 3000,
+   "security": "Low",
+   "type": "liquor-stores",
+   "openmap": [
+    1000,
+    3000
+   ],
+   "sure": false
+  },
+  "Ambrosia Liquors": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://allthings.how/gta-6-stick-up-locations/"
+   ],
+   "min": 1000,
+   "max": 3000,
+   "security": "Low",
+   "type": "liquor-stores",
+   "openmap": [
+    1000,
+    3000
+   ],
+   "sure": true
+  },
+  "Quick Buck - Hamlet": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+    "https://bo3.gg/games/articles/gta-6-payday-loans-locations-all-7-stores-payouts-and-how-to-rob-them"
+   ],
+   "min": 5000,
+   "max": 15000,
+   "security": "Medium",
+   "type": "payday-loans",
+   "openmap": [
+    5000,
+    15000
+   ],
+   "sure": true
+  },
+  "Payline Loans 247": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+    "https://bo3.gg/games/articles/gta-6-payday-loans-locations-all-7-stores-payouts-and-how-to-rob-them"
+   ],
+   "min": 5000,
+   "max": 15000,
+   "security": "Medium",
+   "type": "payday-loans",
+   "openmap": [
+    5000,
+    15000
+   ],
+   "sure": true
+  },
+  "Payday Loans Store - Southside": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+    "https://bo3.gg/games/articles/gta-6-payday-loans-locations-all-7-stores-payouts-and-how-to-rob-them"
+   ],
+   "min": 5000,
+   "max": 15000,
+   "security": "Medium",
+   "type": "payday-loans",
+   "openmap": [
+    5000,
+    15000
+   ],
+   "sure": true
+  },
+  "Payday Loans Store - Rockridge": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+    "https://bo3.gg/games/articles/gta-6-payday-loans-locations-all-7-stores-payouts-and-how-to-rob-them"
+   ],
+   "min": 5000,
+   "max": 15000,
+   "security": "Medium",
+   "type": "payday-loans",
+   "openmap": [
+    5000,
+    15000
+   ],
+   "sure": true
+  },
+  "Quick Buck - La Perle": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/gta-6-all-7-payday-loan-locations-and-payouts/",
+    "https://bo3.gg/games/articles/gta-6-payday-loans-locations-all-7-stores-payouts-and-how-to-rob-them"
+   ],
+   "min": 5000,
+   "max": 15000,
+   "security": "Medium",
+   "type": "payday-loans",
+   "openmap": [
+    5000,
+    15000
+   ],
+   "sure": true
+  },
+  "Timeless Peculiars": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://bloxodes.com/articles/gta-6-how-to-rob-a-store",
+    "https://allthings.how/gta-6-smash-and-grab-locations/"
+   ],
+   "min": 4500,
+   "max": 12000,
+   "security": "Medium",
+   "type": "pawn-shops",
+   "openmap": [
+    4500,
+    12000
+   ],
+   "sure": true
+  },
+  "Hamlet Pawn": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://bloxodes.com/articles/gta-6-how-to-rob-a-store",
+    "https://allthings.how/gta-6-smash-and-grab-locations/"
+   ],
+   "min": 4500,
+   "max": 12000,
+   "security": "Low",
+   "type": "pawn-shops",
+   "openmap": [
+    4500,
+    12000
+   ],
+   "sure": true
+  },
+  "Joyeria Empeños": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://bloxodes.com/articles/gta-6-how-to-rob-a-store",
+    "https://allthings.how/gta-6-smash-and-grab-locations/"
+   ],
+   "min": 4500,
+   "max": 12000,
+   "security": "Low",
+   "type": "pawn-shops",
+   "openmap": [
+    4500,
+    12000
+   ],
+   "sure": true
+  },
+  "Ernesto's Pawn": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://bloxodes.com/articles/gta-6-how-to-rob-a-store",
+    "https://allthings.how/gta-6-smash-and-grab-locations/"
+   ],
+   "min": 4500,
+   "max": 12000,
+   "security": "Low",
+   "type": "pawn-shops",
+   "openmap": [
+    4500,
+    12000
+   ],
+   "sure": true
+  },
+  "Pawn City": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://bloxodes.com/articles/gta-6-how-to-rob-a-store",
+    "https://allthings.how/gta-6-smash-and-grab-locations/"
+   ],
+   "min": 1000,
+   "max": 10000,
+   "security": "Low",
+   "type": "pawn-shops",
+   "openmap": [
+    1000,
+    10000
+   ],
+   "sure": true
+  },
+  "Richardson Jewelry & Diamonds": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "min": 4500,
+   "max": 12000,
+   "security": "Medium",
+   "type": "jewelry-stores",
+   "openmap": [
+    4500,
+    12000
+   ],
+   "sure": true
+  },
+  "Fast Cash": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://bloxodes.com/articles/gta-6-how-to-rob-a-store",
+    "https://allthings.how/gta-6-smash-and-grab-locations/"
+   ],
+   "min": 1000,
+   "max": 10000,
+   "security": "Low",
+   "type": "pawn-shops",
+   "openmap": [
+    1000,
+    10000
+   ],
+   "sure": true
+  },
+  "Dorado Pawn Shop": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://bloxodes.com/articles/gta-6-how-to-rob-a-store",
+    "https://allthings.how/gta-6-smash-and-grab-locations/"
+   ],
+   "min": 4500,
+   "max": 12000,
+   "security": "Low",
+   "type": "pawn-shops",
+   "openmap": [
+    4500,
+    12000
+   ],
+   "sure": true
+  },
+  "White Sand Jewelry Pawn": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://bloxodes.com/articles/gta-6-how-to-rob-a-store",
+    "https://allthings.how/gta-6-smash-and-grab-locations/"
+   ],
+   "min": 4500,
+   "max": 12000,
+   "security": "Medium",
+   "type": "pawn-shops",
+   "openmap": [
+    4500,
+    12000
+   ],
+   "sure": true
+  },
+  "Down Town Pawn": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://bloxodes.com/articles/gta-6-how-to-rob-a-store",
+    "https://allthings.how/gta-6-smash-and-grab-locations/"
+   ],
+   "min": 1000,
+   "max": 10000,
+   "security": "Low",
+   "type": "pawn-shops",
+   "openmap": [
+    1000,
+    10000
+   ],
+   "sure": true
+  },
+  "Pawn Stash": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://bloxodes.com/articles/gta-6-how-to-rob-a-store",
+    "https://allthings.how/gta-6-smash-and-grab-locations/"
+   ],
+   "min": 4500,
+   "max": 12000,
+   "security": "Low",
+   "type": "pawn-shops",
+   "openmap": [
+    4500,
+    12000
+   ],
+   "sure": true
+  },
+  "Ayoka Jewelers": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "min": 14000,
+   "max": 25000,
+   "security": "Medium",
+   "type": "jewelry-stores",
+   "openmap": [
+    14000,
+    25000
+   ],
+   "sure": true
+  },
+  "Marshal's": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "min": 9000,
+   "max": 20000,
+   "security": "Medium",
+   "type": "jewelry-stores",
+   "openmap": [
+    9000,
+    20000
+   ],
+   "sure": true
+  },
+  "Rococo Rich": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "min": 14000,
+   "max": 25000,
+   "security": "Medium",
+   "type": "jewelry-stores",
+   "openmap": [
+    14000,
+    25000
+   ],
+   "sure": true
+  },
+  "Brilliant Cuts": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://www.keengamer.com/articles/guides/all-20-jewelry-store-locations-in-gta-6/",
+    "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-smash-n-grabs-map-locations"
+   ],
+   "min": 9000,
+   "max": 20000,
+   "security": "Medium",
+   "type": "jewelry-stores",
+   "openmap": [
+    9000,
+    20000
+   ],
+   "sure": true
+  },
+  "Buck's Jewelry & Pawn": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://bloxodes.com/articles/gta-6-how-to-rob-a-store",
+    "https://allthings.how/gta-6-smash-and-grab-locations/"
+   ],
+   "min": 1000,
+   "max": 10000,
+   "security": "Low",
+   "type": "pawn-shops",
+   "openmap": [
+    1000,
+    10000
+   ],
+   "sure": true
+  },
+  "Florence & Co.": {
+   "note": "",
+   "src": [
+    "open map data (Leonida-Map, text of the in-game map card)",
+    "https://bloxodes.com/articles/gta-6-how-to-rob-a-store",
+    "https://allthings.how/gta-6-smash-and-grab-locations/"
+   ],
+   "min": 4500,
+   "max": 12000,
+   "security": "Medium",
+   "type": "pawn-shops",
+   "openmap": [
+    4500,
+    12000
+   ],
+   "sure": true
+  },
+  "Dale's Shopwell": {
+   "min": 50,
+   "max": 1000,
+   "note": "$100 to $1,000 on two sites, $50 to $500 in one save.",
+   "type": "convenience-stores",
+   "security": "Low",
+   "src": [
+    "https://tracker.gg/gta6/map/convenience-stores",
+    "https://allthings.how/gta-6-convenience-store-locations/",
+    "https://meowdb.com/gta6/stick-ups"
+   ],
+   "sure": true
+  },
+  "247 - Key Lento": {
+   "min": 100,
+   "max": 1000,
+   "note": "",
+   "type": "convenience-stores",
+   "security": "Low",
+   "src": [
+    "https://tracker.gg/gta6/map/convenience-stores"
+   ],
+   "sure": false
+  },
+  "Leonida Key Lento Mini Mart": {
+   "min": 500,
+   "max": 2000,
+   "note": "",
+   "type": "convenience-stores",
+   "security": "Low",
+   "src": [
+    "https://tracker.gg/gta6/map/convenience-stores"
+   ],
+   "sure": false
+  },
+  "Alpha Convenience Store - Gellhorn": {
+   "min": 100,
+   "max": 1000,
+   "note": "",
+   "type": "convenience-stores",
+   "security": "Low",
+   "src": [
+    "https://allthings.how/gta-6-convenience-store-locations/"
+   ],
+   "sure": false
+  }
+ },
+ "fences": [
+  {
+   "name": "Brian's Lockup",
+   "where": "Key Lento",
+   "takes": [
+    "narcotics",
+    "jewelry",
+    "marked bills"
+   ],
+   "rates": {
+    "narcotics": "Very low",
+    "jewelry": "Very low",
+    "marked bills": "Very low"
+   },
+   "keeps": null,
+   "note": "Only in Chapter 1. For the same cocaine he paid $2,720, Donnie $3,400.",
+   "from": "Chapter 1, after Lab Fees",
+   "src": [
+    "https://gamerant.com/gta-6-all-fences-locations-prices/",
+    "https://www.gamespot.com/articles/all-fences-in-gta-6-and-what-to-sell-them/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Donnie's Trailer",
+   "where": "Key Lento",
+   "takes": [
+    "narcotics",
+    "jewelry",
+    "marked bills"
+   ],
+   "rates": {
+    "narcotics": "Low",
+    "jewelry": "Very low",
+    "marked bills": "Very low"
+   },
+   "keeps": null,
+   "note": "Best of the two in Key Lento.",
+   "from": "Chapter 1, after Clean Up After Donnie",
+   "src": [
+    "https://gamerant.com/gta-6-all-fences-locations-prices/",
+    "https://www.gamespot.com/articles/all-fences-in-gta-6-and-what-to-sell-them/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Dunk's Trailer",
+   "where": "Port Gellhorn",
+   "takes": [
+    "narcotics",
+    "jewelry",
+    "marked bills"
+   ],
+   "rates": {
+    "narcotics": "Low",
+    "jewelry": "Low",
+    "marked bills": "Very low"
+   },
+   "keeps": "For jewelry Yasmani bought at $6,600 he offered $1,890",
+   "note": "Best before Vice City.",
+   "from": "Chapter 2",
+   "src": [
+    "https://gamerant.com/gta-6-all-fences-locations-prices/",
+    "https://esports.gg/guides/grand-theft-auto-6/all-fences/",
+    "https://allthings.how/gta-6-where-to-sell-jewelry/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Tyrone",
+   "where": "La Perle, Vice City",
+   "takes": [
+    "narcotics",
+    "jewelry",
+    "marked bills"
+   ],
+   "rates": {
+    "narcotics": "High, Highest after all his jobs",
+    "jewelry": "Medium",
+    "marked bills": "Medium"
+   },
+   "keeps": "About 27 to 31% less than Yasmani for jewelry and marked bills (for example $4,710 against $6,600)",
+   "best_for": "narcotics",
+   "note": "",
+   "from": "Chapter 3, after Here, Kitty Kitty",
+   "src": [
+    "https://gamerant.com/gta-6-all-fences-locations-prices/",
+    "https://gamerant.com/gta-6-max-fence-sell-value/",
+    "https://esports.gg/guides/grand-theft-auto-6/all-fences/",
+    "https://www.gta6activities.com/money/fences",
+    "https://space4games.com/en/games-en/gta-6-fences-sell-stolen-goods-guide/",
+    "https://allthings.how/gta-6-where-to-sell-jewelry/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Yasmani",
+   "where": "Little Cuba, Vice City",
+   "takes": [
+    "narcotics",
+    "jewelry",
+    "marked bills"
+   ],
+   "rates": {
+    "narcotics": "Medium",
+    "jewelry": "High, Highest after all his jobs",
+    "marked bills": "High, Highest after all his jobs"
+   },
+   "keeps": "Nothing at his shop: he paid the full value shown for jewelry and marked bills. His drop-off paid 15% less in one run",
+   "best_for": "jewelry, marked bills",
+   "note": "Marked bills need the dye pack jammer from Credit Check.",
+   "from": "Chapter 3",
+   "src": [
+    "https://gamerant.com/gta-6-all-fences-locations-prices/",
+    "https://esports.gg/guides/grand-theft-auto-6/all-fences/",
+    "https://www.gta6heists.com/robberies/shorefront-watson-bay",
+    "https://gitm.gg/guides/gta-6-armored-truck/",
+    "https://gta6.house/guides/gta-6-lombank-ocean-beach-safe-code-yasmani",
+    "https://www.gta6activities.com/money/fences",
+    "https://space4games.com/en/games-en/gta-6-fences-sell-stolen-goods-guide/",
+    "https://allthings.how/gta-6-where-to-sell-jewelry/"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Moses",
+   "where": "Port Gellhorn",
+   "takes": [
+    "cars"
+   ],
+   "keeps": null,
+   "note": "Cars without a tracker.",
+   "from": "Chapter 2",
+   "src": [
+    "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
+    "https://gta6motors.com/guides/sell-cars/",
+    "https://meowdb.com/gta6/npcs/moses"
+   ],
+   "sure": true
+  },
+  {
+   "name": "Randy",
+   "where": "Tisha-Wocka",
+   "takes": [
+    "cars"
+   ],
+   "keeps": null,
+   "note": "His wish list cars, also with an advanced tracker. Guides disagree on when he takes other advanced-tracker cars.",
+   "from": "Chapter 3",
+   "src": [
+    "https://www.powerpyx.com/gta-6-all-fence-locations-how-to-fence-stolen-goods/",
+    "https://gta6motors.com/guides/sell-cars/",
+    "https://meowdb.com/gta6/npcs/randy-kozlov"
+   ],
+   "sure": true
+  }
+ ]
+}

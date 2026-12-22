@@ -32,7 +32,8 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | 10 | Photo of the player's own map, with an interactive route drawn on it | Done: by road, step by step, also on the big map without a photo |
 | 11 | Photos everywhere, not text only | 5,894 of 8,440 pins and 368 of 439 vehicles have one. The rest still need a source |
 | 12 | Tips for cards, secrets and so on, hidden until a button is pressed | Done: about 3,400 tips from open map data, plus break-in and robbery tips from guide sites in `site/tips.json`. Not from Reddit, see below |
-| 14 | Show what a robbery, heist or car pays | **Partly.** Robberies, safes and hidden cash: done, from open map data. Car sale prices and heist payouts are being gathered from guides |
+| 14 | Show what a robbery, heist or car pays | Done: takes from open map data; car prices (211 of 439), heists, side jobs, collectibles and secrets from guides, each checked against a second one. "What pays best" page |
+| 15 | Things to find before a car can be taken (Thrax: 10 of 15 No Flusher tags), on the map, only when asked for | Done for the Thrax, the only such car we know |
 | 13 | Host it on Vercel and keep updating it | Done: https://gta6-locator.vercel.app, updated by every push to the publishing branch |
 
 ## What to do next
@@ -55,7 +56,7 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | `site/fonts/` | Barlow and Big Shoulders (Google Fonts, open licence) |
 | `site/meta.json` | Pin groups, pin types, area names, towns |
 | `site/places.json` | 8,440 pins: `[name, typeIndex, x, y, areaIndex, note, key?]` |
-| `site/guide.json` | Secrets guide: `t` title, `w` when, `h` steps, `r` reward, `p` pin keys, `o` 1 if the stops have an order |
+| `site/guide.json` | Secrets guide: `t` title, `w` when, `h` steps, `r` reward, `p` pin keys, `o` 1 if the stops have an order, `n` and `k`: how many of what must be found before the car opens (`needs()` in the page) |
 | `site/vehicle-models.json` | `[name, class, speed, accel, handling, offroad, tracker, registerCost, oneOff, ratingsAreFromBaseModel]` |
 | `site/vehicles.json` | `areas`, and `pts`: `[modelIndex, x, y, areaIndex, flag?]`. Flag 1 Randy's Wish List, 2 Moses, 3 approximate |
 | `site/t/` | Base map tiles, 2048 px WebP, `{zoom}_{x}_{y}` |
@@ -64,7 +65,7 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | `tools/sharpen.py` | Enlarges the small 320x180 photos four times. Run it before `4_photos.py`, which takes its output folder as third argument. Takes about an hour, can be stopped and started again. **The photos now in `site/p/` are not sharpened yet** |
 | `sources/photo-review.json` | What reviewers said about each photo. `4_photos.py` never uses `drop`, `wrong` and `adult`, prefers `star` and avoids `weak`. `game` marks photos fit for a guessing game |
 | `site/tips.json` | Hand-written tips: `types` by pin type, `names` by vehicle or pin name, `vehicle` for any locked car. Only facts that guides agree on |
-| `site/money.json` | What places pay: `pins` by pin key `[least, most, how, security]`, `more` = 40 places with money that `places.json` does not have (hidden cash, two banks, some safes). From `tools/9_money.py`, which also explains the codes. The page adds `more` to its pins as it loads |
+| `site/money.json` | What places pay: `pins` by pin key `[least, most, how, security]`, `cars` (name, least, most, sure, buyer, cost to register), `types`, `heists`, `work`, `secrets`, `fences`, `more` = 40 places with money that `places.json` does not have (hidden cash, two banks, some safes). From `tools/9_money.py` (run last), which also explains the codes; the guide figures and their sources are in `sources/money/`. The page adds `more` to its pins as it loads |
 | `site/roads.json`, `site/route-worker.js` | Road network and the route finder. From `tools/5_roads.py`; add `--trace` to redo `sources/openmap/links.json` from `sources/day.npy` (about 70 s) |
 | `site/g/` | Second map style, close to the in-game look. From `tools/6_game_tiles.py` |
 | `sources/openmap/` | Roads, land and place list from Leonida-Map, landmarks from GTADB |
@@ -85,7 +86,7 @@ Tracker codes: `N` none, `S` standard, `A` advanced, `V` varies or guides disagr
 - **What is drawn:** `vlist` (vehicle view) wins over `hits` (search or guide), which wins over `on` (chosen pin types).
 - **First screen:** with nothing chosen (`plain()`), the map shows photos of landmarks instead of thousands of dots.
 - **Sheets:** one bottom sheet (left panel on desktop) driven by `show(mode, title, sub, html, small, options)`. It stops at `peek`, `half` or `full` (`snap()`). Pages about one thing (`det()`) show a picture on top (`top()`, `popOf()`) and four buttons at the bottom (`acts()`, `wire()`). `back` and `ret` hold what the close button returns to. The phone's back button closes one page.
-- **Links:** `#car/<name>`, `#pin/<key>`, `#place/<key>`, `#secret/<number>`, `#play`, `#dare/...`, `#film` open that page (`byHash()`). Always build them from the page's own address: the site has more than one.
+- **Links:** `#car/<name>`, `#pin/<key>`, `#place/<key>`, `#secret/<number>`, `#need/<number>`, `#cash`, `#play`, `#dare/...`, `#film` open that page (`byHash()`). Build them with `link()`: it uses the page's own address, except on the long address of a single Vercel deployment, which asks visitors to log in.
 - **Game and share pictures:** `layer(what, argument)` loads the file and hands it `api()`. They never touch the page's own variables.
 - **Found list:** on claude.ai it is saved to the viewer's private database through `window.claude.use('db')`. Anywhere else it falls back to localStorage without any change. If you host it elsewhere and want syncing, replace that one block. Keys look like `type:x:y` and `veh:name:x:y`: **do not change them**, or people lose their ticks.
 
@@ -120,6 +121,7 @@ Keep the credits in the page ("Fan map, sources").
 | Stores, notes, sorting | https://gta6help.com/map/data/ | CC BY 4.0 |
 | Ratings | https://meowdb.com/gta6/best-cars and guide sites | Facts, credited in the page |
 | Trackers and fees | gtacarclub.app, conquestcapped.com, howtovideogame.com | Facts, credited in the page |
+| Money | Robbery takes: Leonida-Map (CC BY 4.0). Prices and payouts: guide sites named in `sources/money/` | Facts, credited in the page |
 | Secret steps | sixshore.com, strategyguides.app, rarethief.com, grandtheft.fyi | Rewritten in our own words |
 
 To fetch the base map repo without its 5 GB: `git clone --depth 1 --filter=blob:none --no-checkout https://github.com/rolux/gtadb.org sources/gtadb`, then use sparse checkout for `maps/tiles/6/yanis,18/*`.
@@ -143,7 +145,7 @@ Look: film posters. Huge condensed names (Big Shoulders 700 to 900, capitals), B
 
 **Everything is square-cut: no circles, no pills, no rounded corners, also on the map and in shared pictures.** The smoke test checks it. A 14 px cut corner is the only ornament. Icons are 24 px, 2.2 px lines, square ends.
 
-Layout: thumb first. Main actions sit at the bottom, a tapped car shows speed, tracker and price at once with the map still visible above. Never lead with a dark or blurry photo when a cut-out exists; without any picture, show the name in big type. Light and dark both work. Touch targets are at least 44 px, text at least 14 px (captions 13). Tips and secret steps stay hidden until pressed. Plain words, no jargon.
+Layout: thumb first. Main actions sit at the bottom, a tapped car shows speed, tracker and price at once with the map still visible above. Never lead with a dark or blurry photo when a cut-out exists; without any picture, show the name in big type. Light and dark both work: CSS uses light values and `:root[data-dark]` for dark ones, never `light-dark()`, which older iPhones lack. Touch targets are at least 44 px, text at least 14 px (captions 13). Tips and secret steps stay hidden until pressed. Plain words, no jargon.
 
 ## Hosting on Vercel
 

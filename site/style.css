@@ -130,7 +130,7 @@ input[type=checkbox]{appearance:none;width:26px;height:26px;margin:0;border:2px 
 .f3{display:grid;grid-template-columns:.8fr 1.15fr 1.05fr;gap:3px;margin:0 -16px;background:var(--page)}.f3>div{background:var(--panel);padding:12px 8px 11px 14px;border-top:5px solid var(--c,var(--raise));min-height:88px}
 .f3 small{display:block;font-size:14px;line-height:1.2;color:var(--dim)}.f3 b{display:block;font:800 25px/.95 var(--disp);text-transform:uppercase;margin-top:7px}.f3 .sp b{font-size:46px;font-weight:900;line-height:.86;margin-top:5px}.f3 b.w{font-size:21px}
 .f3.f4{grid-template-columns:.72fr 1fr 1.05fr 1.05fr}.f3.f4>div{padding:12px 4px 11px 11px}.f3.f4 .sp b{font-size:42px}.f3.f4 b.w{font-size:20px}
-.f3.pay{display:flex}.f3.pay>div{flex:1 1 0}.f3.pay>.sp{flex:1.9 1 0}.f3.pay .sp b{font-size:40px;white-space:nowrap}
+.f3.pay{display:flex}.f3.pay>div{flex:1 1 auto}.f3.pay b.w{white-space:nowrap}.f3.pay>.sp{flex:4 1 auto}.f3.pay .sp b{font-size:40px;white-space:nowrap}
 @media (max-width:379px){.f3.f4{grid-template-columns:1fr 1.3fr}.f3.f4>div{min-height:0}}
 .sts{display:grid;gap:10px;margin-top:20px}.st{display:grid;grid-template-columns:104px 1fr 48px;align-items:center;gap:12px}.st .seg{height:16px;display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
 .st s{background:var(--raise);transform:skewX(-14deg);position:relative;overflow:hidden}.st s::after{content:"";position:absolute;inset:0;background:var(--rasp);transform:scaleX(var(--f));transform-origin:0 0}.st b{font:900 27px/1 var(--disp);text-align:right}
@@ -202,3 +202,7 @@ summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:p
 @media (max-width:639px) and (max-height:460px){#zf{display:none}#pop img{width:min(60%,300px)}}
 /* very large text: 200 % zoom on a phone */
 @media(max-width:300px){.f3,.f3.f4{grid-template-columns:1fr}.f3.pay{flex-direction:column}.row{grid-template-columns:1fr auto;padding-left:12px}.row .im{display:none}.btn{white-space:normal}.act .btn{min-width:0}#act{flex-wrap:wrap}#act .btn{order:-1;flex:1 0 100%;margin:0}#act .ic{flex:1}#chips{grid-template-columns:repeat(3,1fr)}.grid.g3{grid-template-columns:1fr 1fr}}
+/* money, and things to find first */
+.row u.pr{font-size:21px;white-space:nowrap;color:var(--text)}.vt .sp.pr{font-size:24px}.lk0{margin-top:14px;border-left:8px solid var(--sig)}
+.jb{background:var(--panel);margin-bottom:3px}.jb summary{display:flex;align-items:center;gap:12px;min-height:66px;padding:8px 14px;list-style:none;font-weight:400;color:var(--text)}.jb summary::-webkit-details-marker{display:none}.jb summary::before,.jb summary::after{content:none}.jb summary span{flex:1}.jb b{display:block;font:800 21px/1.05 var(--disp);text-transform:uppercase}.jb small{display:block;font-size:14.5px;color:var(--dim);margin-top:3px}.jb u{text-decoration:none;font:900 21px/1 var(--disp);white-space:nowrap}.jb p{padding:0 14px 12px}
+.nd{display:flex;gap:3px;margin-bottom:3px}.nd .row{margin:0;flex:1;min-height:64px;grid-template-columns:44px 1fr}.nd .no{font:900 24px/1 var(--disp);font-style:normal;align-self:stretch;display:grid;place-items:center;background:#6a3fd6;color:#fff}.nd .sq{width:64px;height:auto;background:var(--panel);color:var(--hide)}.nd.on .no,.nd.on .sq{background:#1f8a4c;color:#fff}

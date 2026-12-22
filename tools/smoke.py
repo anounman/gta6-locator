@@ -44,6 +44,8 @@ async def search(s):
     for q, want in {'capri construction site': 'Construction site', 'watsen bay': 'Watson Bay', 'dominic brizolato': 'Dominic Brizzolato', 'pegassi vitello': 'Pegassi Vitello', 'skunk ape': 'Skunk Ape'}.items():
         await s.find(q, False); await pg.wait_for_timeout(350); assert want in await s.text(), (q, (await s.text())[:200])
     await pg.click('#clr'); await pg.keyboard.press('Escape'); await pg.click('#bv'); await pg.click('[data-pre="3"]'); assert '35 models' in await pg.text_content('#sub')
+    # a filter that leaves fewer cars than are already on the page once froze it
+    await pg.click('[data-pre="0"]'); await pg.click('#vf'); await pg.click('[data-f="ty"][data-v="Vans"]'); await pg.wait_for_timeout(200); assert 'models' in await pg.text_content('#sub'); await pg.click('[data-pre="3"]')
     await pg.click('#vg .vt >> nth=0'); await s.close(); assert await s.title() == 'Cars'
     await pg.click('#vmap'); assert await pg.is_visible('#bx'); await pg.click('#bx'); assert not await pg.is_visible('#bx')
     await pg.click('#bg'); await pg.click('[data-gi="0"]'); assert 'Portal' in await s.title(); await s.full(); assert await pg.locator('.steps .seal.on').count() == 0; await pg.click('#all'); assert await pg.locator('.steps .seal:not(.on)').count() == 0; await s.close(); assert await s.title() == 'Secrets'
@@ -73,6 +75,17 @@ async def pages(s):
     await pg.wait_for_function("document.querySelectorAll('#hl li').length > 1"); await pg.evaluate("document.getElementById('body').scrollTop = 0"); await pg.click('#body .hero'); assert await pg.is_visible('#big img'); await pg.click('#big')
     # What a robbery pays, and a place that only money.json has
     await pg.goto('about:blank'); await pg.goto(URL + '#pin/banks:-6934:272'); await pg.wait_for_selector('.f3.pay'); assert '$10k–30k' in await pg.text_content('.f3.pay') and await s.title() == 'Gibson Brothers Bank'; await s.close()
+    # What a car sells for, and what pays best
+    await pg.goto('about:blank'); await pg.goto(URL + '#car/royal-ruby-emerus'); await pg.wait_for_selector('.f3.f4'); assert '$30,000' in await pg.text_content('.f3.f4')
+    await pg.goto('about:blank'); await pg.goto(URL + '#cash'); await pg.wait_for_selector('.jb'); assert '$250,000' in await pg.text_content('.jb') and await pg.locator('.row .pr').count() > 10
+    await pg.click('#mr'); await pg.wait_for_function("document.getElementById('sheet').dataset.mode === 'home'"); assert await pg.is_visible('#bx')
+    # Things to find before a car opens: nothing until the player asks, then ticks count up and Close goes back to the car
+    await pg.goto('about:blank'); await pg.goto(URL + '#car/andrew-nodes-thrax'); await pg.wait_for_selector('[data-need]'); await pg.wait_for_timeout(700); await pg.click('[data-need]'); await pg.wait_for_selector('[data-tick]'); await pg.wait_for_timeout(700)
+    assert await pg.locator('[data-tick]').count() == 15 and '0 of 10' in await pg.text_content('.f3.pay'); await pg.click('#grab'); await pg.wait_for_timeout(700)
+    for i in range(10): await pg.locator('[data-tick]').nth(i).click()
+    assert '10 of 10' in await pg.text_content('.f3.pay') and await pg.is_visible('#nc')
+    for i in range(10): await pg.locator('[data-tick]').nth(i).click()
+    await pg.click('#cls'); assert await s.title() == "Andrew Node's Thrax"; await s.close()
     # Break-in tips: closed at first, on vehicles and robbery targets
     for q, word in (("andrew node's thrax", '8554013'), ('kowalski', 'Snap Gun')):
         await s.find(q); await s.full(); assert await shut() == 'false', q; assert await pg.get_attribute('.tip .tx span', 'aria-hidden') == 'true'; await pg.click('.tip'); assert word in await pg.text_content('.tip'), q

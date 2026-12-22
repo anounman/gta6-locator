@@ -39,8 +39,25 @@ for i, t, n, x, y, d, shot in load('sources/openmap/locations.json'):
     elif k in out: lost.append(('twice', n, v, out[k])); continue
     out[k] = v
 res = {'pins': out, 'more': more}
-for f in ('cars', 'robberies', 'jobs'):
-    if os.path.exists(ROOT + f'sources/money/{f}.json'): res[f] = load(f'sources/money/{f}.json')
+# sources/money/: amounts from guides, each checked against a second one (`sure`). The page gets the short form:
+# cars name -> [least, most, sure, who buys (index into buyers), cost to register if vehicle-models.json has none]; `typical` = first sale, clean car, Chapter 3 or later
+C, J, B = (load(f'sources/money/{f}.json') for f in ('cars', 'jobs', 'robberies'))
+who = sorted({c['buyer'] for c in C['cars'].values()}); reg = {m[0]: m[7] for m in load('site/vehicle-models.json')}
+res['buyers'] = who; res['nobody'] = C['noBuyer']; res['cars'] = {}
+for n, c in C['cars'].items():
+    a, b = (c['typical'],) * 2 if c.get('typical') and c['sure'] else (c['min'], c['max'])
+    r = [a, b, int(c['sure']), who.index(c['buyer'])]; s = c.get('registerSeen')
+    if not reg.get(n) and isinstance(s, int) and c['sure']: r.append(s)
+    res['cars'][n] = r
+SELL = 'cards doubloons kenton-treasures meteorites cocaine-flamingos rare-animals'.split(); res['types'] = {}
+for k, t in [*J['types'].items(), *B['types'].items(), ('vault', B['other']['bank-vaults'])]:
+    if not t['max'] or k in ('pool', 'contact-cars'): continue
+    label = 'Whole set sells for' if t.get('per') == 'set' else 'Sells for' if k in SELL or k.startswith('cards-') else 'First place pays' if k in ('races', 'drone-races') else 'Usually pays'
+    res['types'][k] = {'min': t['min'], 'max': t['max'], 'l': label, **{a: t[a] for a in ('note', 'from', 'needs', 'again', 'marked') if t.get(a)}, **({} if t['sure'] else {'un': 1})}
+short = lambda L: [[h['name'], h.get('chapter') or 0, h['min'], h['max'], h['note'], h.get('best', ''), int(h['sure'])] for h in L if h['min'] or h['max']]
+res['heists'] = short(J['heists']); res['work'] = [h for h in short(J['work']) if (h[3] or 0) >= 1000 and h[2] is None or (h[2] or 0) >= 0]
+res['secrets'] = {k: [s['min'], s['max'], s['note']] for k, s in J['secrets'].items() if s['max']}
+res['fences'] = [[f['name'], f['where'], f['takes'], f.get('from') or '', f.get('note') or ''] for f in B['fences']]
 if __name__ == '__main__':
     json.dump(res, open(ROOT + 'site/money.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     print(len(out), 'places', collections.Counter(k.split(':')[0] + ' ' + v[2] for k, v in out.items())); print(len(more), 'new'); print('not placed:', *lost, sep='\n  ')
