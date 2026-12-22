@@ -1,6 +1,6 @@
-# Leonida Finder: handoff
+# GTA 6 Locator: handoff
 
-An unofficial, fan-made interactive GTA 6 map. Type any name (town, card, car, shop, secret) and the map flies there. This folder is the full project, moved here from a Claude chat. Read this file first, then continue from "What to do next". Do not rebuild from scratch.
+Formerly "Leonida Finder". An unofficial, fan-made interactive GTA 6 map. Type any name (town, card, car, shop, secret) and the map flies there. This folder is the full project, moved here from a Claude chat. Read this file first, then continue from "What to do next". Do not rebuild from scratch.
 
 - Live page (private to the owner): https://claude.ai/artifact/RJukX1zuWyxs6MUsxYABSp
 - Main user device: a phone, used beside the game. Design for about 390 px wide first, then desktop.
