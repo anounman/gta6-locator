@@ -5,7 +5,9 @@
 // H is a 3x3 row-major matrix: photo pixel -> [X, Y] with world x = X - 12288 and world y = 12288 - Y (metres).
 let ex, ready;
 const REF = self.location?.search.slice(1) || 'ref.json';
-const get = async f => { const r = await fetch(f); if (!r.ok) throw new Error(f + ' did not load: ' + r.status); return r.arrayBuffer(); };
+// a file can fail once on a weak connection: try again twice before giving up
+const grab = async (f, n = 2) => { try { const r = await fetch(f); if (!r.ok) throw new Error(f + ' did not load: ' + r.status); return r; } catch (e) { if (!n) throw e; await new Promise(a => setTimeout(a, n > 1 ? 1200 : 3500)); return grab(f, n - 1); } };
+const get = async f => (await grab(f)).arrayBuffer();
 async function reference() {
   const b = await get(REF); if (!REF.endsWith('.json')) return b;
   const s = atob(JSON.parse(new TextDecoder().decode(b)).base64), a = new Uint8Array(s.length);

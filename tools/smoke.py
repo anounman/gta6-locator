@@ -46,6 +46,12 @@ async def main():
         await pg.click('#vo'); assert await title() == 'To Mojito Tempesta'; await pg.click('#tp'); assert await pg.is_visible('#rv'); await pg.click('#rx'); assert await title() == 'Mojito Tempesta'
         # No photo: tap the start on the map
         await pg.reload(); await pg.wait_for_selector('#chips .chip'); await pg.fill('#q', 'skunk ape'); await pg.press('#q', 'Enter'); await pg.click('#rte'); await pg.click('#np'); await pg.wait_for_timeout(1300); await pg.mouse.click(200, 300); await pg.wait_for_selector('#s1'); await pg.click('#cls')
+        # A file that fails is tried again; if it keeps failing, the page says so and offers a button
+        n = {'x': 0}
+        async def flaky(r):
+            n['x'] += 1; await (r.fulfill(status=403) if n['x'] < 3 else r.continue_())
+        await pg.route('**/places.json', flaky); await pg.reload(); await pg.wait_for_selector('#chips .chip', timeout=15000)
+        await pg.unroute('**/places.json'); await pg.route('**/meta.json', lambda r: r.fulfill(status=403)); await pg.reload(); await pg.wait_for_selector('#body button:has-text("Try again")', timeout=15000)
         await b.close()
     assert not errors, errors; print('All good')
 asyncio.run(main())

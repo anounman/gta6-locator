@@ -564,7 +564,9 @@ $('rx').onclick=()=>{$('rv').hidden=true;const d=dest;dest=null;trip=null;rq++;i
 /* ---------- start ---------- */
 size();requestAnimationFrame(loop);cam.s=minS()/.6;cam.x=-4000;cam.y=900;
 const DULL=new Set('meteorites cocaine-flamingos scoop-containers doubloons safes towable-atms atms ev-chargers bus-stops basketball pool arcade loot-boxes payphones'.split(' '));
-Promise.all(['meta.json','places.json','guide.json','vehicle-models.json','vehicles.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw r.status;return r.json()}))).then(([m,l,gd,vm,vp])=>{GUIDE=gd;
+// a file can fail once on a weak connection: try again twice before giving up
+const grab = async (f, n = 2) => { try { const r = await fetch(f); if (!r.ok) throw new Error(f + ' did not load: ' + r.status); return r; } catch (e) { if (!n) throw e; await new Promise(a => setTimeout(a, n > 1 ? 1200 : 3500)); return grab(f, n - 1); } };
+Promise.all(['meta.json','places.json','guide.json','vehicle-models.json','vehicles.json'].map(f=>grab(f).then(r=>r.json()))).then(([m,l,gd,vm,vp])=>{GUIDE=gd;
   META=m;const gn=Object.fromEntries(m.groups);m.cats.forEach(c=>c[3]=0);
   P=l.map((r,i)=>{const c=m.cats[r[1]];c[3]++;const n=r[0],a=m.areas[r[4]];return{i,n,c:r[1],cn:c[1],g:c[2],x:r[2],y:r[3],a,note:r[5],key:r[6]||c[0]+':'+r[2]+':'+r[3],dull:DULL.has(c[0]),nn:norm(n),h:norm(n+' '+c[1]+' '+gn[c[2]]+' '+a+' '+(r[5]||''))}});
   T=m.towns.map((t,i)=>{const county=/County/.test(t[0]);return{i:'t'+i,n:t[0],x:t[1],y:t[2],g:'town',cn:'Place',a:'',county,r:county?1800:t[3]>150?700:t[3]>40?560:420,nn:norm(t[0]),h:norm(t[0]+' town area place')}});
@@ -575,8 +577,8 @@ Promise.all(['meta.json','places.json','guide.json','vehicle-models.json','vehic
   let st;try{st=JSON.parse(localStorage.getItem('lf-on'))}catch{}
   on=new Set(m.cats.map((c,i)=>i).filter(i=>st?st.includes(m.cats[i][0]):m.groups.find(g=>g[0]===m.cats[i][2])[2]));
   chips();dirty=true;if($('q').value)results();
-  fetch('photos.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{PH=d;if(mode==='res')results();else if(mode==='pin'&&sel)open(sel,false);else if(mode==='veh')vehs(1)}).catch(e=>console.warn('Photos:',e));
-}).catch(()=>show('err','The pins did not load','Check your connection, then reload the page.','',true));
+  grab('photos.json').then(r=>r.json()).then(d=>{PH=d;if(mode==='res')results();else if(mode==='pin'&&sel)open(sel,false);else if(mode==='veh')vehs(1)}).catch(e=>console.warn('Photos:',e));
+}).catch(()=>show('err','The pins did not load','Check your connection, then try again.','<div class="act"><button class="btn" onclick="location.reload()">Try again</button></div>',true));
 document.fonts?.ready.then(()=>dirty=true);
 }
 </script>

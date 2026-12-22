@@ -20,7 +20,9 @@ function build(d) {
   for (let s = 0; s < N; s++) { if (comp[s] >= 0) continue; const st = [s]; comp[s] = c; let size = 0; while (st.length) { const v = st.pop(); size++; for (const i of adj[v]) { const w = E[i].a === v ? E[i].b : E[i].a; if (comp[w] < 0) { comp[w] = c; st.push(w); } } } if (size > best[0]) best = [size, c]; c++; }
   return { n, N, adj, E, cells, comp, main: best[1], coast: d.c || [], signs: d.s || [] };
 }
-const load = () => ready ??= fetch('roads.json').then(r => { if (!r.ok) throw new Error('roads.json ' + r.status); return r.json(); }).then(d => { G = build(d); }).catch(e => { ready = undefined; throw e; });
+// a file can fail once on a weak connection: try again twice before giving up
+const grab = async (f, n = 2) => { try { const r = await fetch(f); if (!r.ok) throw new Error(f + ' did not load: ' + r.status); return r; } catch (e) { if (!n) throw e; await new Promise(a => setTimeout(a, n > 1 ? 1200 : 3500)); return grab(f, n - 1); } };
+const load = () => ready ??= grab('roads.json').then(r => r.json()).then(d => { G = build(d); }).catch(e => { ready = undefined; throw e; });
 // closest point on a line of points
 function onLine(p, x, y) {
   let b = { d: 1e9 }, run = 0;
