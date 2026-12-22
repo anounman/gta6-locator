@@ -1,0 +1,82 @@
+/* The daily game and the dares. Colours, type and buttons come from style.css. Square-cut everywhere. */
+#ov-play{position:fixed;inset:0;z-index:20;background:var(--page);color:var(--text);outline:0;overflow:hidden}
+#ov-play .scr{position:absolute;inset:0;overflow:hidden;background:var(--page);animation:play-in .42s var(--ease)}
+#ov-play .scr.game{animation:none}#ov-play .scr.pg{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+@keyframes play-in{from{clip-path:polygon(100% 0,140% 0,140% 100%,130% 100%)}to{clip-path:polygon(-40% 0,140% 0,140% 100%,-10% 100%)}}
+@keyframes play-push{from{transform:scale(1.08)}}@keyframes play-up{from{transform:translateY(28px);opacity:0}}
+#ov-play .x{position:fixed;z-index:8;left:12px;top:calc(12px + var(--st));width:52px;height:52px;background:#080b18d9;color:#fff}
+#ov-play .btn{width:100%;padding:0 10px}#ov-play .bt>.btn:not(.two),#ov-play .end .btn:not(.two),#ov-play .send .btn:not(.two){min-height:62px;font-size:27px;font-weight:900}
+#ov-play div.two{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 0}#ov-play div.two .btn{font-size:19px;gap:8px}#ov-play div.two svg{width:21px;height:21px}
+#ov-play .chip2{display:table;background:var(--sig);color:#1a1400;font:800 20px/1 var(--disp);text-transform:uppercase;padding:7px 18px 7px 12px;margin:0 0 12px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+/* a scrolling page slides under its top bar */
+#ov-play .pg::before{content:"";position:fixed;z-index:6;left:0;right:0;top:0;height:calc(72px + var(--st));background:var(--page)}
+#ov-play .pg .x{background:var(--raise);color:var(--text)}
+/* score colours: near to far */
+#ov-play .q0{--q:#2fa866}#ov-play .q1{--q:#ffd23f}#ov-play .q2{--q:#ff8a3d}#ov-play .q3{--q:#e0243c}
+#ov-play .q,#ov-play .pn{display:inline-block;width:13px;height:13px;background:var(--q);margin-right:7px;vertical-align:-1px}#ov-play .pn{background:#ffd23f;border:2px solid #080b18;flex:none;margin:0}#ov-play .pn.me{background:var(--rasp);border-color:#fff}#ov-play .pn+.pn,#ov-play .me~.pn{margin-left:10px}
+
+/* ---------- full-picture screens ---------- */
+#ov-play .pic{background:var(--ink)}
+#ov-play .gi{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;color:#fff}
+#ov-play .gi>img{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;animation:play-push 12s ease-out both}
+#ov-play .gi::before{content:"";position:fixed;inset:0;z-index:1;background:linear-gradient(#080b1880,#080b1800 26%,#080b1859 46%,#080b18f2 78%);pointer-events:none}
+#ov-play .gi .in{position:relative;z-index:2;margin-top:auto;padding:80px 16px calc(18px + var(--sb));max-width:640px;width:100%}
+#ov-play .gi h1{font-weight:900;letter-spacing:-.012em;margin-bottom:14px}#ov-play .fit span{display:block;width:max-content;line-height:.9;white-space:nowrap}
+#ov-play .gi .tx{margin-bottom:18px}#ov-play .gi p{font-size:18px;line-height:1.4;max-width:36ch;text-wrap:pretty}
+#ov-play .gi .btn.two{background:light-dark(#dfe5ee,#1c2142)}
+#ov-play .duel{display:flex;gap:4px;margin-top:14px}#ov-play .duel div{flex:1;background:#080b18e6;border-top:6px solid #ffffff4d;padding:11px 12px 12px}#ov-play .duel .won{border-color:var(--sig)}
+#ov-play .duel small{display:block;font-size:15.5px;font-weight:600;line-height:1.2;color:#d6d7e6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ov-play .duel b{display:block;font:900 42px/.9 var(--disp);text-transform:uppercase;margin-top:7px;white-space:nowrap}#ov-play .duel .won b{color:var(--sig)}
+
+/* ---------- a round ---------- */
+#ov-play .game{display:grid;grid-template-rows:45% 55%;background:var(--ink)}
+#ov-play .photo{position:relative;overflow:hidden;background:#05070f;color:#fff}#ov-play .photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in;animation:play-in .42s var(--ease)}
+#ov-play .photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#080b18b8,#080b1800 36%)}
+#ov-play .exp{position:absolute;z-index:3;right:0;bottom:0;width:52px;height:52px;background:#080b18d9;color:#fff}
+#ov-play .ask{position:absolute;z-index:2;left:0;bottom:0;background:#080b18d9;font:900 26px/1 var(--disp);text-transform:uppercase;height:52px;display:flex;align-items:center;padding:0 26px 0 16px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);pointer-events:none}
+#ov-play .miss{display:none}#ov-play .gone .miss{position:absolute;inset:64px 16px 52px;display:grid;place-content:center;gap:12px;text-align:center}
+#ov-play .photo.full{position:fixed;inset:0;z-index:12;overflow:auto hidden;overscroll-behavior:contain;scrollbar-width:none}#ov-play .photo.full>img{position:static;height:100%;width:auto;max-width:none;cursor:zoom-out;animation:none}#ov-play .photo.full::after,#ov-play .full .ask,#ov-play .wide .hud,#ov-play .told .ask{display:none}
+#ov-play .photo.full .exp{position:fixed;right:12px;bottom:calc(12px + var(--sb));width:60px;height:60px;background:var(--rasp)}
+#ov-play .hud{position:absolute;z-index:4;left:76px;right:14px;top:calc(12px + var(--st));height:52px;display:flex;align-items:center;gap:14px;color:#fff;pointer-events:none}
+#ov-play .seg{flex:1;display:flex;gap:4px;transform:skewX(-14deg);max-width:340px}#ov-play .seg i{flex:1;height:11px;background:#ffffff59}#ov-play .seg .now{background:#fff}#ov-play .seg .done{background:var(--q)}
+#ov-play .sc{font:900 32px/1 var(--disp);min-width:62px;text-align:right;margin-left:auto;text-shadow:0 1px 10px #080b18}#ov-play .vs{margin-left:auto;font:900 26px/1 var(--disp);text-transform:uppercase;text-shadow:0 1px 10px #080b18;white-space:nowrap}
+#ov-play .gm{position:relative;overflow:hidden}#ov-play .gm canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+/* the keyboard's aim: a square cross in the middle of the free part of the map */
+#ov-play .aim{position:absolute;display:none;left:50%;top:calc(50% - 42px);width:30px;height:30px;margin:-15px;pointer-events:none;background:linear-gradient(#fff,#fff) 50%/2px 100% no-repeat,linear-gradient(#fff,#fff) 50%/100% 2px no-repeat;filter:drop-shadow(0 0 2px #000)}#ov-play canvas:focus-visible+.aim{display:block}#ov-play .told .aim{display:none!important}
+#ov-play .zm{position:absolute;right:12px;top:12px;display:grid;gap:1.5px;filter:drop-shadow(0 4px 12px #0007)}#ov-play .zm .sq{background:var(--panel)}#ov-play .told .zm{display:none}
+#ov-play .bot{position:absolute;left:0;right:0;bottom:0;padding:0 12px calc(12px + var(--sb));pointer-events:none}#ov-play .bot>*{pointer-events:auto}#ov-play .say{display:contents}
+#ov-play .bot .btn{min-height:60px;font-size:27px;font-weight:900}#ov-play .bot .btn:disabled{background:#080b18e6;color:#fff;cursor:default;filter:none}
+#ov-play .res{background:var(--panel);display:grid;grid-template-columns:1fr auto;gap:5px 14px;padding:14px 16px 13px;align-items:start;animation:play-up .35s var(--ease)}
+#ov-play .res b{font:900 32px/.92 var(--disp);text-transform:uppercase;overflow-wrap:anywhere;text-wrap:balance}#ov-play .res b.m{font-size:25px}#ov-play .res>span{font-size:16px;line-height:1.3;color:var(--dim)}
+#ov-play .pt{grid-area:1/2/3/3;align-self:center;text-align:right;font:900 56px/.85 var(--disp);color:light-dark(var(--raspink),var(--sig))}#ov-play .pt i{font-style:normal}#ov-play .pt small{display:block;font:500 14px/1.2 Barlow,sans-serif;color:var(--dim);margin-top:5px}
+
+/* ---------- score ---------- */
+#ov-play .end,#ov-play .send{max-width:640px;margin:0 auto;padding:calc(84px + var(--st)) 16px calc(24px + var(--sb))}
+#ov-play .no{position:fixed;z-index:7;left:80px;top:calc(12px + var(--st));height:52px;display:flex;align-items:center;font:800 22px/1 var(--disp);text-transform:uppercase;color:var(--dim)}
+#ov-play .end h1{font-size:clamp(96px,33vw,158px);font-weight:900;line-height:.76;letter-spacing:-.015em}
+#ov-play .of{font-size:18px;line-height:1.4;margin:20px 0 14px}#ov-play .of b{color:var(--raspink)}
+#ov-play .list{margin:0 0 14px}#ov-play .row,#ov-play .row .im{min-height:62px}#ov-play .row{padding:0 14px 0 0}#ov-play .row b{font-size:20px}#ov-play .row b.m{font-size:17px}#ov-play .row small{margin-top:3px}#ov-play .row u{font-size:28px}
+#ov-play .next{font-size:15.5px;line-height:1.4;color:var(--dim);margin-top:14px}#ov-play .next .lk{display:inline-flex}
+#ov-play .all{margin:18px -16px 0}#ov-play .all canvas{width:100%;height:320px}#ov-play .all figcaption{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.3;color:var(--dim);padding:10px 16px 0}
+
+/* ---------- send a dare ---------- */
+#ov-play .send h1{font-size:clamp(46px,15vw,76px);font-weight:900;margin-bottom:14px}#ov-play .send .ph{height:210px;margin:0 -16px;background:var(--ink)}#ov-play .send .ph img{width:100%;height:100%;object-fit:cover}
+#ov-play .th5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:4px -16px 0}#ov-play .th5 button{height:52px;position:relative}#ov-play .th5 img{width:100%;height:100%;object-fit:cover}#ov-play .th5 button::after{content:"";position:absolute;inset:0;background:#080b1899}#ov-play .th5 [aria-pressed=true]::after{background:none;border:4px solid var(--sig)}
+#ov-play .send .lead{margin:16px 0}#ov-play .send label{display:block;font:800 21px/1 var(--disp);text-transform:uppercase;margin-bottom:8px}
+#ov-play .send input{width:100%;height:54px;padding:0 14px;font-size:18px;font-weight:600;background:var(--panel);border:1.5px solid var(--line);margin-bottom:8px;appearance:none}#ov-play .send input::placeholder{color:var(--dim);font-weight:400}#ov-play .send>.btn{margin-top:14px}
+#ov-play .copy{position:fixed;inset:0;z-index:14;display:grid;align-items:end;background:#05070fcc}#ov-play .copy>div{background:var(--page);color:var(--text);padding:20px 16px calc(16px + var(--sb));width:100%;max-width:560px;margin:0 auto}#ov-play .copy h2{font-size:30px;font-weight:900;margin-bottom:12px}
+#ov-play textarea{width:100%;font:500 16px/1.45 Barlow,sans-serif;color:var(--text);background:var(--panel);border:1.5px solid var(--line);border-radius:0;padding:12px;margin-bottom:8px;resize:none;display:block}
+
+/* small phones */
+@media(max-width:359px){#ov-play .res b{font-size:27px}#ov-play .res b.m{font-size:22px}#ov-play .pt{font-size:46px}#ov-play div.two .btn{font-size:17px;gap:6px;padding:0 6px}#ov-play .duel b{font-size:36px}#ov-play .seg{gap:3px}#ov-play .sc{font-size:28px;min-width:54px}#ov-play .hud{gap:10px}}
+@media(max-height:600px) and (max-width:899px){#ov-play .game{grid-template-rows:42% 58%}#ov-play .bot .btn{min-height:54px;font-size:24px}#ov-play .send .ph{height:150px}#ov-play .res{padding:11px 14px 10px}}
+/* side by side: desktop, and a phone on its side */
+@media(min-width:900px),(orientation:landscape) and (max-height:560px){
+  #ov-play .game{grid-template-rows:none;grid-template-columns:58% 42%}#ov-play .hud{right:calc(42% + 16px)}
+  #ov-play .photo.full{overflow:hidden}#ov-play .photo.full>img{width:100%;object-fit:contain}
+}
+@media(min-width:900px){
+  #ov-play .pg::before{content:none}#ov-play .no{position:absolute}#ov-play .x{left:20px;top:20px}#ov-play .hud{left:88px;top:20px}#ov-play .ask{font-size:44px;height:76px;padding:0 40px 0 28px}#ov-play .exp{width:60px;height:60px}#ov-play .zm{right:20px;top:20px}#ov-play .bot{padding:0 20px 20px}#ov-play .res b{font-size:38px}#ov-play .pt{font-size:68px}
+  #ov-play .gi .in{padding:90px 0 44px 48px;max-width:620px}#ov-play .gi::before{background:linear-gradient(#080b1866,#080b1800 26%),linear-gradient(75deg,#080b18f0 18%,#080b18a6 42%,#080b1800 68%)}#ov-play .gi p{font-size:20px}
+  #ov-play .end{max-width:none;min-height:100%;display:grid;grid-template-columns:minmax(440px,46%) 1fr;padding:0}#ov-play .main{padding:92px 40px 32px 48px}#ov-play .no{left:88px;top:20px}#ov-play .all{margin:0;position:sticky;top:0;height:100dvh}#ov-play .all canvas{height:100%}#ov-play .all figcaption{position:absolute;left:0;bottom:0;background:#080b18d9;color:#fff;padding:12px 18px;font-size:16px}
+  #ov-play .send{padding-top:40px;max-width:560px}#ov-play .send .ph,#ov-play .th5{margin-left:0;margin-right:0}#ov-play .send .ph{height:290px}#ov-play .th5 button{height:62px}#ov-play .copy{align-items:center}
+}

@@ -2,144 +2,52 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>GTA 6 Locator</title>
-<meta name="claude:search" content="An unofficial fan-made interactive map of Leonida, the state in GTA 6 (GTA VI). Type the name of a town, card, shop or secret and the map flies to it. Pins for collectible cards, easter eggs, safes, stunt jumps and more on a full-screen blue and green pan and zoom map, like MapGenie. A vehicle finder filters cars, bikes, boats and aircraft by tracker, type and speed. Tick off what you find, follow card set progress and read how to trigger the big secrets.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10222e);--ink:light-dark(#0d2230,#eef6f7);--dim:light-dark(#4b6170,#a3bac4);--line:light-dark(#d5e0e4,#28414f);--hi:light-dark(#fbe98a,#5a4d08);--acc:light-dark(#d4124f,#ff6f97);--on:light-dark(#fff,#23030d);--sea:#2c68a6}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden}
-button,input{font:inherit;color:inherit}button{cursor:pointer}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;margin:0;line-height:1.05}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<meta name="description" content="Find any car, card, secret or place in GTA 6. An unofficial fan map for the phone beside your game.">
+<meta name="theme-color" content="#080b18">
+<meta name="claude:search" content="An unofficial fan-made interactive map of Leonida, the state in GTA 6 (GTA VI). Type the name of a town, card, shop or secret and the map flies to it. Pins for collectible cards, easter eggs, safes, stunt jumps and more on a full-screen pan and zoom map, like MapGenie. A vehicle finder filters cars, bikes, boats and aircraft by tracker, type and speed. Tick off what you find, follow card set progress and read how to trigger the big secrets.">
+<link rel="preload" href="fonts/bs.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<style>
-#map{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
-#top{position:fixed;left:0;right:0;top:0;padding:10px 12px 0;pointer-events:none;z-index:3}
-#top>*{pointer-events:auto}
-#bar{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:14px;padding:4px 4px 4px 14px;box-shadow:0 2px 10px #0b254055;max-width:460px}
-#bar svg{flex:none}
-#q{flex:1;border:0;background:none;height:44px;font-size:17px;outline:0}
-#bar:focus-within{outline:3px solid var(--acc)}
-#q::-webkit-search-cancel-button{display:none}
-#q::placeholder{color:var(--dim)}
-.ib{border:0;background:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;flex:none}
-.ib:hover{background:var(--line)}
-#chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;margin:0 -12px;scrollbar-width:none}
-#chips::-webkit-scrollbar{display:none}
-.chip{flex:none;display:flex;align-items:center;gap:7px;height:44px;padding:0 14px 0 8px;border:0;border-radius:22px;background:var(--bg);font-weight:600;font-size:15px;box-shadow:0 1px 6px #0b254044}
-.chip[aria-pressed=false]{color:var(--dim)}.chip[aria-pressed=false] .dot{filter:grayscale(1);opacity:.45}
-.dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
-.dot svg{width:17px;height:17px;fill:#fff}
-</style>
 <canvas id="map" aria-label="Map of Leonida. Drag to move, pinch or scroll to zoom, tap a pin for details." tabindex="0"></canvas>
-<header id="top">
-  <h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">GTA 6 Locator, an unofficial GTA 6 map</h1>
-  <div id="bar">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-    <input id="q" type="search" placeholder="Place, car, card or secret" aria-label="Search the map" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
-    <button class="ib" id="clr" aria-label="Clear search" hidden><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <button class="ib" id="lay" aria-label="Choose what the map shows"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></svg></button>
-  </div>
-  <div id="chips" role="group" aria-label="Pin groups"></div>
-</header>
-
-<style>
-#zoom{position:fixed;right:12px;bottom:calc(var(--sh,0px) + 34px);display:grid;gap:8px;z-index:2;transition:bottom .2s}
-#zoom button{width:46px;height:46px;border:0;border-radius:12px;background:var(--bg);box-shadow:0 1px 6px #0b254055;display:grid;place-items:center}
-#cred{position:fixed;left:12px;bottom:calc(var(--sh,0px) + 6px);z-index:1;font-size:13px;color:#fff;background:#0d223099;border:0;border-radius:8px;padding:3px 9px;text-decoration:underline}
-#tools{position:fixed;left:12px;bottom:calc(var(--sh,0px) + 40px);z-index:2;display:grid;gap:8px;justify-items:start}
-#tools .chip{padding-left:14px}
-#bv{background:var(--acc);color:var(--on)}
-.pick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.pick button{min-height:44px;padding:0 13px;border-radius:22px;border:2px solid var(--line);background:none;font-weight:600;font-size:15px;display:flex;align-items:center;gap:7px}
-.pick button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}.pick i{width:12px;height:12px;border-radius:50%;flex:none}
-.pre{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 4px;padding:2px 18px 10px}.pre button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--line);font-weight:600;font-size:15px}
-.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}.two2 label{font-size:14px;color:var(--dim)}.two2 select{width:100%;height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Barlow,sans-serif;padding:0 8px;margin-top:3px}
-input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
-#body summary{min-height:46px;display:flex;align-items:center;font-weight:600;cursor:pointer;color:var(--acc)}
-.st{display:grid;grid-template-columns:7.5em 1fr 2.6em;gap:10px;align-items:center;margin:7px 0}.st .bar{margin:0}.st b{text-align:right}
-.done{opacity:.55}.done b{text-decoration:line-through}
-.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}
-.row u{text-decoration:none;font-weight:600;color:var(--dim)}
-.big{font:700 44px/1 "Barlow Condensed",sans-serif;margin:4px 0}
-#body ol{padding-inline-start:22px;margin:4px 0 12px}#body li{margin:5px 0}
-.kv{margin:0 0 8px}.kv b{font-weight:600}
-#sheet{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bg);border-radius:18px 18px 0 0;box-shadow:0 -3px 18px #0b254055;max-height:56dvh;display:flex;flex-direction:column}
-#sheet header{display:flex;align-items:start;gap:12px;padding:16px 8px 8px 18px}
-#sheet header div{flex:1}
-#sheet h2{font-size:28px;font-weight:700;overflow-wrap:anywhere}
-#sheet .sub{color:var(--dim);margin:3px 0 0}
-#body{overflow-y:auto;padding:0 18px 20px;overscroll-behavior:contain}
-.row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:7px 0;border:0;border-top:1px solid var(--line);background:none;text-align:start}
-.row b{display:block;font-weight:600;line-height:1.25}.row small{font-size:14px;color:var(--dim);display:block;line-height:1.3}
-.row>span:not(.dot,.th){flex:1}
-.row:first-child{border-top:0}
-.act{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
-.btn{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--acc);color:var(--on);font-weight:600;display:inline-flex;align-items:center;text-decoration:none}
-.btn.two{background:var(--line);color:var(--ink)}
-.note{background:var(--hi);border-radius:10px;padding:10px 12px;margin:6px 0 12px}
-#body h3{font-size:20px;margin:16px 0 6px}
-.cat{display:flex;align-items:center;gap:12px;min-height:46px;border-top:1px solid var(--line)}
-.cat input{width:22px;height:22px;accent-color:var(--acc);flex:none}
-.cat span{flex:1}.cat em{font-style:normal;color:var(--dim)}
-.gh{display:flex;align-items:center;gap:10px;margin-top:18px}.gh h3{margin:0!important;flex:1}
-.gh button{border:0;background:none;color:var(--acc);font-weight:600;min-height:44px;padding:0 6px}
-.shot{position:relative;width:fit-content;margin:4px auto 10px;touch-action:none;cursor:crosshair;border-radius:10px}
-.shot>canvas{display:block;max-width:100%;max-height:min(44dvh,420px);border-radius:10px}
-.shot i{position:absolute;width:26px;height:26px;margin:-13px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #0d2230,inset 0 0 0 2px #0d2230;pointer-events:none}
-.shot .loupe{position:fixed;z-index:9;width:130px;height:130px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 14px #0b2540aa;pointer-events:none;max-width:none}
-/* photos */
-.hero{display:block;position:relative;width:100%;margin:2px 0 12px;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--line);height:clamp(150px,25dvh,230px)}
-.hero img{width:100%;height:100%;object-fit:cover;display:block}
-.cap{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);background:#0d2230d9;color:#fff;border-radius:8px;padding:3px 9px;font-size:14px;text-align:start}
-.th{position:relative;flex:none;width:76px;height:54px}.th img{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block;background:var(--line)}
-.th .dot{position:absolute;left:-5px;bottom:-5px;width:24px;height:24px;border:2px solid var(--bg)}.th .dot svg{width:13px;height:13px}
-.strip{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 6px;padding:2px 18px 8px}.strip .hero{flex:none;width:min(78%,290px);height:160px;margin:0}
-.tip{background:var(--hi);border-radius:12px;padding:0 14px;margin:0 0 12px}#body .tip summary{color:var(--ink)}.tip[open]{padding-bottom:14px}.tip p{margin:0 0 12px}
-.maps{display:grid;grid-template-columns:5fr 8fr;gap:8px;margin:10px 0 4px}.maps figure{margin:0}.maps canvas{width:100%;height:190px;display:block;border-radius:12px;background:#2f90b0}.maps figcaption{font-size:14px;color:var(--dim);margin-top:4px;line-height:1.3}
-.lk{border:0;background:none;color:var(--acc);font-weight:600;padding:6px 0;min-height:44px;text-align:start}
-#hl{margin:4px 0 0;padding-inline-start:20px;min-height:72px}
-#big{border:0;padding:0;background:none;max-width:100vw;max-height:100dvh;color:#fff}#big::backdrop{background:#081722ee}
-#big img{display:block;max-width:100vw;max-height:calc(100dvh - 120px);min-width:min(100vw,900px);object-fit:contain}#big p{margin:0;padding:12px 16px;text-align:center}
-#big button{position:fixed;right:10px;top:10px;background:#0d2230d9;color:#fff}
-/* route on the player's own photo */
-#rv{position:fixed;inset:0;z-index:8;background:#081722;color:#fff}
-#rc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-#rt{position:absolute;left:10px;right:10px;top:10px;display:flex;align-items:center;gap:8px;background:var(--bg);color:var(--ink);border-radius:14px;padding:6px 4px 6px 14px;max-width:560px;box-shadow:0 2px 12px #0008}
-#rt div{flex:1}#rt h2{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rt p{margin:0;font-size:14px;color:var(--dim);line-height:1.3}
-#rb{position:absolute;left:0;right:0;bottom:0;background:var(--bg);color:var(--ink);border-radius:18px 18px 0 0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -3px 18px #0008}
-.step{display:flex;align-items:center;gap:8px}.step>div{flex:1;text-align:center;min-height:50px;display:grid;align-content:center}.step b{font-size:18px;line-height:1.2}.step small{font-size:14px;color:var(--dim)}
-.step button{width:50px;height:50px;border-radius:14px;border:0;background:var(--line);display:grid;place-items:center;flex:none}.step button:disabled{opacity:.35}
-#rb .act{margin:10px 0 0}#rb .act .btn{flex:1;justify-content:center;padding:0 10px}
-@media(min-width:820px){#rb{left:12px;right:auto;bottom:12px;width:430px;border-radius:18px}}
-@media(max-width:819px){body:has(#sheet:not([hidden])) #tools{display:none}}
-@media(min-width:820px){#sheet{left:12px;right:auto;width:400px;top:128px;bottom:12px;max-height:none;border-radius:18px}#zoom{bottom:20px!important}#cred{left:auto;right:70px;bottom:20px!important}#tools{left:auto;right:70px;bottom:58px!important;justify-items:end}#chips{max-width:none}}
-@media(min-width:820px){#sheet.fit{bottom:auto;max-height:calc(100dvh - 140px)}}
-</style>
-<nav id="zoom" aria-label="Zoom">
-  <button id="zi" aria-label="Zoom in"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-  <button id="zo" aria-label="Zoom out"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
-  <button id="zf" aria-label="Show the whole map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<button id="brand" aria-label="GTA 6 Locator. Show the whole map"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5H16L19 5.5V13L12 21.5L5 13ZM9 10H15M12 7V13"/></svg></span><span><b>GTA 6 Locator</b><small>Unofficial fan map</small></span></button>
+<nav id="zoom" aria-label="Map tools">
+  <button id="zf" aria-label="Show the whole map"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4H9M20 9V4H15M4 15V20H9M20 15V20H15"/></svg></button>
+  <button id="zi" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V20M4 12H20"/></svg></button>
+  <button id="zo" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20"/></svg></button>
 </nav>
-<div id="tools"><button class="chip" id="bx" hidden>Back to all pins</button><button class="chip" id="bv">Find a vehicle</button><button class="chip" id="bw">Where am I?</button><button class="chip" id="bg">Secrets guide</button><button class="chip" id="bp">My progress</button></div>
+<button id="cred"><span>Fan map, sources</span></button>
+<button id="bx" class="btn" hidden>Show everything again</button>
 <input type="file" id="ph" accept="image/*" aria-label="Photo of the game map" hidden>
-<button id="cred">Fan map, sources</button>
-<section id="sheet" aria-live="polite" hidden>
-  <header><div><h2 id="ttl"></h2><p class="sub" id="sub"></p></div><button class="ib" id="cls" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
-  <div id="body"></div>
+<section id="sheet" aria-label="Panel">
+  <div id="in">
+    <button id="grab" aria-label="Make the panel bigger or smaller"></button>
+    <div id="bar" role="search">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4H16V16H4ZM16 16L21 21"/></svg>
+      <input id="q" type="search" placeholder="Car, card, place or secret" aria-label="Search the map" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+      <button class="sq" id="clr" aria-label="Clear search" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+      <button class="sq" id="bw" aria-label="Where am I? Find your spot from a photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7H8L10 4H14L16 7H21V20H3ZM9 10H15V16H9Z"/></svg></button>
+    </div>
+    <header id="hd"><div aria-live="polite"><h1 id="ttl">GTA 6 Locator</h1><p id="sub"></p></div><button class="sq" id="cls" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button></header>
+    <div id="body"></div>
+  </div>
+  <div id="pop" aria-hidden="true"></div>
 </section>
+<nav id="tabs" aria-label="Main">
+  <button id="tm" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6L9 3L15 6L21 3V18L15 21L9 18L3 21ZM9 3V18M15 6V21"/></svg>Map</button>
+  <button id="bv"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17V12L6 6H18L21 12V17ZM3 12H21M6 17V20M18 17V20"/></svg>Cars</button>
+  <button id="tg" class="pl"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L19 12L7 20Z"/></svg>Play</button>
+  <button id="bg"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z"/></svg>Secrets</button>
+  <button id="bp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V12H8V21ZM10 21V4H14V21ZM16 21V8H20V21Z"/></svg>You</button>
+</nav>
+<div id="act" role="group" aria-label="Actions" hidden></div>
 
-<dialog id="big" aria-label="Photo"><img alt=""><p></p><button class="ib" aria-label="Close photo"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></dialog>
+<dialog id="big" aria-label="Photo"><img alt=""><p></p><button class="sq" aria-label="Close photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button></dialog>
 <section id="rv" aria-label="Route on your photo" hidden>
   <canvas id="rc" tabindex="0" aria-label="Your photo with the route. Drag to move, pinch to zoom, tap where you are."></canvas>
-  <div id="rt"><div><h2 id="rh"></h2><p id="rs" aria-live="polite"></p></div><button class="ib" id="rx" aria-label="Close the route"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="rt"><div><h2 id="rh"></h2><p id="rs" aria-live="polite"></p></div><button class="sq" id="rx" aria-label="Close the route"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button></div>
   <div id="rb"></div>
 </section>
 
@@ -148,23 +56,28 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-const TILES={t:new Set('2_0_0 2_0_1 2_0_2 2_1_0 2_1_1 2_1_2 3_0_1 3_0_2 3_0_3 3_0_4 3_1_0 3_1_1 3_1_2 3_1_3 3_1_4 3_2_0 3_2_1 3_2_2 3_2_3 3_2_4 3_2_5 3_3_1 3_3_2 3_3_3 4_1_3 4_1_4 4_1_5 4_1_6 4_1_8 4_1_9 4_2_2 4_2_3 4_2_4 4_2_5 4_2_6 4_2_7 4_2_8 4_2_9 4_3_1 4_3_10 4_3_2 4_3_3 4_3_4 4_3_5 4_3_6 4_3_7 4_3_8 4_3_9 4_4_1 4_4_10 4_4_2 4_4_3 4_4_4 4_4_5 4_4_6 4_4_7 4_4_8 4_4_9 4_5_1 4_5_2 4_5_3 4_5_4 4_5_5 4_5_6 4_5_7 4_5_8 4_5_9 4_6_2 4_6_3 4_6_4 4_6_5 4_6_6 4_6_7 4_6_9 4_7_4 4_7_5 4_7_6'.split(' ')),g:new Set('4_3_1 4_4_1 4_5_1 4_2_2 4_3_2 4_4_2 4_5_2 4_6_2 4_1_3 4_2_3 4_3_3 4_4_3 4_5_3 4_6_3 4_1_4 4_2_4 4_3_4 4_4_4 4_5_4 4_6_4 4_7_4 4_1_5 4_2_5 4_3_5 4_4_5 4_5_5 4_6_5 4_7_5 4_1_6 4_2_6 4_3_6 4_4_6 4_5_6 4_6_6 4_7_6 4_2_7 4_3_7 4_4_7 4_5_7 4_6_7 4_1_8 4_2_8 4_3_8 4_4_8 4_5_8 4_1_9 4_2_9 4_3_9 4_4_9 3_1_0 3_2_0 3_0_1 3_1_1 3_2_1 3_3_1 3_0_2 3_1_2 3_2_2 3_3_2 3_0_3 3_1_3 3_2_3 3_3_3 3_0_4 3_1_4 3_2_4 2_0_0 2_1_0 2_0_1 2_1_1 2_0_2 2_1_2'.split(' '))},SEAS={t:'#2c68a6',g:'#2f90b0'};
-const LOOK={cards:['#d4124f','M7 4h10v16H7z'],hidden:['#6a2bd9','M12 3l2.6 5.9 6.4.6-4.8 4.2 1.4 6.3L12 16.7 6.4 20l1.4-6.3L3 9.5l6.4-.6z'],collect:['#e06000','M12 3l8 9-8 9-8-9z'],loot:['#17212b','M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3h-2V8a2 2 0 0 0-4 0v3z'],cars:['#0a5bc4','M4 17v-5l2-5h12l2 5v5h-3v2h-2v-2H9v2H7v-2z'],stunt:['#00795a','M3 19h18V6z'],fun:['#a0309c','M12 5a7 7 0 1 0 .01 0z'],shop:['#7d5300','M5 9h14l-1 11H6zM8 9V7a4 4 0 0 1 8 0v2h-2V7a2 2 0 0 0-4 0v2z'],food:['#b53a10','M6 4h12l-2 16H8z'],build:['#4c5964','M6 20V5h12v15h-4v-4h-4v4z'],town:['#0d2230','M12 3a6.5 6.5 0 0 0-6.5 6.5C5.5 14 12 21 12 21s6.5-7 6.5-11.5A6.5 6.5 0 0 0 12 3z']};
-const icon=g=>`<span class="dot" style="background:${LOOK[g][0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${LOOK[g][1]}"/></svg></span>`;
-LOOK.bike=['','M6 11a4 4 0 1 0 .01 0zM18 11a4 4 0 1 0 .01 0zM8 6h4l5 8h-2.6L12.500 11 9 14.500 7.500 13l3.500-3.500L10 8H8z'];LOOK.boat=['','M3 13h18l-3 6H6zM11 4l7 7.500h-7zM9.500 6v5.500H5.500z'];LOOK.air=['','M12 2.500l1.600 6.500 7.400 4v2l-7.400-2-.8 5 2.200 1.700V21L12 20l-3 1v-1.300L11.200 18l-.8-5L3 15v-2l7.400-4z'];
-const PATH=Object.fromEntries(Object.entries(LOOK).map(([k,v])=>[k,new Path2D(v[1])]));
+const TILES={t:new Set('2_0_0 2_0_1 2_0_2 2_1_0 2_1_1 2_1_2 3_0_1 3_0_2 3_0_3 3_0_4 3_1_0 3_1_1 3_1_2 3_1_3 3_1_4 3_2_0 3_2_1 3_2_2 3_2_3 3_2_4 3_2_5 3_3_1 3_3_2 3_3_3 4_1_3 4_1_4 4_1_5 4_1_6 4_1_8 4_1_9 4_2_2 4_2_3 4_2_4 4_2_5 4_2_6 4_2_7 4_2_8 4_2_9 4_3_1 4_3_10 4_3_2 4_3_3 4_3_4 4_3_5 4_3_6 4_3_7 4_3_8 4_3_9 4_4_1 4_4_10 4_4_2 4_4_3 4_4_4 4_4_5 4_4_6 4_4_7 4_4_8 4_4_9 4_5_1 4_5_2 4_5_3 4_5_4 4_5_5 4_5_6 4_5_7 4_5_8 4_5_9 4_6_2 4_6_3 4_6_4 4_6_5 4_6_6 4_6_7 4_6_9 4_7_4 4_7_5 4_7_6'.split(' ')),g:new Set('4_3_1 4_4_1 4_5_1 4_2_2 4_3_2 4_4_2 4_5_2 4_6_2 4_1_3 4_2_3 4_3_3 4_4_3 4_5_3 4_6_3 4_1_4 4_2_4 4_3_4 4_4_4 4_5_4 4_6_4 4_7_4 4_1_5 4_2_5 4_3_5 4_4_5 4_5_5 4_6_5 4_7_5 4_1_6 4_2_6 4_3_6 4_4_6 4_5_6 4_6_6 4_7_6 4_2_7 4_3_7 4_4_7 4_5_7 4_6_7 4_1_8 4_2_8 4_3_8 4_4_8 4_5_8 4_1_9 4_2_9 4_3_9 4_4_9 3_1_0 3_2_0 3_0_1 3_1_1 3_2_1 3_3_1 3_0_2 3_1_2 3_2_2 3_3_2 3_0_3 3_1_3 3_2_3 3_3_3 3_0_4 3_1_4 3_2_4 2_0_0 2_1_0 2_0_1 2_1_1 2_0_2 2_1_2'.split(' '))},SEAS={t:'#2c68a6',g:'#2f91b1',n:'#081024'};TILES.n=TILES.g; // n: the night version of g
+/* icons: 24 grid, straight lines only */
+const I={x:'M5 5L19 19M19 5L5 19',go:'M9 4L17 12L9 20',back:'M15 4L7 12L15 20',tick:'M4 12L10 18L20 6',share:'M12 15V3M7 8L12 3L17 8M4 13V21H20V13',lock:'M5 11H19V21H5ZM8 11V4H16V11',vid:'M3 5H21V19H3ZM10 9L15 12L10 15Z',big:'M4 10V4H10M14 20H20V14M4 4L10 10M20 20L14 14',play:'M7 4L19 12L7 20Z',filter:'M3 6H21M7 12H17M10 18H14',map:'M3 6L9 3L15 6L21 3V18L15 21L9 18L3 21ZM9 3V18M15 6V21',cam:'M3 7H8L10 4H14L16 7H21V20H3ZM9 10H15V16H9Z',film:'M3 9H21V20H3ZM3 9L4 4H20L21 9M9 4L7 9M15 4L13 9',layers:'M12 3L21 8L12 13L3 8ZM4 13L12 17.5L20 13',
+  card:'M6 3H18V21H6ZM9 16H15',gem:'M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z',star:'M12 3L21 12L12 21L3 12ZM12 8V16M8 12H16',safe:'M3 4H21V19H3ZM9 8H15V15H9ZM6 19V21M18 19V21',car:'M3 17V12L6 6H18L21 12V17ZM3 12H21M6 17V20M18 17V20',ramp:'M3 20L21 7V20ZM9 20V16M15 20V12',flag:'M5 21V3H19L15 8L19 13H5',shop:'M4 9V21H20V9M3 9L5 3H19L21 9ZM10 21V14H14V21',cup:'M4 5H16V20H4ZM16 9H21V15H16',tower:'M3 21V10H10V21M10 21V3H20V21M14 8H16M14 12H16M14 16H16',pin:'M5 2.5H16L19 5.5V13L12 21.5L5 13ZM9 10H15M12 7V13',
+  bike:'M2 14H9V21H2ZM15 14H22V21H15ZM5.5 17L10 9H15L18.5 17M7 8H11M15 9V5H18',boat:'M2 14H22L18 20H6ZM11 14V3L18 11H11',air:'M12 2V22M12 8L22 14M12 8L2 14M8 21H16'};
+const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
+const LOOK={cards:['#d4124f','card'],hidden:['#6a3fd6','gem'],collect:['#0c8f86','star'],loot:['#b0671a','safe'],cars:['#c22a1f','car'],stunt:['#c04c12','ramp'],fun:['#227f3c','flag'],shop:['#1d68b8','shop'],food:['#a34f86','cup'],build:['#4d5a78','tower'],town:['#1c2142','pin'],bike:['','bike'],boat:['','boat'],air:['','air']};
+const icon=g=>`<span class="dot" style="--c:${LOOK[g][0]}">${ic(LOOK[g][1])}</span>`;
+const PATH=Object.fromEntries(Object.entries(LOOK).map(([k,v])=>[k,new Path2D(I[v[1]])]));
 /* vehicles: colour means tracker */
-const TR={N:['No tracker','#1f8a4c'],S:['Standard','#b97a00'],A:['Advanced','#c81e1e'],V:['Varies, scan it','#7452c8'],M:['Military','#17212b'],'?':['Not known yet','#5b6470']};
+const TR={N:['No tracker','#1f9d57','None'],S:['Standard','#c98200','Standard'],A:['Advanced','#e0243c','Advanced'],V:['Varies, scan it','#8460e6','Varies'],M:['Military','#4d5a78','Military'],'?':['Not known yet','#7d879c','Not known']};
 const VIC=c=>/Motorb|Quad|Bicyc/.test(c)?'bike':c==='Boats'?'boat':/Planes|Heli/.test(c)?'air':'cars';
 const colOf=p=>p.col||LOOK[p.g][0],pathOf=p=>PATH[p.ic||p.g];
-const vicon=m=>`<span class="dot" style="background:${TR[m.tr][1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${LOOK[m.ic][1]}"/></svg></span>`;
-let M=[],VP=[],vlist=null,me=null,shot=null,dest=null,trip=null,pick=null;
+let M=[],VP=[],vlist=null,me=null,shot=null,dest=null,trip=null,pick=null,CUT={cuts:{},best:[],marks:[],sets:{}},MK=[];
 
 /* ---------- map engine: world metres, x east, y north ---------- */
-const cv=$('map'),cx=cv.getContext('2d'),WX=-12288,WY=12288,WW=16384,WH=21504;let look='t';
+const cv=$('map'),cx=cv.getContext('2d'),WX=-12288,WY=12288,WW=16384,WH=21504;let look='g';
 let W=0,H=0,D=1,cam={x:-4200,y:600,s:.04},dirty=true,anim=null;
 const cache=new Map();
-const wide=()=>innerWidth>=820;
+const wide=()=>innerWidth>=900,night=matchMedia('(prefers-color-scheme:dark)');
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':night.matches};
+const skin=()=>look==='g'&&dark()?'n':look;
 function minS(){return Math.min(W/13500,H/19500)*.55}
 function clampCam(){cam.s=Math.min(7,Math.max(minS(),cam.s));cam.x=Math.min(4200,Math.max(-11600,cam.x));cam.y=Math.min(11000,Math.max(-8900,cam.y))}
 const sx=x=>(x-cam.x)*cam.s+W/2, sy=y=>(cam.y-y)*cam.s+H/2;
@@ -174,14 +87,14 @@ function tile(k){
   t={im:new Image(),ok:false};cache.set(k,t);t.im.decoding='async';
   t.im.onload=()=>{t.ok=true;dirty=true};t.im.onerror=()=>{setTimeout(()=>cache.delete(k),4000)};
   t.im.src=k+'.webp';
-  const cap=wide()?26:14;
+  const cap=wide()?26:16;
   if(cache.size>cap)for(const q of cache.keys()){if(!q.endsWith('/1_0_0')){cache.delete(q);if(cache.size<=cap)break}}
   return null;
 }
 function level(z){
   const m=2048*2**(4-z);let all=true;
   const x0=Math.floor((cam.x-W/2/cam.s-WX)/m),x1=Math.floor((cam.x+W/2/cam.s-WX)/m),y0=Math.floor((WY-cam.y-H/2/cam.s)/m),y1=Math.floor((WY-cam.y+H/2/cam.s)/m);
-  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=z+'_'+x+'_'+y;if(!TILES[look].has(k))continue;const im=tile(look+'/'+k);if(!im){all=false;continue}
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=z+'_'+x+'_'+y;if(!TILES[skin()].has(k))continue;const im=tile(skin()+'/'+k);if(!im){all=false;continue}
     const l=sx(WX+x*m),t=sy(WY-y*m),r=sx(WX+(x+1)*m),b=sy(WY-(y+1)*m);cx.drawImage(im,l,t,r-l+.6,b-t+.6)}
   return all;
 }
@@ -190,7 +103,7 @@ const visible=p=>hits?hits.has(p):on.has(p.c);
 /* ---------- found list: private to the viewer, saved in the page's database, mirrored in the browser ---------- */
 let found=new Set(),hideF=false,route=null,GUIDE=[],pend={},col=null,ready=false,cloud=false,writing=false;
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
-found=new Set(ls('lf-found')||[]);look=ls('lf-look')==='g'?'g':'t';pend=ls('lf-pend')||{};hideF=!!ls('lf-hide');
+found=new Set(ls('lf-found')||[]);look=ls('lf-look')==='t'?'t':'g';{const t=ls('lf-theme');if(t)document.documentElement.dataset.theme=t}night.onchange=()=>dirty=true;pend=ls('lf-pend')||{};hideF=!!ls('lf-hide');
 const catOf=k=>k.split(':')[0];
 function mark(k,v){v?found.add(k):found.delete(k);pend[k]=v;ls('lf-found',[...found]);ls('lf-pend',pend);dirty=true;flush()}
 async function flush(){
@@ -207,35 +120,61 @@ async function flush(){
     if(!writing||!ready){for(const k in pend)pend[k]?f.add(k):f.delete(k);found=f;ls('lf-found',[...f])}
     ready=true;cloud=true;dirty=true;flush();if(mode==='prog')progress()},()=>{cloud=false});
 }catch{}})();
+/* pins: upright for cards, slanted for cars, diamonds for things to discover, squares for shops and buildings */
+const SHAPE={cards:'card',cars:'car',veh:'car',loot:'sq',shop:'sq',food:'sq',build:'sq'};
+function shape(g,k,x,y,r){if(k==='card')g.rect(x-r*.75,y-r,r*1.5,r*2);else if(k==='car'){g.moveTo(x-r*.7,y-r*.8);g.lineTo(x+r*1.4,y-r*.8);g.lineTo(x+r*.7,y+r*.8);g.lineTo(x-r*1.4,y+r*.8);g.closePath()}else if(k==='sq')g.rect(x-r*.85,y-r*.85,r*1.7,r*1.7);else{g.moveTo(x,y-r*1.25);g.lineTo(x+r*1.25,y);g.lineTo(x,y+r*1.25);g.lineTo(x-r*1.25,y);g.closePath()}}
+const kind=p=>p.m?'car':SHAPE[p.g]||'gem';
+const poly=(g,q)=>{g.beginPath();q.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0],p[1]));g.closePath()};
+const diamond=(g,x,y,r,c)=>{poly(g,[[x,y-r],[x+r,y],[x,y+r],[x-r,y]]);g.fillStyle=c;g.fill()};
+/* five-sided tag: its tip is the exact spot */
+const TAG=new Path2D('M-17-44H9L17-36V-12L0 0L-17-12Z');
+function tagPin(g,x,y,col,path,k=1){g.save();g.translate(x,y);g.scale(k,k);g.shadowColor='#0009';g.shadowBlur=10;g.shadowOffsetY=3;g.fillStyle=col;g.fill(TAG);g.shadowColor='transparent';g.lineWidth=2;g.lineJoin='miter';g.strokeStyle='#fff';g.stroke(TAG);if(path){g.translate(-11.5,-39);g.scale(.95,.95);g.lineWidth=2.2;g.stroke(path)}g.restore()}
+const thumbs=new Map();function thumb(f){let i=thumbs.get(f);if(!i){i=new Image();i.decoding='async';i.onload=()=>{i.ok=true;dirty=true};i.onerror=()=>{if(!/^p/.test(i.src.split('/').slice(-2)[0]))i.src='p/'+f};i.src='th/'+f;thumbs.set(f,i)}return i.ok?i:null}
+function photoPin(g,x,y,im,w,h,hot){const l=Math.round(x-w/2),t=Math.round(y-h-10),b=hot?3:2;g.save();g.shadowColor='#000a';g.shadowBlur=8;g.shadowOffsetY=2;g.fillStyle=hot?'#d4124f':'#fff';poly(g,[[l-b,t-b],[l+w+b,t-b],[l+w+b,t+h+b],[x+7,t+h+b],[x,y],[x-7,t+h+b],[l-b,t+h+b]]);g.fill();g.restore();
+  if(im){const r=Math.max(w/im.width,h/im.height),sw=w/r,sh=h/r;g.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,l,t,w,h)}}
+const meets=(r,l)=>l.some(b=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1]);
+/* town names, with the size following their weight. top: only the big ones */
+function names(bx,top){if(look==='t')return;const s=cam.s,low=H-cover()-(mode==='home'?16:0);cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='miter';cx.miterLimit=3;
+  for(const t of TOWNS){const w=t.w;if(top!==(w>=240&&s<.075)||w<150&&s<.05||w<30&&s<.09||s>2.4)continue;const x=sx(t.x),y=sy(t.y);if(x<-20||y<60||x>W+20||y>low)continue;
+    const f=Math.min(28,Math.max(13,(w>400?19:w>150?15.5:13.5)*Math.max(1,(s/.045)**.28)));cx.font=`800 ${f}px "Big Shoulders",sans-serif`;try{cx.letterSpacing=f*.06+'px'}catch{}const n=t.n.toUpperCase(),q=cx.measureText(n).width/2+6,r=[x-q,y-f*.6,x+q,y+f*.6];if(r[0]<0||r[2]>W||meets(r,bx))continue;bx.push(r);
+    cx.lineWidth=4;cx.strokeStyle=dark()?'#070a1ccc':'#1b3a4ab0';cx.strokeText(n,x,y);cx.fillStyle='#fff';cx.fillText(n,x,y)}
+  try{cx.letterSpacing='0px'}catch{}cx.textAlign='start'}
+let TOWNS=[],shown=[];
+const plain=()=>!vlist&&!hits&&!on.size&&!trip&&!pick&&MK.length>0; // nothing chosen: photos of places
 function draw(){
-  dirty=false;cx.setTransform(D,0,0,D,0,0);cx.fillStyle=SEAS[look];cx.fillRect(0,0,W,H);cx.imageSmoothingQuality='high';
-  const b=tile(look+'/1_0_0');if(b)cx.drawImage(b,sx(WX),sy(WY),WW*cam.s,WH*cam.s);
+  const L=skin();dirty=false;cx.setTransform(D,0,0,D,0,0);cx.fillStyle=SEAS[L];cx.fillRect(0,0,W,H);cx.imageSmoothingQuality='high';
+  const b=tile(L+'/1_0_0');if(b)cx.drawImage(b,sx(WX),sy(WY),WW*cam.s,WH*cam.s);
   const z=Math.max(1,Math.min(4,Math.ceil(Math.log2(cam.s*Math.min(D,2))+3.75)));
   if(z>1){const missing=[...Array(z-1)].map((_,i)=>i+2).filter(q=>q<z);if(missing.length)level(missing[missing.length-1]);level(z)}
-  const s=cam.s,r=s<.09?3.2:s<.2?5:s<.5?8:s<1.2?11:14,m=24;
-  if(route){cx.beginPath();route.forEach((p,i)=>cx[i?'lineTo':'moveTo'](sx(p.x),sy(p.y)));cx.lineJoin='round';cx.lineWidth=6;cx.strokeStyle='#fff';cx.stroke();cx.lineWidth=3;cx.strokeStyle=LOOK.hidden[0];cx.stroke()}
-  const labels=[];
-  const src=vlist||P,batch=new Map();for(const p of src){if(!vlist&&!visible(p)||p===sel)continue;const X=sx(p.x),Y=sy(p.y);if(X<-m||Y<-m||X>W+m||Y>H+m)continue;if(r<7){const f0=found.has(p.key);if(f0&&hideF)continue;const k=colOf(p)+(f0?'f':'');let b=batch.get(k);if(!b)batch.set(k,b=[]);b.push(X,Y);continue}
-    const f=found.has(p.key);if(f&&hideF)continue;if(f)cx.globalAlpha=.42;pin(p,X,Y,r);cx.globalAlpha=1;if(f&&r>7)tickAt(X+r*.75,Y-r*.75);if(s>1.1&&!p.dull&&!f)labels.push([p,X,Y])}
-  for(const[k,b]of batch){cx.globalAlpha=k.length>7?.4:1;cx.beginPath();for(let i=0;i<b.length;i+=2){cx.moveTo(b[i]+r,b[i+1]);cx.arc(b[i],b[i+1],r,0,7)}cx.fillStyle=k.slice(0,7);cx.lineWidth=r<4?1:1.6;cx.strokeStyle='#fff';cx.stroke();cx.fill();cx.globalAlpha=1}
-  if(labels.length){cx.font='600 14px "Barlow Condensed",sans-serif';cx.textBaseline='middle';cx.lineJoin='round';const used=[];
-    for(const[p,X,Y]of labels){const w=cx.measureText(p.n).width,a=[X+r+4,Y-8,X+r+6+w,Y+8];if(used.some(u=>a[0]<u[2]&&a[2]>u[0]&&a[1]<u[3]&&a[3]>u[1]))continue;used.push(a);
-      cx.lineWidth=4;cx.strokeStyle='#fff';cx.strokeText(p.n,X+r+5,Y);cx.fillStyle='#0d2230';cx.fillText(p.n,X+r+5,Y)}}
-  if(route)route.forEach((p,i)=>{const X=sx(p.x),Y=sy(p.y);cx.beginPath();cx.arc(X,Y,12,0,7);cx.fillStyle=LOOK.hidden[0];cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke();cx.fillStyle='#fff';cx.font='700 14px "Barlow Condensed",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(i+1,X,Y+.5);cx.textAlign='start'});
+  const s=cam.s,r=s<.09?(vlist?.length>1500?2.4:3.6):s<.2?5:s<.5?8:s<1.2?11:14,m=30;
+  if(route){cx.beginPath();route.forEach((p,i)=>cx[i?'lineTo':'moveTo'](sx(p.x),sy(p.y)));cx.lineJoin='miter';cx.lineWidth=6;cx.strokeStyle='#fff';cx.stroke();cx.lineWidth=3;cx.strokeStyle=LOOK.hidden[0];cx.stroke()}
+  const bx=[[0,0,220,70],[W-66,H-cover()-170,W,H-cover()]];shown=[];
+  if(sel){const X=sx(sel.x),Y=sy(sel.y);bx.push([X-46,Y-66,X+46,Y+4])}
+  if(plain()){names(bx,true);const k=wide()?1.25:1,w=58*k,h=37*k,G=s<.05?9:6;for(const p of MK){if(p===sel)continue;const X=sx(p.x),Y=sy(p.y),q=[X-w/2-G,Y-h-10-G,X+w/2+G,Y+G];if(X<-40||Y<20||X>W+40||Y>H+50||meets(q,bx))continue;bx.push(q);shown.push([p,X,Y,w,h])}
+    for(const[p,X,Y]of shown.slice().reverse()){cx.globalAlpha=found.has(p.key)?.6:1;photoPin(cx,X,Y,thumb(p.ph),w,h);cx.globalAlpha=1}}
+  const labels=[],src=plain()?[]:vlist||P,few=(vlist?vlist.length:hits?hits.size:99)<26,batch=new Map();
+  for(const p of src){if(!vlist&&!visible(p)||p===sel)continue;const X=sx(p.x),Y=sy(p.y);if(X<-m||Y<-m||X>W+m||Y>H+m+20)continue;const f=found.has(p.key);if(f&&hideF)continue;
+    if(few){bx.push([X-15,Y-38,X+15,Y+2]);cx.globalAlpha=f?.5:1;tagPin(cx,X,Y,colOf(p),pathOf(p),.78);cx.globalAlpha=1;if(f)tickAt(X+10,Y-34);continue}
+    if(r<7){const k=colOf(p)+(f?'f':'');let b=batch.get(k);if(!b)batch.set(k,b=[]);b.push(p,X,Y);continue}
+    if(f)cx.globalAlpha=.42;pin(p,X,Y,r);cx.globalAlpha=1;if(f)tickAt(X+r*.75,Y-r*.75);if(s>1.1&&!p.dull&&!f)labels.push([p,X,Y])}
+  for(const[k,b]of batch){cx.globalAlpha=k.length>7?.4:1;cx.beginPath();for(let i=0;i<b.length;i+=3)shape(cx,kind(b[i]),b[i+1],b[i+2],r);cx.fillStyle=k.slice(0,7);cx.lineWidth=r<3?.9:r<4?1.6:2.4;cx.strokeStyle='#fff';cx.stroke();cx.fill();cx.globalAlpha=1}
+  if(!plain())names(bx,true);names(bx,false);cx.textBaseline='middle';
+  if(labels.length){cx.font='800 16px "Big Shoulders",sans-serif';cx.lineJoin='miter';cx.miterLimit=3;const used=[];
+    for(const[p,X,Y]of labels){const w=cx.measureText(p.n).width,a=[X+r+4,Y-9,X+r+6+w,Y+9];if(used.some(u=>a[0]<u[2]&&a[2]>u[0]&&a[1]<u[3]&&a[3]>u[1]))continue;used.push(a);
+      cx.lineWidth=4;cx.strokeStyle='#080b18';cx.strokeText(p.n,X+r+6,Y);cx.fillStyle='#fff';cx.fillText(p.n,X+r+6,Y)}}
+  if(route)route.forEach((p,i)=>{const X=sx(p.x),Y=sy(p.y);cx.fillStyle='#fff';cx.fillRect(X-14,Y-14,28,28);cx.fillStyle=LOOK.hidden[0];cx.fillRect(X-12,Y-12,24,24);cx.fillStyle='#fff';cx.font='900 18px "Big Shoulders",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(i+1,X,Y+1);cx.textAlign='start'});
   if(trip)drawTrip();
   if(me)drawMe();
-  if(sel){const X=sx(sel.x),Y=sy(sel.y);cx.save();cx.translate(X,Y);cx.beginPath();cx.moveTo(0,0);cx.bezierCurveTo(-6,-14,-21,-20,-21,-36);cx.arc(0,-36,21,Math.PI,0);cx.bezierCurveTo(21,-20,6,-14,0,0);cx.shadowColor='#0007';cx.shadowBlur=8;cx.fillStyle=colOf(sel);cx.fill();cx.shadowBlur=0;cx.lineWidth=3;cx.strokeStyle='#fff';cx.stroke();cx.translate(-12,-49);cx.scale(1.05,1.05);cx.fillStyle='#fff';cx.fill(pathOf(sel));cx.restore()}
+  if(sel){const X=sx(sel.x),Y=sy(sel.y);if(sel.ph)photoPin(cx,X,Y,thumb(sel.ph),82,52,1);else tagPin(cx,X,Y,'#d4124f',pathOf(sel),1.15)}
 }
-function tickAt(X,Y){cx.beginPath();cx.arc(X,Y,6.5,0,7);cx.fillStyle='#00795a';cx.fill();cx.lineWidth=1.5;cx.strokeStyle='#fff';cx.stroke();cx.beginPath();cx.moveTo(X-3,Y);cx.lineTo(X-.8,Y+2.3);cx.lineTo(X+3.2,Y-2.4);cx.stroke()}
-function pin(p,X,Y,r){
-  cx.beginPath();cx.arc(X,Y,r,0,7);cx.fillStyle=colOf(p);cx.fill();cx.lineWidth=r<4?1:r<9?1.6:2.2;cx.strokeStyle='#fff';cx.stroke();
-  if(r>7){const k=r*1.15/24;cx.save();cx.translate(X-12*k,Y-12*k);cx.scale(k,k);cx.fillStyle='#fff';cx.fill(pathOf(p));cx.restore()}
-}
+function tickAt(X,Y){cx.fillStyle='#fff';cx.fillRect(X-8,Y-8,16,16);cx.fillStyle='#1f8a4c';cx.fillRect(X-6.5,Y-6.5,13,13);cx.lineWidth=2;cx.strokeStyle='#fff';cx.lineJoin='miter';cx.beginPath();cx.moveTo(X-3.5,Y);cx.lineTo(X-1,Y+2.6);cx.lineTo(X+3.8,Y-2.8);cx.stroke()}
+function pin(p,X,Y,r){const c=r*.55;poly(cx,[[X-r,Y-r],[X+r,Y-r],[X+r,Y+r-c],[X+r-c,Y+r],[X-r,Y+r]]);cx.fillStyle=colOf(p);cx.lineJoin='miter';cx.lineWidth=r<9?3:4;cx.strokeStyle='#fff';cx.stroke();cx.fill();
+  const k=r*1.5/24;cx.save();cx.translate(X-12*k,Y-12*k);cx.scale(k,k);cx.lineWidth=r<9?3:2.4;cx.stroke(pathOf(p));cx.restore()}
 function loop(t){if(anim)anim(t);if(dirty){clampCam();draw()}requestAnimationFrame(loop)}
-function size(){W=innerWidth;H=innerHeight;D=Math.min(3,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;dirty=true}
+function size(){W=innerWidth;H=innerHeight;D=Math.min(3,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;dirty=true;if(mode)snap(at,false)}
 addEventListener('resize',size);
 /* visible centre, leaving room for the sheet */
-function inset(){const sh=$('sheet');if(sh.hidden)return{x:0,y:-20};return wide()?{x:-206,y:-40}:{x:0,y:sh.offsetHeight/2-62}}
+function inset(){return wide()?{x:-260,y:-20}:{x:0,y:cover()/2-(det()?20:34)}}
 function fly(x,y,s){
   const i=inset();s=Math.min(7,Math.max(minS(),s));const to={x:x+i.x/s,y:y-i.y/s,s},fr={...cam},still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(still){cam=to;anim=null;dirty=true;return}
@@ -243,7 +182,7 @@ function fly(x,y,s){
   anim=t=>{t0??=t;const k=Math.min(1,(t-t0)/dur),e=k<.5?4*k**3:1-((-2*k+2)**3)/2;cam.s=Math.exp(Math.log(fr.s)+(Math.log(to.s)-Math.log(fr.s))*e-dip*Math.sin(Math.PI*e));cam.x=fr.x+(to.x-fr.x)*e;cam.y=fr.y+(to.y-fr.y)*e;dirty=true;if(k>=1)anim=null};
 }
 function fit(list){if(!list.length)return;let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const p of list){a=Math.min(a,p.x);b=Math.max(b,p.x);c=Math.min(c,p.y);d=Math.max(d,p.y)}
-  const sh=$('sheet').hidden?0:$('sheet').offsetHeight,w=wide()?W-440:W-50,h=wide()?H-200:H-sh-(sh?185:230);fly((a+b)/2,(c+d)/2,Math.min(2.5,w/Math.max(60,b-a),Math.max(80,h)/Math.max(60,d-c)))}
+  const c0=wide()?0:cover(),w=wide()?W-660:W-90,h=wide()?H-160:H-c0-(det()?190:170);fly((a+b)/2,(c+d)/2,Math.min(.7,w/Math.max(60,b-a),Math.max(80,h)/Math.max(60,d-c)))}
 function zoomAt(f,X,Y){const s=Math.min(7,Math.max(minS(),cam.s*f)),wx=cam.x+(X-W/2)/cam.s,wy=cam.y-(Y-H/2)/cam.s;cam.s=s;cam.x=wx-(X-W/2)/s;cam.y=wy+(Y-H/2)/s;dirty=true}
 const pts=new Map();let moved=0,vel=[0,0],lastT=0,lastTap=0;
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);if(!pts.size)moved=0;pts.set(e.pointerId,[e.clientX,e.clientY]);anim=null;vel=[0,0];lastT=e.timeStamp;$('q').blur()});
@@ -257,33 +196,147 @@ const up=e=>{if(!pts.delete(e.pointerId)||pts.size)return;
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{e.preventDefault();anim=null;zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0022)),e.clientX,e.clientY)},{passive:false});
 cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(k){cam.x+=k[0]*80/cam.s;cam.y+=k[1]*80/cam.s;dirty=true;e.preventDefault()}else if(e.key==='+'||e.key==='=')zoomAt(1.5,W/2,H/2);else if(e.key==='-')zoomAt(1/1.5,W/2,H/2)});
-function tap(X,Y){if(pick){const f=pick;pick=null;f({x:cam.x+(X-W/2)/cam.s,y:cam.y-(Y-H/2)/cam.s});return}if(mode!=='pin'&&mode!=='gd'&&mode!=='set'&&mode!=='me'&&!hits)back=null;let b=null,bd=24;for(const p of vlist||P)if(vlist||visible(p)){const d=Math.hypot(sx(p.x)-X,sy(p.y)-Y);if(d<bd){bd=d;b=p}}if(me&&Math.hypot(sx(me.x)-X,sy(me.y)-Y)<bd)meSheet();else if(b)open(b,false);else if(sel){sel=null;hide()}}
-$('zi').onclick=()=>fly2(1.9);$('zo').onclick=()=>fly2(1/1.9);$('zf').onclick=()=>{fly(-4000,900,minS()/.6)};
+function tap(X,Y){if(pick){const f=pick;pick=null;f({x:cam.x+(X-W/2)/cam.s,y:cam.y-(Y-H/2)/cam.s});return}if(mode!=='pin'&&mode!=='gd'&&mode!=='set'&&mode!=='me'&&!hits)back=null;let b=null,bd=24;const few=(vlist?vlist.length:hits?hits.size:99)<26;
+  for(const[p,x,y,w,h]of shown)if(Math.abs(X-x)<w/2+6&&Y>y-h-16&&Y<y+6){open(p,false);return}
+  for(const p of plain()?[]:vlist||P)if(vlist||visible(p)){const d=Math.hypot(sx(p.x)-X,sy(p.y)-(few?18:0)-Y);if(d<bd){bd=d;b=p}}if(me&&Math.hypot(sx(me.x)-X,sy(me.y)-Y)<bd)meSheet();else if(b)open(b,false);else if(sel){sel=null;hide()}else if(mode!=='home'&&!wide())closeIt()}
+$('zi').onclick=()=>fly2(1.9);$('zo').onclick=()=>fly2(1/1.9);$('zf').onclick=()=>whole();$('brand').onclick=()=>{clear();sel=null;hide();whole()};
+function whole(now){const c0=wide()?0:cover(),s=Math.min((wide()?W-560:W-24)/11200,(H-c0-(wide()?40:92))/18200);if(now){const i=inset();cam={x:-2850+i.x/s,y:350-i.y/s,s};dirty=true}else fly(-2850,350,s)}
 function fly2(f){const i=inset();fly(cam.x-i.x/cam.s,cam.y+i.y/cam.s,cam.s*f)}
 
-/* ---------- sheet ---------- */
-let mode='',back=null;
-function show(m,t,sub,html,small){mode=m;$('ttl').textContent=t;$('sub').textContent=sub;$('body').innerHTML=html;$('sheet').hidden=false;$('sheet').className=small?'fit':'';$('body').scrollTop=0;lift()}
-function hide(){mode='';$('sheet').hidden=true;dirty=true;setTimeout(lift);lift()}
-function lift(){$('bx').hidden=!(vlist||hits&&!$('q').value);document.documentElement.style.setProperty('--sh',$('sheet').hidden||wide()?'0px':$('sheet').offsetHeight+'px')}
-$('cls').onclick=()=>{pick=null;if(mode==='trip'||(mode==='ask'||mode==='wait')&&dest||mode==='pick'){const d=dest;trip=null;dest=null;dirty=true;if(d)return open(d,true)}sel=null;dirty=true;if(mode==='vm')return vehs();if(mode==='pin'&&back)return back();if(mode==='pin'&&hits&&$('q').value)results();else{if(!$('q').value)hits=null;route=null;back=null;vlist=null;if(mode==='res')clear();hide()}};
-/* ---------- photos ---------- */
+/* ---------- the sheet: three stops on a phone, a fixed panel on a wide screen ---------- */
+let mode='',back=null,ret=null,at='peek',Y=0,small=false,deep=false,stop={full:0,half:0,peek:0};
+const sheet=$('sheet'),body=$("body"),pop=$('pop'),DET=new Set(['pin','vm','gd']),det=()=>DET.has(mode);
+const LIST=new Set(['res','veh','guide','prog','set','lay','src','town','me']);
+function stops(){
+  const foot=(det()?$('act'):$('tabs')).offsetHeight,free=H-foot,top=10;body.style.height='auto';const need=body.offsetTop+body.scrollHeight;
+  let full=top,half=Math.round(free-Math.max(320,Math.min(440,H*.47))),peek=mode==='home'?free-184:det()?free-236:free-104;
+  if(!det()){full=Math.max(top,free-need);half=small?full:Math.max(half,full);if(small)peek=full}
+  half=Math.max(full,half);peek=Math.max(half,peek);
+  body.style.height=wide()?H-body.offsetTop-(det()?foot:0)+'px':free-full-body.offsetTop+'px';stop={full,half,peek}}
+function snap(a,ani=true){at=a;const st=body.scrollTop;stops();const w=wide();Y=w?0:stop[a];sheet.classList.toggle('mv',ani&&!w);sheet.classList.toggle('full',w||a==='full');sheet.style.transform=w?'':`translateY(${Y}px)`;body.scrollTop=w||a==='full'?st:0;
+  document.body.classList.toggle('up',!w&&a==='full');document.documentElement.style.setProperty('--sh',w?'0px':H-Y+'px');fitName();sticky();dirty=true}
+/* what the sheet covers once it has settled; a full sheet counts as half, because it is about to come down */
+const cover=()=>H-Math.max(Y,stop.half);
+function lift(){$('bx').hidden=!(mode==='home'&&(vlist||hits));snap(at)}
+function show(m,t,sub,html,fits,o={}){if($('toast')?.querySelector('button'))$('toast').remove();const same=mode===m&&!DET.has(m);mode=m;small=!!fits&&!DET.has(m);$('ttl').textContent=t;$('ttl').className=t.length>16?'m':'';$('sub').textContent=sub;body.innerHTML=html;pop.innerHTML=o.pop||'';sheet.dataset.mode=m;document.body.classList.toggle('det',det());
+  $('act').hidden=!det();$('tabs').inert=det()&&!wide();$('act').innerHTML=o.act||'';if($('ax'))$('ax').onclick=closeIt;if(!same)body.scrollTop=0;$('bx').hidden=!(m==='home'&&(vlist||hits));
+  const tab={home:'tm',res:'tm',town:'tm',lay:'tm',src:'tm',veh:'bv',vm:'bv',guide:'bg',gd:'bg',prog:'bp',set:'bp'}[m]||'tm';for(const b of $('tabs').children)b.id===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+  // one step in the browser's history, so the phone's back button closes a page instead of leaving
+  if(m!=='home'&&!deep){deep=true;try{history.pushState({d:1},'')}catch{}}addr(o.hash||'');
+  snap(o.at||(same&&!small?at:m==='home'?'peek':LIST.has(m)?'full':'half'))}
+let here='',lay=null; // the hash of this page, and the game or share picture that is open over it
+const addr=h=>{here=h;try{history.replaceState(history.state,'',h?'#'+h:location.pathname+location.search)}catch{}};
+function hide(a){home(a)}
+function closeIt(){pick=null;
+  if(mode==='trip'||(mode==='ask'||mode==='wait')&&dest||mode==='pick'){const d=dest;trip=null;dest=null;dirty=true;if(d)return open(d,true)}
+  sel=null;dirty=true;if(mode==='pin'&&back)return back();if((det()&&mode!=='gd'||mode==='town')&&$('q').value)return results();if(mode==='vm'&&ret)return ret();
+  if(mode==='gd')return guides();if(mode==='set')return progress();clear();hide()}
+$('cls').onclick=closeIt;
+addEventListener('popstate',()=>{if(lay&&!location.hash){shutLay();if(mode==='home')deep=false;else try{history.pushState({d:1},'');addr(here)}catch{}return}
+  if(!deep||location.hash)return; // with a hash it is a link, handled below
+  deep=false;if(!$('rv').hidden)$('rx').onclick();if(mode!=='home'){clear();sel=null;dest=null;hide()}});
+function shutLay(){const m=lay;lay=null;m?.close()}
+/* the page name slides in once the picture has scrolled away */
+function sticky(){const t=body.scrollTop,s=body.querySelector('.stage,.shot');sheet.classList.toggle('bar',det()&&!!s&&t>s.offsetHeight-66);pop.style.transform=t?`translateY(${-t}px)`:'';pop.style.visibility=t>pop.offsetHeight?'hidden':''}
+body.addEventListener('scroll',()=>{sticky();if(mode==='veh'&&vn<vtot&&body.scrollTop+body.clientHeight>body.scrollHeight-900)moreCars()},{passive:true});
+/* the big name fills the width */
+function fitName(){for(const b of body.querySelectorAll('.nm .b')){b.style.fontSize='100px';const big=wide()?112:Math.min(178,H*.22),max=at==='full'||wide()?big:88;b.style.fontSize=Math.min(max,100*b.parentNode.clientWidth/b.offsetWidth)+'px'}}
+document.fonts?.ready.then(()=>fitName());
+/* dragging */
+let dg=null,ate=0;
+const dStart=y=>{dg={y0:y,s:Y,t:performance.now(),ly:y,v:0,m:0}};
+const dMove=y=>{if(!dg)return;const n=performance.now();dg.v=dg.v*.5+(y-dg.ly)/Math.max(1,n-dg.t)*.5;dg.t=n;dg.ly=y;dg.m=Math.max(dg.m,Math.abs(y-dg.y0));if(dg.m<6)return;let v=dg.s+y-dg.y0;const{full,peek}=stop;if(v<full)v=full-(full-v)*.2;if(v>peek)v=peek+(v-peek)*.25;Y=v;sheet.classList.remove('mv');sheet.style.transform=`translateY(${v}px)`};
+const dEnd=()=>{if(!dg)return false;const{m,v}=dg;dg=null;if(m<6)return false;const aim=Y+v*190;snap(['full','half','peek'].sort((a,b)=>Math.abs(stop[a]-aim)-Math.abs(stop[b]-aim))[0]);ate=performance.now();return true};
+{const g=$('grab');g.addEventListener('pointerdown',e=>{if(wide())return;g.setPointerCapture(e.pointerId);dStart(e.clientY)});g.addEventListener('pointermove',e=>dMove(e.clientY));g.addEventListener('pointerup',dEnd);g.addEventListener('pointercancel',dEnd);
+g.onclick=()=>{if(performance.now()-ate<90)return;dg=null;snap(at==='full'?(det()||mode==='home'?(mode==='home'?'peek':'half'):'half'):'full')};
+const el=$('in');let tx=0,ty=0,own=0;
+el.addEventListener('touchstart',e=>{if(e.target===g)return own=-1;ty=e.touches[0].clientY;tx=e.touches[0].clientX;own=wide()||e.touches.length>1||e.target.closest('.snap,input[type=range]')?-1:0},{passive:true});
+el.addEventListener('touchmove',e=>{if(own<0)return;const y=e.touches[0].clientY,x=e.touches[0].clientX;
+  if(!own){const dy=y-ty,dx=x-tx;if(Math.hypot(dx,dy)<6)return;if(Math.abs(dx)>Math.abs(dy)||at==='full'&&body.contains(e.target)&&!(body.scrollTop<=0&&dy>0)){own=-1;return}own=1;dStart(ty)}
+  if(e.cancelable)e.preventDefault();dMove(y)},{passive:false});
+const tEnd=()=>{if(own>0)dEnd();own=0};el.addEventListener('touchend',tEnd);el.addEventListener('touchcancel',tEnd);
+el.addEventListener('wheel',e=>{if(!wide()&&at!=='full'&&e.deltaY>0)snap('full')},{passive:true});
+// keyboard: whatever gets the focus must be in view
+body.addEventListener('focusin',e=>{if(!wide()&&at!=='full'&&e.target.matches(':focus-visible')&&e.target.getBoundingClientRect().bottom>H-70)snap('full')})}
+let toastT;function toast(t,b,f){$('toast')?.remove();const e=document.createElement('div');e.id='toast';e.setAttribute('role','status');e.innerHTML=`<span>${esc(t)}</span>${b?`<button>${esc(b)}</button>`:''}`;if(b)e.lastChild.onclick=()=>{e.remove();f()};document.body.append(e);clearTimeout(toastT);toastT=setTimeout(()=>e.remove(),b?7000:2800)}
+/* links people send each other */
+const link=h=>location.origin+location.pathname+'#'+h,slug=m=>m.nn.replace(/ /g,'-');
+let first=location.hash; // the link this page was opened with
+function byHash(){const lh=first||location.hash;let h='';try{h=decodeURIComponent(lh.slice(1))}catch{}first='';const i=h.indexOf('/'),k=i<0?h:h.slice(0,i),v=i<0?undefined:h.slice(i+1);if(!k)return false;
+  const p=k==='car'?M.find(m=>slug(m)===v):k==='pin'?[...P,...VP].find(p=>p.key===v):k==='place'?MK.find(p=>p.key===v):null;
+  if(p){clear();open(p,true);return true}if(k==='secret'&&GUIDE[+v]){guide(+v);return true}
+  if(/^(play|dare|film)$/.test(k)){if(!MK.length)return false;home();layer(k,k==='film'?(v?{car:v.split('/')[0]}:undefined):lh.slice(1).split('/').slice(1).join('/')||undefined);return true}return false}
+addEventListener('hashchange',()=>{if(!META||!location.hash)return;deep=true;shutLay();try{history.replaceState({d:1},'')}catch{}byHash()});
+/* the game and the share pictures are separate files, loaded when somebody opens them */
+let API;function api(){return API??={
+  marks:MK.map((m,i)=>({i,n:m.n,x:m.x,y:m.y,f:m.ph})),
+  cars:M.map(m=>({n:m.n,slug:slug(m),cn:m.cn,cut:CUT.cuts[m.n]||null,photo:PH.models[m.n]?.[0]||null,spd:m.spd,acc:m.acc,han:m.han,tr:m.tr,reg:m.reg,st:m.st,x:m.pts[0]?.x,y:m.pts[0]?.y,spots:m.pts.length})),
+  towns:META.towns,lights:()=>[...P,...VP].filter(p=>found.has(p.key)).map(p=>[p.x,p.y]),
+  prog(){const s=setsDone();return{got:s.reduce((a,c)=>a+c[2],0),all:s.reduce((a,c)=>a+c[3],0),full:s.filter(c=>c[2]===c[3]).length,sets:s.map(c=>({n:c[0][1],a:c[2],b:c[3]}))}},
+  dark,toast,esc,where:(x,y)=>where({x,y}),dist,link,store:(k,v)=>v===undefined?ls('lf-'+k):ls('lf-'+k,v),
+  goto(k,id){const p=k==='mark'?MK[id]:M.find(m=>slug(m)===id);if(p){clear();open(p,true)}},open:(w,a)=>layer(w,a),close(){lay=null;if(mode==='prog')progress();if(mode==='home')home(at)}}}
+async function layer(w,a){if(!META)return;const f=/^(play|dare|daresend)$/.test(w)?'play':'share';try{const m=await import(`./${f}.js`);if(!deep){deep=true;history.pushState({d:1},'')}lay=m;await m.open(w,a,api())}catch(e){console.warn('Layer:',e);toast('That did not load. Check your connection.','Try again',()=>layer(w,a))}}
+/* ---------- photos and cut-outs ---------- */
 let PH={pins:{},models:{},spots:{},marks:[]};
 /* [file, caption] for anything on the map. near: also accept a picture of the building next to it */
 function photo(p,near){
-  if(!p)return null;
+  if(!p)return null;if(p.ph)return[p.ph,''];
   if(p.mod||p.m){const n=p.n,s=p.m&&PH.spots[p.key];if(s)return[s[0],p.m.st?'':'Seen at this spot'];const m=PH.models[n];return m?[m[0],m[1]===1?'The regular version':m[1]===2?'This model, customised':p.m?'What it looks like':'']:null}
   if(p.g==='town'){let b=null,d=Math.min(p.r,900);for(const m of PH.marks){const q=Math.hypot(m[0]-p.x,m[1]-p.y);if(q<d){d=q;b=m}}return b?[b[3],b[2]]:null}
   const q=PH.pins[p.key];return q&&q[0]&&(!q[2]||near)?[q[0],q[2]?'Next to it: '+q[2]:'']:null}
 const tip=p=>(p.m?PH.spots[p.key]:PH.pins[p.key])?.[1]||'';
-function hero(p){const f=photo(p,true);return f?`<button class="hero" data-ph="${esc(f[0])}" data-pt="${esc(p.n+(f[1]?'. '+f[1]:''))}" aria-label="Enlarge the photo of ${esc(p.n)}"><img src="p/${esc(f[0])}" alt="${esc(p.n)}">${f[1]?`<span class="cap">${esc(f[1])}</span>`:''}</button>`:''}
-function lead(p){const d=p.mod?vicon(p):p.m?vicon(p.m):icon(p.g),f=photo(p);return f?`<span class="th"><img src="p/${esc(f[0])}" alt="" loading="lazy" decoding="async">${d}</span>`:d}
-/* a photo that does not load leaves the plain icon behind */
-document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;const h=i.closest('.hero'),t=i.closest('.th');if(h){h.remove();lift()}else if(t)t.replaceWith(t.querySelector('.dot'))},true);
+const model=p=>p?.m||(p?.mod?p:null),cutOf=m=>m&&CUT.cuts[m.n];
+const HUE={Supercars:338,'Sports cars':18,'Muscle cars':28,Boats:196,Planes:206,Helicopters:210,Motorbikes:352,'Off-road':88,Pickups:44},hue=m=>{const c=cutOf(m);return c&&c[4]>.06?c[3]*2:HUE[m.cn]??226};
+/* a small picture of the place, to enlarge */
+function hero(p){const f=photo(p,true);return f?`<button class="sml hero" data-ph="${esc(f[0])}" data-pt="${esc(p.n+(f[1]?'. '+f[1]:''))}" aria-label="Enlarge the photo of ${esc(p.n)}"><img src="p/${esc(f[0])}" alt="" loading="lazy">${f[1]?`<span class="cap">${esc(f[1])}</span>`:''}</button>`:''}
+/* the picture at the left of a row */
+function lead(p){const m=model(p),c=cutOf(m),f=photo(p),i=m?ic(LOOK[m.ic][1]):ic(LOOK[p.g][1]);return`<span class="im${c||m||f?'':' c0'}" style="--h:${m?hue(m):230};--c:${m?TR[m.tr][1]:LOOK[p.g][0]}">${c?'':i}${c?`<img class="c" src="car/${esc(c[0])}.webp" alt="" loading="lazy" decoding="async">`:f?`<img src="p/${esc(f[0])}" alt="" loading="lazy" decoding="async">`:''}</span>`}
+/* a photo that does not load leaves the plain colour or icon behind */
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||i.closest('#big'))return;const h=i.closest('.sml');h?h.remove():i.remove()},true);
 document.addEventListener('click',e=>{const h=e.target.closest('[data-ph]');if(h){const b=$('big');b.querySelector('img').src='p/'+h.dataset.ph;b.querySelector('p').textContent=h.dataset.pt;b.showModal()}});
 $('big').onclick=()=>$('big').close();
-const rowOf=(p,x='')=>p.mod?vrow(p):`<button class="row${found.has(p.key)?' done':''}" data-i="${p.i}">${lead(p)}<span><b>${esc(p.n)}</b><small>${esc(x||p.cn+(p.a?' · '+p.a:''))}</small></span></button>`;
-$('body').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r){const k=r.dataset.i,z=+k.slice(1),p=k[0]==='t'?T[z]:k[0]==='m'?M[z]:k[0]==='v'?VP[z]:P[+k];open(p,true)}const q=e.target.closest('[data-gi]');if(q)guide(+q.dataset.gi);const c=e.target.closest('[data-set]');if(c)setView(+c.dataset.set)});
+const rowOf=(p,x='')=>p.mod?vrow(p):`<button class="row${found.has(p.key)?' done':''}" data-i="${p.i}">${lead(p)}<span><b>${esc(p.n)}</b><small>${esc(x||p.cn+(p.a?' · '+p.a:''))}</small></span>${ic('go')}</button>`;
+body.addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r){const k=r.dataset.i,z=+k.slice(1),p=k[0]==='t'?T[z]:k[0]==='m'?M[z]:k[0]==='v'?VP[z]:k[0]==='k'?MK[z]:P[+k];open(p,true)}const q=e.target.closest('[data-gi]');if(q)guide(+q.dataset.gi);const c=e.target.closest('[data-set]');if(c)setView(+c.dataset.set);const o=e.target.closest('[data-open]');if(o)layer(o.dataset.open)});
+/* picture tile: cut-out on its own colour, else a photo, else big type */
+const short=m=>{const w=m.n.split(' ');return w[w.length-1].length<4&&w.length>1?w.slice(-2).join(' '):w[w.length-1]};
+const slant=c=>`<i class="sl" style="--c:${c}"></i>`;
+function vt(m,tag){const c=cutOf(m),f=c?null:photo(m);return`<button class="vt${tag?' lead':''}${f?' im':''}" style="--h:${hue(m)}" data-i="${m.i}">${c?`<span class="bn"></span><img class="c" src="car/${esc(c[0])}.webp" alt="" loading="lazy" decoding="async"><span class="gd"></span>`:`<span class="bn"></span>${f?`<img class="ph" src="p/${esc(f[0])}" alt="" loading="lazy" decoding="async">`:`<span class="big" aria-hidden="true">${esc(short(m))}</span>`}<span class="gd"></span>`}${m.spd!=null?`<span class="sp num">${m.spd.toFixed(1)}<small>speed</small></span>`:''}${m.pts.some(p=>found.has(p.key))?`<span class="ok">${ic('tick')}</span>`:''}${tag?`<span class="tp">${esc(tag)}</span>`:''}<span class="n">${esc(m.n)}<small>${slant(TR[m.tr][1])}${m.tr==='N'?'No tracker':m.tr==='?'?'Tracker not known':m.tr==='V'?'Tracker varies':TR[m.tr][0]+(m.tr==='M'?'':' tracker')}</small></span></button>`}
+/* the same for a card or a place */
+const pt=p=>{const f=photo(p);return`<button class="vt${f?' im':''}" style="--h:${p.g==='cards'?340:260}" data-i="${p.i}"><span class="bn"></span>${f?`<img class="ph" src="p/${esc(f[0])}" alt="" loading="lazy" decoding="async">`:''}<span class="gd"></span>${found.has(p.key)?`<span class="ok">${ic('tick')}</span>`:''}<span class="n">${esc(p.n.split(' - ')[0])}</span></button>`};
+/* big picture at the top of a page */
+const near1=p=>MK.reduce((b,m)=>{const d=Math.hypot(m.x-p.x,m.y-p.y);return d<b[1]?[m,d]:b},[null,1e9])[0];
+const parts=n=>{const w=n.split(' ');if(w.length===1)return['',n];let t=w.pop();if(t.length<4&&w.length)t=w.pop()+' '+t;return[w.join(' '),t]};
+const bigName=n=>{const[a,z]=parts(n);return`<div class="nm" aria-hidden="true">${a?`<span class="a">${esc(a)}</span>`:''}<span class="b">${esc(z)}</span></div>`};
+function top(p,kick,name=p.n){const m=model(p)||(p.g&&!p.ph?carOf(p):null),c=cutOf(m),q=c&&near1(p.mod?p.pts[0]||p:p);
+  if(c)return`<div class="stage">${q?`<img class="bd" src="p/${esc(q.ph)}" alt="">`:''}<div class="gr"></div><div class="gs"></div><div class="fl"></div>${bigName(m.n)}</div>`;
+  const f=photo(p,true),l=name.length;
+  if(f)return`<button class="shot hero" data-ph="${esc(f[0])}" data-pt="${esc(p.n+(f[1]?'. '+f[1]:''))}" aria-label="Enlarge the photo of ${esc(p.n)}"><img src="p/${esc(f[0])}" alt=""><span class="cap" aria-hidden="true"><span class="kick">${esc(f[1]||kick)}</span><span class="h${l>26?' s':l>11?' m':''}">${esc(name)}</span></span></button>`;
+  return`<div class="stage plain" style="--h:${m?hue(m):({cards:338,hidden:256,collect:172,loot:28,cars:4,stunt:18,fun:134,shop:208,food:312})[p.g]??222}"><div class="gr"></div>${bigName(name)}</div>`}
+const popOf=p=>{const m=model(p)||(p.g&&!p.ph?carOf(p):null),c=cutOf(m);return(c?`<img class="${/Planes|Heli/.test(m.cn)?'fly':''}" src="car/${esc(c[0])}.webp" alt="" width="${c[1]}" height="${c[2]}">`:'')+(p.key&&found.has(p.key)?'<span class="stamp">Found</span>':'')};
+/* the four buttons at the bottom of a page */
+const acts=(go,key,share='Share')=>`<button class="ic" id="ax" aria-label="Close this page">${ic('x')}<span>Close</span></button><button class="btn" id="rte">${go}</button>${key?`<button class="ic" id="fnd" aria-pressed="false">${ic('tick')}<span></span></button>`:''}<button class="ic" id="shr">${ic('share')}<span>${share}</span></button>`;
+/* what: what the share button makes a picture of */
+function wire(p,what,go){const b=$('fnd');if(b){const L=()=>{const f=found.has(p.key);b.lastElementChild.textContent=f?'Found':'Found it?';b.setAttribute('aria-pressed',f)};L();
+    b.onclick=()=>{const v=!found.has(p.key);mark(p.key,v);L();pop.querySelector('.stamp')?.remove();if(!v)return;pop.insertAdjacentHTML('beforeend','<span class="stamp">Found</span>');
+      const n=p.m?null:P.filter(q=>q.c===p.c&&!found.has(q.key)&&q.n!==p.n).map(q=>[q,Math.hypot(q.x-p.x,q.y-p.y)]).sort((a,b)=>a[1]-b[1])[0];
+      if(n)toast(`Next ${p.g==='cards'?'card':'one'}: ${dist(n[1])} ${dir(n[0].x-p.x,n[0].y-p.y)}`,'Go',()=>open(n[0],true));else toast('Added to your finds')}}
+  $('rte').onclick=go||(()=>wayTo(p));$('shr').onclick=()=>layer('card',what)}
+const moreRows=(p,yt)=>`<h3>More</h3><button class="row ic0" id="go">${ic('big')}<span><b>Zoom in on the map</b></span>${ic('go')}</button><a class="row ic0" href="https://www.youtube.com/results?search_query=${encodeURIComponent('GTA 6 '+yt+' location')}" target="_blank" rel="noopener">${ic('vid')}<span><b>Find a video</b></span>${ic('go')}</a>`;
+/* sealed: blacked out until somebody presses it */
+const seal=(t,l,c='tip',b='Press to read')=>`<button class="seal ${c}" aria-expanded="false" data-seal>${t?`<span class="t">${t}</span>`:''}${l.map(x=>`<span class="tx"><span aria-hidden="true">${esc(x)}</span></span>`).join('')}${b?`<span class="cta">${ic('lock')}${b}</span>`:'<span class="sr">Hidden step. Press to read it.</span>'}</button>`;
+body.addEventListener('click',e=>{const b=e.target.closest('[data-seal]');if(!b||b.classList.contains('on'))return;b.classList.add('on');b.setAttribute('aria-expanded','true');b.querySelectorAll('.tx span').forEach(x=>x.removeAttribute('aria-hidden'));b.querySelector('.sr')?.remove()});
+/* ---------- the first screen ---------- */
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+function chips(){const c=$('chips');if(!c)return;c.innerHTML=['cards','hidden','collect','loot'].map(g=>{const l=META.cats.map((c,i)=>i).filter(i=>META.cats[i][2]===g),k=l.some(i=>on.has(i));return`<button class="chip" data-g="${g}" aria-pressed="${k}" style="--c:${LOOK[g][0]}">${ic(LOOK[g][1])}${{cards:'Cards',hidden:'Secrets',collect:'Treasure',loot:'Safes'}[g]}</button>`}).join('')+`<button class="chip" id="lay" style="--c:#4d5a78" aria-label="Choose what the map shows">${ic('layers')}More</button>`;$('lay').onclick=()=>{clear();sel=null;layers()}}
+function home(a){ret=null;const pick1=CUT.best.map(n=>M.find(m=>m.n===n)).filter(Boolean),ride=pick1.length?pick1[today()%pick1.length]:null,easy=M.filter(m=>CARS.includes(m.cn)&&m.tr==='N'&&m.spd>=7&&(cutOf(m)||photo(m))).sort((a,b)=>!!cutOf(b)-!!cutOf(a)||b.spd-a.spd).slice(0,10),five=MK.length?MK[today()*7%MK.length]:null;
+  show('home','GTA 6 Locator','',META?`<div id="chips" role="group" aria-label="Show on the map"></div>
+  <button class="wide pl" data-open="play">${five?`<img src="p/${esc(five.ph)}" alt="">`:''}<span class="tx"><b>Where in Leonida?</b><span>Five photos a day. Find them on the map.</span></span><span class="ct">Play</span></button>
+  <button class="row ic0" id="wh">${ic('cam')}<span><b>Where am I?</b><small>Take a photo of your game map</small></span>${ic('go')}</button>
+  ${ride?`<h3>Ride of the day</h3><div class="grid">${vt(ride,'Changes every day')}</div>`:''}
+  ${easy.length?`<div class="hh"><h3>Fast, with no tracker</h3><button class="lk" id="ea">All ${ic('go')}</button></div><div class="strip">${easy.map(m=>vt(m)).join('')}</div>`:''}
+  <div class="hh"><h3>Secrets</h3><button class="lk" id="as">All ${ic('go')}</button></div><div class="strip">${[0,1,2,3,4,5].map(k=>(today()+k*3)%GUIDE.length).map(i=>`<button class="vt im" data-gi="${i}"><img class="ph" src="p/${esc(gphoto(GUIDE[i]))}" alt="" loading="lazy"><span class="gd"></span><span class="n">${esc(GUIDE[i].t)}</span></button>`).join('')}</div>
+  <button class="row ic0" data-open="film" style="margin-top:28px">${ic('film')}<span><b>Star in your own film</b><small>A poster with your name and a car</small></span>${ic('go')}</button>`:'<p class="dimt" style="padding:18px 0">Loading the map</p>',false,{at:a||'peek'});
+  chips();if($('wh'))$('wh').onclick=()=>$('bw').onclick();if($('ea'))$('ea').onclick=()=>{VF=Object.assign(VF0(),{ty:CARS,tr:['N'],sort:'spd'});vehs()};if($('as'))$('as').onclick=guides}
 const dir=(dx,dy)=>['east','north-east','north','north-west','west','south-west','south','south-east'][Math.round(Math.atan2(dy,dx)/(Math.PI/4)+8)%8];
 const dist=m=>m<950?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
 function where(p){let b=null,bd=1e9;for(const t of T){if(t.county)continue;const d=Math.hypot(t.x-p.x,t.y-p.y);if(d<bd){bd=d;b=t}}return b?(bd<120?'In the middle of '+b.n:dist(bd)+' '+dir(p.x-b.x,p.y-b.y)+' of central '+b.n):''}
@@ -301,14 +354,14 @@ const tips=p=>{const own=[SPOIL(p)&&!p.m&&!p.mod?p.note:'',p.mod?'':tip(p)].filt
   else if(k==='safes'?!/code/i.test(own+p.note):k)l.push(...(TIPS.types[k]||[]));
   if(p.g==='cards'&&k.startsWith('cards')&&!l.length)l.push(...(TIPS.types.cards||[]));
   const u=l.filter((t,i,a)=>a.findIndex(u=>norm(u).includes(norm(t)))===i);
-  return u.length?`<details class="tip"><summary>Show the tip</summary>${u.map(t=>`<p>${esc(t)}</p>`).join('')}</details>`:''};
-const finder=p=>{return`${tips(p)}<h3>How to find it</h3><p style="margin:4px 0 0">${esc(where(p))}</p><div class="maps"><figure><canvas id="m1" role="img" aria-label="Where it is on the whole map"></canvas><figcaption>Whole map, as it looks locked</figcaption></figure><figure><canvas id="m2" role="img" aria-label="The area around it on the game map"></canvas><figcaption>Same place, unlocked. ${look==='g'?'':'<button class="lk" id="lk">Use this look for the big map</button>'}</figcaption></figure></div><h3>If that part is still locked</h3><ul id="hl"><li>${esc(spotOn(p))} of the full map.</li></ul>`};
+  return u.length?seal(p.m||p.mod?'How to take it':p.g==='cards'?'Where exactly?':'How to get it',u):''};
+const finder=p=>{return`${tips(p)}<h3>How to find it</h3><p>${esc(where(p))}.</p><div class="maps"><figure><canvas id="m1" role="img" aria-label="Where it is on the whole map"></canvas><figcaption>Whole map, as it looks locked</figcaption></figure><figure><canvas id="m2" role="img" aria-label="The area around it on the game map"></canvas><figcaption>Same place, unlocked. </figcaption></figure></div><h3>If that part is still locked</h3><ul id="hl"><li>${esc(spotOn(p))} of the full map.</li></ul>`};
 const pic=src=>new Promise((a,b)=>{const i=new Image();i.onload=()=>a(i);i.onerror=b;i.src=src});
 let ways=null;
 function sized(c){const k=Math.min(2.5,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;c.width=w*k;c.height=h*k;const g=c.getContext('2d');g.scale(k,k);return[g,w,h]}
-const dotAt=(g,x,y,r)=>{g.beginPath();g.arc(x,y,r+3,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#d4124f';g.fill()};
+const dotAt=(g,x,y,r)=>{diamond(g,x,y,r+5,'#fff');diamond(g,x,y,r+1.5,'#d4124f')};
 async function hints(p){
-  $('rte').onclick=()=>wayTo(p);const lk=$('lk');if(lk)lk.onclick=()=>{setLook('g');lk.remove()};
+  
   const here=()=>sel===p&&$('m1');
   ask({facts:[p.x,p.y]}).then(f=>{if(!here())return;const o=[],h=f.highway,c=f.coast;
     if(h&&h.d<2500)o.push(h.d<45?`Right by ${h.name?'highway '+h.name:'a highway'}. Highways stay visible as white lines on a locked map.`:`${dist(h.d)} ${dir(h.dx,h.dy)} of ${h.name?'highway '+h.name:'the nearest highway'}. Highways stay visible as white lines on a locked map.`);
@@ -316,7 +369,7 @@ async function hints(p){
     if(f.road&&f.road.d>60)o.push(`Not on a road: the closest one is ${dist(f.road.d)} away.`);
     $('hl').insertAdjacentHTML('beforeend',o.map(t=>`<li>${esc(t)}</li>`).join(''));
     const m=PH.marks.map(m=>[m,Math.hypot(m[0]-p.x,m[1]-p.y)]).filter(q=>q[1]>25&&q[1]<1500&&q[0][2]!==p.n).sort((a,b)=>a[1]-b[1])[0];
-    if(m)$('hl').insertAdjacentHTML('afterend',`<button class="row" data-ph="${esc(m[0][3])}" data-pt="${esc(m[0][2])}"><span class="th"><img src="p/${esc(m[0][3])}" alt="" loading="lazy"></span><span><b>${esc(m[0][2])}</b><small>Find this building. The spot is ${dist(m[1])} ${dir(p.x-m[0][0],p.y-m[0][1])} of it.</small></span></button>`);lift()}).catch(e=>console.warn('Hints:',e));
+    if(m)$('hl').insertAdjacentHTML('afterend',`<button class="row" data-ph="${esc(m[0][3])}" data-pt="${esc(m[0][2])}"><span class="im"><img src="p/${esc(m[0][3])}" alt="" loading="lazy"></span><span><b>${esc(m[0][2])}</b><small>Find this building. The spot is ${dist(m[1])} ${dir(p.x-m[0][0],p.y-m[0][1])} of it.</small></span>${ic('big')}</button>`);lift()}).catch(e=>console.warn('Hints:',e));
   try{const[im,w]=await Promise.all([pic('g/1_0_0.webp'),ways??=ask({ways:1}).then(d=>d.ways).catch(()=>{ways=null;return[]})]);if(!here())return;
     let[g,cw,ch]=sized($('m1'));const k=Math.min(cw/12600,ch/17400),X=x=>cw/2+(x+3650)*k,Y=y=>ch/2-(y-1000)*k;
     g.fillStyle='#17455c';g.fillRect(0,0,cw,ch);g.drawImage(im,X(WX),Y(WY),WW*k,WH*k);g.fillStyle='#04101fb8';g.fillRect(0,0,cw,ch);
@@ -330,20 +383,19 @@ function open(p,move){
   sel=p;trip=null;dest=null;pick=null;$('q').blur();
   if(p.g==='town')return town(p,move);if(p.mod)return vmodel(p);if(p.m)return vspot(p,move);
   const near=P.filter(q=>q!==p&&q.g!=='build'&&Math.abs(q.x-p.x)<260&&Math.abs(q.y-p.y)<260).map(q=>[q,Math.hypot(q.x-p.x,q.y-p.y)]).sort((a,b)=>a[1]-b[1]).slice(0,8);
-  const yt='https://www.youtube.com/results?search_query='+encodeURIComponent('GTA 6 '+p.n+' '+(p.g==='cards'?'card ':'')+p.a.split(',')[0]+' location');
-  const car=carOf(p);
-  show('pin',p.n,p.cn+(p.a?' · '+p.a:''),`${hero(p)}${car?specs(car):''}${p.note&&!SPOIL(p)?`<p class="note">${esc(p.note)}</p>`:''}<div class="act"><button class="btn" id="rte">Route on my map photo</button>${p.g==='build'?'':`<button class="btn two" id="fnd"></button>`}<button class="btn two" id="go">Zoom in</button><a class="btn two" href="${esc(yt)}" target="_blank" rel="noopener">Find a video</a></div>${finder(p)}${car?allSpots(car):''}${p.gi!==undefined?`<button class="row" data-gi="${p.gi}">${icon('hidden')}<span><b>How to do it: ${esc(GUIDE[p.gi].t)}</b><small>Step by step, with spoilers</small></span></button>`:''}${near.length?'<h3>Close by</h3>'+near.map(([q,d])=>rowOf(q,q.cn+' · '+dist(d)+' '+dir(q.x-p.x,q.y-p.y))).join(''):''}`,true);
-  const fb=$('fnd');if(fb){const L=()=>{const f=found.has(p.key);fb.textContent=f?'Found. Undo':'Mark as found';};L();fb.onclick=()=>{mark(p.key,!found.has(p.key));L()}}
-  hints(p);$('go').onclick=()=>fly(p.x,p.y,Math.max(2.2,cam.s*1.6));
-  if(move)fly(p.x,p.y,Math.max(1.1,Math.min(cam.s,3)));else{const X=sx(p.x),Y=sy(p.y),sh=$('sheet').offsetHeight;if(!wide()&&Y>H-sh-20||Y<150||wide()&&X<430)fly(p.x,p.y,cam.s)}
+  const car=carOf(p),set=p.g==='cards'?P.filter(q=>q.c===p.c&&q!==p&&q.n!==p.n):[],mates=[...new Map(set.map(q=>[q.n,q])).values()].sort((a,b)=>found.has(a.key)-found.has(b.key)||!!photo(b)-!!photo(a)).slice(0,14);
+  show('pin',p.n,p.cn+(p.a?' · '+p.a:''),`${top(p,p.cn)}${car?specs(car):''}<p class="lead"><b>${esc(p.cn)}</b>${p.a?', '+esc(p.a):''}</p>${p.note&&!SPOIL(p)?`<p class="note">${esc(p.note)}</p>`:''}${finder(p)}${p.gi!==undefined?`<h3>The secret behind it</h3><button class="row" data-gi="${p.gi}">${lead(p)}<span><b>${esc(GUIDE[p.gi].t)}</b><small>Step by step</small></span>${ic('go')}</button>`:''}${car?allSpots(car):''}${mates.length?`<div class="hh"><h3>More of this set</h3><button class="lk" data-set="${p.c}">All ${ic('go')}</button></div><div class="strip t">${mates.map(pt).join('')}</div>`:''}${moreRows(p,p.n+' '+(p.g==='cards'?'card ':'')+p.a.split(',')[0])}${p.ph?`<button class="row ic0" id="da">${ic('play')}<span><b>Dare a friend</b><small>They see the photo. Can they find it?</small></span>${ic('go')}</button>`:''}${near.length?'<h3>Close by</h3>'+near.map(([q,d])=>rowOf(q,q.cn+' · '+dist(d)+' '+dir(q.x-p.x,q.y-p.y))).join(''):''}`,false,{pop:popOf(p),act:acts('Take me there',p.g!=='build'),hash:p.ph?'place/'+p.key:'pin/'+p.key});
+  wire(p,car?{car:slug(car)}:{place:{n:p.n,kind:p.cn,f:photo(p,true)?.[0]||null,x:p.x,y:p.y},hash:(p.ph?'place/':'pin/')+p.key});hints(p);$('go').onclick=()=>{snap('peek');fly(p.x,p.y,Math.max(2.2,cam.s*1.6))};if($('da'))$('da').onclick=()=>layer('daresend',MK.indexOf(p));
+  if(move)fly(p.x,p.y,Math.max(.7,Math.min(cam.s,3)));else nudge(p);
   dirty=true;
 }
+function nudge(p){const X=sx(p.x),Y=sy(p.y);if(!wide()&&Y>H-cover()-50||Y<130||X<(wide()?600:40)||X>W-40)fly(p.x,p.y,cam.s)}
 function town(t,move){
   const R=t.r,inn=P.filter(p=>p.g!=='build'&&Math.hypot(p.x-t.x,p.y-t.y)<R),by=g=>inn.filter(p=>p.g===g);
   const part=(g,h)=>{const l=by(g);return l.length?`<h3>${h} (${l.length})</h3>`+l.map(p=>rowOf(p,p.cn)).join(''):''};
   const c=by('cards').length,s=by('hidden').length;
   show('town',t.n,c||s?`${c} card${c===1?'':'s'} and ${s} secret${s===1?'':'s'} around here`:'Nothing hidden is listed right here',hero(t)+part('cards','Cards')+part('hidden','Secrets')+part('collect','Other collectibles')||'<p>Zoom out to see what is nearby.</p>');
-  if(move)fly(t.x,t.y,Math.min(.9,(wide()?560:330)/R/1.6));dirty=true;
+  if(move)fly(t.x,t.y,Math.min(.9,(wide()?560:330)/R/1.6));addr('');dirty=true;
 }
 
 /* ---------- search ---------- */
@@ -355,119 +407,132 @@ function search(q){
   let loose=false;
   const opts=tk.map(w=>{if(VOC.some(v=>v.startsWith(w)))return[w];const m=w.length>6?2:w.length>3?1:0;const near=m?VOC.filter(v=>lev(w,v,m)<=m||v.length>w.length&&lev(w,v.slice(0,w.length),1)<=1):[];if(near.length)loose=true;return near.length?near.slice(0,8):[w]});
   const flat=opts.map(o=>o[0]).join(' ');TOWNQ=T.filter(t=>(' '+flat+' ').includes(' '+t.nn+' ')).map(t=>t.n);
-  const score=(e,need)=>{let s=0,n=0;const h=' '+e.h,nm=' '+e.nn;for(const o of opts){let b=0;for(const w of o){if((nm+' ').includes(' '+w+' '))b=Math.max(b,8);else if(nm.includes(' '+w))b=Math.max(b,6);else if(h.includes(' '+w))b=Math.max(b,3)}if(b){n++;s+=b}}if(n<need&&!(e.g==='town'&&TOWNQ.includes(e.n)))return 0;if(e.nn===raw)s+=20;if(e.g==='town')s+=e.nn===opts.map(o=>o[0]).join(' ')?30:n===tk.length?6:-2;if(e.g==='build')s-=1.5;if(e.mod)s+=2;if(e.g==='cards'||e.g==='hidden')s+=1.5;if(e.g!=='town'&&TOWNQ.some(t=>e.a.includes(t)||e.note&&e.note.includes(t)))s+=7;if(e.nn.startsWith(raw))s+=5;return Math.max(.1,s)};
-  const run=need=>[...T,...M,...P].map(e=>[e,score(e,need)]).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]||a[0].n.localeCompare(b[0].n)).map(e=>e[0]);
+  const score=(e,need)=>{let s=0,n=0;const h=' '+e.h,nm=' '+e.nn;for(const o of opts){let b=0;for(const w of o){if((nm+' ').includes(' '+w+' '))b=Math.max(b,8);else if(nm.includes(' '+w))b=Math.max(b,6);else if(h.includes(' '+w))b=Math.max(b,3)}if(b){n++;s+=b}}if(n<need&&!(e.g==='town'&&TOWNQ.includes(e.n)))return 0;if(e.nn===raw)s+=20;if(e.g==='town')s+=e.nn===opts.map(o=>o[0]).join(' ')?30:n===tk.length?6:-2;if(e.g==='build')s-=e.ph?-1:1.5;if(e.mod)s+=2;if(e.g==='cards'||e.g==='hidden')s+=1.5;if(e.g!=='town'&&TOWNQ.some(t=>e.a.includes(t)||e.note&&e.note.includes(t)))s+=7;if(e.nn.startsWith(raw))s+=5;return Math.max(.1,s)};
+  const run=need=>[...T,...M,...P,...MK].map(e=>[e,score(e,need)]).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]||a[0].n.localeCompare(b[0].n)).map(e=>e[0]);
   let l=run(tk.length);if(tk.length>1&&l.every(e=>e.g==='town'&&e.nn!==flat)){loose=true;l=run(tk.length-1);if(!l.length)l=run(1)}
   return{list:l,loose};
 }
 function results(){back=null;route=null;vlist=null;
   const q=$('q').value.trim();$('clr').hidden=!q;sel=null;
-  if(!q){hits=null;hide();return}
+  if(!q){hits=null;home(document.activeElement===$('q')?'full':'peek');return}
   const{list,loose}=search(q);last=list;hits=new Set(list.filter(p=>p.g!=='town'&&!p.mod));dirty=true;
   if(!list.length){show('res','No match for that','Check the spelling, or try just one word from the name.','',true);return}
   const cap=60;
-  show('res',list.length===1?'1 match':list.length+' matches',loose?'No exact match, so these are the closest names':'Tap one to jump to it',(hits.size>1?`<div class="act"><button class="btn" id="allp">See all ${hits.size} on the map</button></div>`:'')+list.slice(0,cap).map(p=>rowOf(p)).join('')+(list.length>cap?`<p class="sub" style="color:var(--dim)">Showing the first ${cap}. Add a town or set name to narrow it.</p>`:''));
+  show('res',list.length===1?'1 match':list.length+' matches',loose?'No exact match, so these are the closest names':'Tap one to jump to it',list.slice(0,cap).map(p=>rowOf(p)).join('')+(list.length>cap?`<p class="sub" style="color:var(--dim)">Showing the first ${cap}. Add a town or set name to narrow it.</p>`:'')+(hits.size>1?`<div class="act" style="margin-top:14px"><button class="btn" id="allp">See all ${hits.size} on the map</button></div>`:''));
   if($('allp'))$('allp').onclick=()=>{const l=[...hits];hide();fit(l)};
 }
 function clear(){back=null;route=null;trip=null;pick=null;vlist=null;$('q').value='';hits=null;$('clr').hidden=true;dirty=true}
 $('q').addEventListener('input',()=>{clearTimeout(tick);tick=setTimeout(results,110)});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(tick);results();if(last.length)open(last[0],true)}else if(e.key==='Escape'){clear();hide()}});
-$('q').addEventListener('focus',()=>{if($('q').value&&mode!=='res')results()});
-$('clr').onclick=()=>{clear();sel=null;hide();$('q').focus()};
+$('q').addEventListener('focus',()=>{if($('q').value&&mode!=='res')results();else if(mode==='home')snap('full')});
+$('clr').onclick=()=>{clear();sel=null;hide('full');$('q').focus()};
 
 /* ---------- layers ---------- */
 const save=()=>{try{localStorage.setItem('lf-on',JSON.stringify([...on].map(i=>META.cats[i][0])))}catch{}};
-function chips(){$('chips').innerHTML=META.groups.map(([g,n])=>{const c=META.cats.map((c,i)=>i).filter(i=>META.cats[i][2]===g),k=c.some(i=>on.has(i));return`<button class="chip" data-g="${g}" aria-pressed="${k}">${icon(g)}${esc(n)}</button>`}).join('')}
-$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;if(hits){clear();sel=null;hide()}const c=META.cats.map((c,i)=>i).filter(i=>META.cats[i][2]===b.dataset.g),k=c.some(i=>on.has(i));c.forEach(i=>k?on.delete(i):on.add(i));b.setAttribute('aria-pressed',!k);save();dirty=true;if(mode==='lay')layers()});
-function layers(){const st=mode==='lay'?$('body').scrollTop:0;
-  show('lay','What to show',on.size+' of '+META.cats.length+' pin types are on',`<h3>Map style</h3><div class="pick"><button data-look="t" aria-pressed="${look==='t'}">Drawn map</button><button data-look="g" aria-pressed="${look==='g'}">Like in the game</button></div>`+META.groups.map(([g,n])=>{const c=META.cats.map((c,i)=>[c,i]).filter(q=>q[0][2]===g),k=c.some(q=>on.has(q[1]));return`<div class="gh">${icon(g)}<h3>${esc(n)}</h3><button data-ga="${g}">${k?'Hide all':'Show all'}</button></div>`+c.map(([q,i])=>`<label class="cat"><input type="checkbox" id="cat-${q[0]}" data-c="${i}" ${on.has(i)?'checked':''}><span>${esc(q[1])}</span><em>${q[3]}</em></label>`).join('')}).join(''));$('body').scrollTop=st}
-$('lay').onclick=()=>{if(mode==='lay')return hide();clear();sel=null;layers()};
-$('body').addEventListener('change',e=>{const c=e.target.dataset.c;if(c===undefined)return;e.target.checked?on.add(+c):on.delete(+c);save();chips();$('sub').textContent=on.size+' of '+META.cats.length+' pin types are on';dirty=true});
-$('body').addEventListener('click',e=>{const l=e.target.closest('[data-look]');if(l){setLook(l.dataset.look);layers();return}const b=e.target.closest('[data-ga]');if(!b)return;const c=META.cats.map((c,i)=>i).filter(i=>META.cats[i][2]===b.dataset.ga),k=c.some(i=>on.has(i));c.forEach(i=>k?on.delete(i):on.add(i));save();chips();layers();dirty=true});
+body.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;if(hits||vlist){clear();sel=null}const c=META.cats.map((c,i)=>i).filter(i=>META.cats[i][2]===b.dataset.g),k=c.some(i=>on.has(i));c.forEach(i=>k?on.delete(i):on.add(i));b.setAttribute('aria-pressed',!k);save();dirty=true});
+function layers(){const st=mode==='lay'?body.scrollTop:0,th=ls('lf-theme')||'';
+  show('lay','What to show',on.size+' of '+META.cats.length+' pin types are on',`<h3>Map style</h3><div class="pick"><button data-look="t" aria-pressed="${look==='t'}">Drawn map</button><button data-look="g" aria-pressed="${look==='g'}">Like in the game</button></div><h3>Colours</h3><div class="pick">${[['','Same as phone'],['light','Day'],['dark','Night']].map(o=>`<button data-th="${o[0]}" aria-pressed="${th===o[0]}">${o[1]}</button>`).join('')}</div>`+META.groups.map(([g,n])=>{const c=META.cats.map((c,i)=>[c,i]).filter(q=>q[0][2]===g),k=c.some(q=>on.has(q[1]));return`<div class="gh">${icon(g)}<h3>${esc(n)}</h3><button data-ga="${g}">${k?'Hide all':'Show all'}</button></div>`+c.map(([q,i])=>`<label class="cat"><input type="checkbox" id="cat-${q[0]}" data-c="${i}" ${on.has(i)?'checked':''}><span>${esc(q[1])}</span><em>${q[3]}</em></label>`).join('')}).join(''));body.scrollTop=st}
+body.addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;const t=b.dataset.th;ls('lf-theme',t);if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;layers();dirty=true});
+body.addEventListener('change',e=>{const c=e.target.dataset.c;if(c===undefined)return;e.target.checked?on.add(+c):on.delete(+c);save();$('sub').textContent=on.size+' of '+META.cats.length+' pin types are on';dirty=true});
+body.addEventListener('click',e=>{const l=e.target.closest('[data-look]');if(l){setLook(l.dataset.look);layers();return}const b=e.target.closest('[data-ga]');if(!b)return;const c=META.cats.map((c,i)=>i).filter(i=>META.cats[i][2]===b.dataset.ga),k=c.some(i=>on.has(i));c.forEach(i=>k?on.delete(i):on.add(i));save();layers();dirty=true});
 $('cred').onclick=()=>{clear();sel=null;show('src','About this map','Unofficial fan project, not affiliated with Rockstar Games or Take-Two',`<p>The base map was drawn by the community, so a few streets and buildings differ from the map in the game. Pin positions use the game's own coordinates.</p><p>Break-in and robbery tips are our own words, checked against alcasthq.com, gta6.house, metaforge.app, magicgameworld.com, gamebrief.net, gtabase.com and conquestcapped.com.</p><p>Base map: GTA VI Map Tiles, the YANIS v18 community map, by <a href="https://map.gtadb.org">GTADB.org and contributors</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: re-cut, compressed, side legend removed.</p><p>Buildings: GTA VI Landmarks Data, map.gtadb.org, CC BY 4.0.</p><p>In-game map look: GTA VI Map Tiles by GTADB.org, CC BY 4.0. Changes: joined, re-cut, compressed.</p><p>Roads, coast, finder's notes and the match between photos and places: <a href="https://github.com/M2AF/Leonida-Map">Open GTA 6 Map</a> (fbritoferreira and contributors), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes: roads joined into a network, notes shortened.</p><p>Photos are pictures of the released game, taken by players and collected by Open GTA 6 Map and GTADB.org. The game and everything shown in it belong to Rockstar Games and Take-Two.</p><p>Collectible positions: <a href="https://jeanropke.github.io/GTAVIMap/">GTAVIMap by jeanropke</a>.</p><p>Stores, notes and sorting: <a href="https://gta6help.com/map/data/">GTA6Help</a>, CC BY 4.0. Changes: regrouped, unnamed buildings left out, area names tidied.</p><p>Secret steps were put together from published guides by <a href="https://sixshore.com/gta-6/guides/easter-eggs/">SixShore</a>, <a href="https://www.strategyguides.app/guides/gta-6/gta-6-easter-eggs-secrets">Strategy Guides</a>, <a href="https://rarethief.com/gta-vi-skyline-gt-r-r33-location-annis-pixel-elegy/">Rare Thief</a> and <a href="https://grandtheft.fyi/gta-6-collectibles-guide/">grandtheft.fyi</a>. Some details are still disputed between guides.</p><p>Vehicle, weapon and loot box positions: GTAVIMap. Speed and other ratings: <a href="https://meowdb.com/gta6/best-cars">MeowDB</a>. Trackers and fees: <a href="https://gtacarclub.app/cars-with-advanced-trackers">GTA Car Club</a>, <a href="https://conquestcapped.com/guides/gta-6/fastest-cars/">ConquestCapped</a> and <a href="https://howtovideogame.com/gta-6-standard-tracker-cars/">How To Video Game</a>.</p>`)};
 
 /* ---------- vehicle finder ---------- */
 const TYPES=['Supercars','Sports cars','Muscle cars','Sedans','Coupes & compacts','SUVs','Pickups','Off-road','Luxury','Electric','Classics','Vans','Motorbikes','Quad bikes','Bicycles & scooters','Boats','Planes','Helicopters','Trucks & buses','Police & military','Work vehicles'];
-const CARS=TYPES.slice(0,12),SORT={spd:'Fastest',acc:'Quickest off the line',han:'Best handling',off:'Best off-road',reg:'Cheapest to register',cnt:'Most spots',az:'A to Z'};
-const VF0=()=>({ty:[],tr:[],kind:'all',min:0,sort:'spd'});let VF=Object.assign(VF0(),ls('lf-veh')||{}),more=true;
-const PRE=[['Fastest cars',{ty:CARS}],['Fastest, no tracker',{ty:CARS,tr:['N']}],['Fastest bikes',{ty:['Motorbikes']}],['Advanced tracker',{tr:['A']}],['Standard tracker',{tr:['S']}],['One-off specials',{kind:'st'}],['Best off-road',{ty:[...CARS,'Motorbikes','Quad bikes'],sort:'off'}],['Boats',{ty:['Boats'],sort:'cnt'}],['Aircraft',{ty:['Planes','Helicopters'],sort:'cnt'}]];
+const CARS=TYPES.slice(0,12),SORT={look:'Showroom',spd:'Fastest',acc:'Quickest off the line',han:'Best handling',off:'Best off-road',reg:'Cheapest to register',cnt:'Most spots',az:'A to Z'};
+const VF0=()=>({ty:[],tr:[],kind:'all',min:0,sort:'look'});let VF=Object.assign(VF0(),ls('lf-veh')||{}),more=false;
+const PRE=[['Fastest cars',{ty:CARS,sort:'spd'}],['Fastest, no tracker',{ty:CARS,tr:['N'],sort:'spd'}],['Fastest bikes',{ty:['Motorbikes'],sort:'spd'}],['Advanced tracker',{tr:['A']}],['Standard tracker',{tr:['S']}],['One-off specials',{kind:'st'}],['Best off-road',{ty:[...CARS,'Motorbikes','Quad bikes'],sort:'off'}],['Boats',{ty:['Boats'],sort:'cnt'}],['Aircraft',{ty:['Planes','Helicopters'],sort:'cnt'}]];
 function vmatch(){const f=VF,l=M.filter(m=>(!f.ty.length||f.ty.includes(m.cn))&&(!f.tr.length||f.tr.includes(m.tr))&&(f.kind==='all'||(f.kind==='st')===m.st)&&(!f.min||(m.spd||0)>=f.min));
-  const k=f.sort;return l.sort((a,b)=>k==='az'?a.n.localeCompare(b.n):k==='cnt'?b.pts.length-a.pts.length:k==='reg'?(a.reg??1e9)-(b.reg??1e9):(b[k]??-1)-(a[k]??-1)||a.n.localeCompare(b.n))}
+  const k=f.sort;return l.sort((a,b)=>k==='look'?!!cutOf(b)-!!cutOf(a)||!!photo(b)-!!photo(a)||(b.spd??-1)-(a.spd??-1):k==='az'?a.n.localeCompare(b.n):k==='cnt'?b.pts.length-a.pts.length:k==='reg'?(a.reg??1e9)-(b.reg??1e9):(b[k]??-1)-(a[k]??-1)||a.n.localeCompare(b.n))}
 const spdT=m=>m.spd==null?'':'speed '+(m.est?'about ':'')+m.spd.toFixed(1);
-function vrow(m,rank){const k=VF.sort,ex=k==='off'&&m.off?'off-road '+m.off:k==='acc'&&m.acc?'acceleration '+m.acc:k==='han'&&m.han?'handling '+m.han:k==='reg'&&m.reg?'$'+m.reg.toLocaleString('en-US'):spdT(m);
-  return`<button class="row" data-i="${m.i}">${lead(m)}<span><b>${rank?rank+'. ':''}${esc(m.n)}</b><small>${esc([m.cn,ex,m.tr==='N'?'no tracker':m.tr==='?'?'':m.tr==='V'?'tracker varies':TR[m.tr][0].toLowerCase()+(m.tr==='M'?'':' tracker')].filter(Boolean).join(' · '))}</small></span><u>${m.pts.length} spot${m.pts.length===1?'':'s'}</u></button>`}
-function vehs(keep){const top=keep?$('body').scrollTop:0,l=vmatch(),n=l.reduce((a,m)=>a+m.pts.length,0);if(!keep){$('q').value='';$('clr').hidden=true;hits=null}back=null;route=null;sel=null;vlist=l.flatMap(m=>m.pts);dirty=true;ls('lf-veh',VF);
+function vrow(m){return`<button class="row" data-i="${m.i}">${lead(m)}<span><b>${esc(m.n)}</b><small>${esc([m.cn,m.tr==='N'?'no tracker':m.tr==='?'?'':m.tr==='V'?'tracker varies':TR[m.tr][0].toLowerCase()+(m.tr==='M'?'':' tracker'),m.pts.length+' spot'+(m.pts.length===1?'':'s')].filter(Boolean).join(' · '))}</small></span><u class="num">${m.spd!=null?m.spd.toFixed(1)+'<small>speed</small>':''}</u></button>`}
+let vn=0,vtot=0,vl=[];
+function moreCars(){const g=$('vg');if(!g||vn>=vtot)return;g.insertAdjacentHTML('beforeend',vl.slice(vn,vn+30).map(m=>vt(m)).join(''));vn=Math.min(vtot,vn+30);if($('vmm'))$('vmm').hidden=vn>=vtot}
+function vehs(keep){const top=keep?body.scrollTop:0,l=vl=vmatch(),n=l.reduce((a,m)=>a+m.pts.length,0),set=VF.ty.length+VF.tr.length+(VF.kind!=='all')+(VF.min>0),had=keep&&mode==='veh'?vn:0;if(!keep){$('q').value='';$('clr').hidden=true;hits=null}back=null;route=null;sel=null;ret=()=>vehs(1);vlist=l.flatMap(m=>m.pts);dirty=true;ls('lf-veh',VF);vtot=l.length;vn=0;
   const pk=(a,k,f)=>a.map(v=>`<button data-f="${k}" data-v="${esc(v)}" aria-pressed="${VF[k].includes(v)}">${f(v)}</button>`).join('');
-  show('veh','Find a vehicle',`${l.length} models, ${n.toLocaleString('en-US')} spots on the map`,`<div class="pre">${PRE.map((q,i)=>`<button data-pre="${i}">${q[0]}</button>`).join('')}</div>
-  <div class="act"><button class="btn" id="vmap">Show on the map</button><button class="btn two" id="vclr">Reset filters</button></div>
-  <h3>Tracker</h3><div class="pick">${pk(Object.keys(TR),'tr',v=>`<i style="background:${TR[v][1]}"></i>${TR[v][0]}`)}</div>
-  <details id="vmore" ${more?'open':''}><summary>Type, speed and sorting</summary><h3>Type</h3><div class="pick">${pk(TYPES,'ty',esc)}</div>
+  show('veh','Cars',`${l.length} models, ${n.toLocaleString('en-US')} spots on the map`,`<div class="rowx" style="margin-bottom:8px"><button class="tag" id="vf" aria-expanded="${more}" aria-controls="vbox">${ic('filter')}Filters${set?' ('+set+')':''}</button>${PRE.map((q,i)=>`<button class="tag" data-pre="${i}">${q[0]}</button>`).join('')}</div>
+  <div id="vbox" ${more?'':'hidden'}><h3 class="sm">Tracker</h3><div class="pick">${pk(Object.keys(TR),'tr',v=>slant(TR[v][1])+TR[v][0])}</div>
+  <h3 class="sm">Type</h3><div class="pick">${pk(TYPES,'ty',esc)}</div>
   <div class="two2"><label>Show<select id="vkind"><option value="all">Everything</option><option value="st">One-off specials</option><option value="rg">Regular models</option></select></label><label>Sort by<select id="vsort">${Object.entries(SORT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label></div>
-  <label for="vmin">Speed at least <b id="vml">${VF.min||'any'}</b></label><input type="range" id="vmin" min="0" max="9" step="0.5" value="${VF.min}"></details>
-  <h3>${SORT[VF.sort]}</h3>${l.slice(0,100).map((m,i)=>vrow(m,i+1)).join('')||'<p>Nothing matches all of those. Remove a filter.</p>'}${l.length>100?'<p class="sub">Showing the first 100.</p>':''}`);
-  $('body').scrollTop=top;$('vkind').value=VF.kind;$('vsort').value=VF.sort;
+  <label for="vmin">Speed at least <b id="vml">${VF.min||'any'}</b></label><input type="range" id="vmin" min="0" max="9" step="0.5" value="${VF.min}"></div>
+  <div class="act"><button class="btn" id="vmap">Show on the map</button>${set?'<button class="btn two" id="vclr">Reset</button>':''}</div>
+  ${l.length?'<div class="grid" id="vg"></div><button class="btn two" id="vmm" style="width:100%;margin-top:14px">Show more</button>':'<p>Nothing matches all of those. Remove a filter.</p>'}`);
+  do moreCars();while(vn<had);snap(at,false);body.scrollTop=top;$('vkind').value=VF.kind;$('vsort').value=VF.sort;if($('vmm'))$('vmm').onclick=moreCars;
   $('vkind').onchange=e=>{VF.kind=e.target.value;vehs(1)};$('vsort').onchange=e=>{VF.sort=e.target.value;vehs(1)};$('vmin').oninput=e=>$('vml').textContent=+e.target.value||'any';$('vmin').onchange=e=>{VF.min=+e.target.value;vehs(1)};
-  $('vmore').ontoggle=e=>more=e.target.open;$('vclr').onclick=()=>{VF=VF0();vehs()};$('vmap').onclick=()=>{const v=vlist;hide();vlist=v;dirty=true;fit(v)}}
-$('body').addEventListener('click',e=>{const a=e.target.closest('[data-pre]'),b=e.target.closest('[data-f]');if(a){VF=Object.assign(VF0(),structuredClone(PRE[+a.dataset.pre][1]));vehs()}else if(b){const l=VF[b.dataset.f],i=l.indexOf(b.dataset.v);i<0?l.push(b.dataset.v):l.splice(i,1);vehs(1)}});
+  $('vf').onclick=()=>{more=!more;$('vbox').hidden=!more;$('vf').setAttribute('aria-expanded',more)};if($('vclr'))$('vclr').onclick=()=>{VF=VF0();vehs()};$('vmap').onclick=()=>{const v=vlist;hide();vlist=v;lift();fit(v)}}
+body.addEventListener('click',e=>{const a=e.target.closest('[data-pre]'),b=e.target.closest('[data-f]');if(a){VF=Object.assign(VF0(),structuredClone(PRE[+a.dataset.pre][1]));vehs()}else if(b){const l=VF[b.dataset.f],i=l.indexOf(b.dataset.v);i<0?l.push(b.dataset.v):l.splice(i,1);vehs(1)}});
 const TRX={N:'No tracker. Moses registers it from Chapter 2.',S:"Standard tracker. Any Pay 'n' Spray registers it from early Chapter 3.",A:"Advanced tracker. It tells the police where you are when you slow down, and you can only register it in Chapter 4, after Randy's job Dale Mamba.",V:'Guides disagree or it changes from car to car. Scan it with WAiNK before you take it.',M:'Military tracker. It cannot be registered.','?':'No guide lists its tracker yet. Scan it with WAiNK first.'};
 const NOTE=[,"Randy's Wish List car",'Moses wants this one','Approximate position'];
 // ratings and tracker, the same on every page that shows a car
-const bar=(t,v,x)=>v==null?'':`<div class="st"><span>${t}</span><div class="bar"><i style="width:${Math.min(100,v/x*100)}%"></i></div><b>${x>10?v:v.toFixed(1)}</b></div>`;
-const specs=m=>`${bar('Speed',m.spd,10)}${bar('Acceleration',m.acc,10)}${bar('Handling',m.han,10)}${bar('Off-road',m.off,800)}${m.spd==null?'<p class="sub">No guide has rated this one yet.</p>':m.est?'<p class="sub">Ratings are for the regular version. This one is usually a little faster.</p>':''}
-  <p class="note"><b style="color:inherit">${TR[m.tr][0]}${m.tr==='A'||m.tr==='S'?' tracker':''}.</b> ${esc(TRX[m.tr].replace(/^[^.]*tracker\. /,''))}${m.reg?' Costs about $'+m.reg.toLocaleString('en-US')+' to register.':''}</p>`;
-const allSpots=m=>`<button class="row" data-i="${m.i}">${lead(m)}<span><b>All spots for this vehicle</b><small>${m.pts.length} spot${m.pts.length===1?'':'s'} on the map</small></span></button>`;
+const bar=(t,v,x)=>v==null?'':`<div class="st"><span>${t}</span><div class="seg" aria-hidden="true">${[...Array(10)].map((_,i)=>`<s style="--f:${Math.max(0,Math.min(1,v/x*10-i))}"></s>`).join('')}</div><b class="num">${x>10?v:v.toFixed(1)}</b></div>`;
+const beats=m=>{const l=M.filter(q=>q.spd!=null);return[Math.round(l.filter(q=>q.spd<m.spd).length/l.length*100),l.length]};
+const specs=m=>`<div class="f3"><div class="sp"><small>Speed</small>${m.spd==null?'<b class="w">Unrated</b>':`<b class="num">${m.spd.toFixed(1)}</b>`}</div><div style="--c:${TR[m.tr][1]}"><small>Tracker</small><b class="w">${TR[m.tr][2]}</b></div><div><small>To register</small><b class="w num">${m.reg?'$'+m.reg.toLocaleString('en-US'):m.tr==='M'?'Cannot':'Not known'}</b></div></div>
+  <div class="sts">${bar('Speed',m.spd,10)}${bar('Acceleration',m.acc,10)}${bar('Handling',m.han,10)}${bar('Off-road',m.off,800)}</div>${m.spd==null?'<p class="dimt">No guide has rated this one yet.</p>':`<p class="dimt" style="margin-top:10px">${beats(m)[0]>4?`Faster than ${beats(m)[0]}% of ${beats(m)[1]} rated vehicles.`:`One of the slowest of ${beats(m)[1]} rated vehicles.`}${m.est?' Ratings are for the regular version. This one is usually a little faster.':''}</p>`}
+  <p class="note" style="--c:${TR[m.tr][1]}"><b>${TR[m.tr][0]}${m.tr==='A'||m.tr==='S'?' tracker':''}.</b> ${esc(TRX[m.tr].replace(/^[^.]*tracker\. /,''))}${m.reg?' Costs about $'+m.reg.toLocaleString('en-US')+' to register.':''}</p>`;
+const allSpots=m=>m.pts.length?`<h3>${m.pts.length===1?'The vehicle':'Other places'}</h3><button class="row" data-i="${m.i}">${lead(m)}<span><b>All spots for this vehicle</b><small>${m.pts.length} spot${m.pts.length===1?'':'s'} on the map</small></span>${ic('go')}</button>`:'';
+/* about as fast, and less trouble with the police */
+function alike(m){if(m.spd==null)return'';const e={N:0,'?':3,S:1,V:2,A:4,M:5},bk=m.ic,l=M.filter(q=>q!==m&&q.ic===bk&&q.spd!=null&&Math.abs(q.spd-m.spd)<1.2&&(m.tr==='A'||m.tr==='S'||m.tr==='V'?e[q.tr]<e[m.tr]&&q.tr!=='?':1)&&(cutOf(q)||photo(q))).sort((a,b)=>(b.cn===m.cn)-(a.cn===m.cn)||!!cutOf(b)-!!cutOf(a)||Math.abs(a.spd-m.spd)-Math.abs(b.spd-m.spd)).slice(0,8);return l.length?`<h3>${/[ASV]/.test(m.tr)?'As fast, easier to keep':'Similar ones'}</h3><div class="strip">${l.map(q=>vt(q)).join('')}</div>`:''}
 // the vehicle behind a place pin: one-offs, Moses and Randy cars, Wyman's cars
 const carOf=p=>{if(p.g!=='cars'&&!/wyman|contact-cars|standout/.test(p.key))return;const n=norm(p.n.replace(/^.*?Vehicle: /,'').replace(/ - \d+\/\d+$/,''));return M.find(m=>m.nn===n)};
 function vmodel(m){sel=null;hits=null;route=null;vlist=m.pts;dirty=true;back=()=>vmodel(m);
-  const by=new Map();m.pts.forEach(p=>by.set(p.a,[...(by.get(p.a)||[]),p]));const gr=[...by].sort((a,b)=>b[1].length-a[1].length);
-  show('vm',m.n,m.cn+(m.st?' · One-off special':''),`${hero(m)}${specs(m)}
-  <h3>${m.pts.length===1?'Where it is':m.pts.length+' places it can be'}</h3>${m.pts.length===1?'<div class="act"><button class="btn" id="rt1">Route on my map photo</button></div>':''}${tips(m)}${m.st?'':'<p class="sub" style="margin:0 0 6px">Regular models are not always there. Come back later or try the next spot.</p>'}${gr.slice(0,40).map(([a,l])=>l.slice(0,l.length>6&&gr.length>3?2:6).map(p=>`<button class="row${found.has(p.key)?' done':''}" data-i="${p.i}">${PH.spots[p.key]?lead(p):vicon(m)}<span><b>${esc(p.a)}</b><small>${esc((NOTE[p.f]?NOTE[p.f]+' · ':'')+where(p))}</small></span></button>`).join('')).join('')}`);
-  if($('rt1'))$('rt1').onclick=()=>wayTo(m.pts[0]);fit(m.pts)}
-function vspot(p,move){const m=p.m,yt='https://www.youtube.com/results?search_query='+encodeURIComponent('GTA 6 '+m.n+' location '+p.a.split(',')[0]);
-  show('pin',m.n,p.a,`${hero(p)}${p.f?`<p class="note">${NOTE[p.f]}</p>`:''}${specs(m)}<div class="act"><button class="btn" id="rte">Route on my map photo</button><button class="btn two" id="fnd"></button><button class="btn two" id="go">Zoom in</button><a class="btn two" href="${esc(yt)}" target="_blank" rel="noopener">Find a video</a></div>${finder(p)}${allSpots(m)}`,true);
-  const L=()=>{const f=found.has(p.key);$('fnd').textContent=f?'Found. Undo':'Mark as found'};L();$('fnd').onclick=()=>{mark(p.key,!found.has(p.key));L()};
-  hints(p);$('go').onclick=()=>fly(p.x,p.y,Math.max(2.4,cam.s*1.6));if(!vlist)vlist=m.pts;back??=()=>vehs();
-  if(move)fly(p.x,p.y,Math.max(1.3,Math.min(cam.s,3)));else{const Y=sy(p.y),X=sx(p.x);if(!wide()&&Y>H-$('sheet').offsetHeight-20||Y<150||wide()&&X<430)fly(p.x,p.y,cam.s)}dirty=true}
+  const by=new Map();m.pts.forEach(p=>by.set(p.a,[...(by.get(p.a)||[]),p]));const gr=[...by].sort((a,b)=>b[1].length-a[1].length),n=m.pts.length,one=n===1?m.pts[0]:null;
+  show('vm',m.n,m.cn+(m.st?' · One-off special':''),`${top(m,m.cn)}${specs(m)}${cutOf(m)&&photo(m)?hero(m):''}${tips(m)}<h3 id="vs">${one?'Where it is':n+' places it can be'}</h3>${m.st?'':'<p class="dimt" style="margin:0 0 10px">Regular models are not always there. Come back later or try the next spot.</p>'}${gr.slice(0,40).map(([a,l])=>l.slice(0,l.length>6&&gr.length>3?2:6).map(p=>`<button class="row${PH.spots[p.key]?'':' nl'}${found.has(p.key)?' done':''}" data-i="${p.i}">${PH.spots[p.key]?`<span class="im"><img src="p/${esc(PH.spots[p.key][0])}" alt="" loading="lazy"></span>`:''}<span><b>${esc(p.a)}</b><small>${esc((NOTE[p.f]?NOTE[p.f]+' · ':'')+where(p))}</small></span>${ic('go')}</button>`).join('')).join('')}${alike(m)}${moreRows(m,m.n)}`,false,{pop:popOf(m),act:acts(one?'Take me there':`See ${n} places`,!!one),hash:'car/'+slug(m)});
+  wire(one||m,{car:slug(m)},one?()=>wayTo(one):()=>{snap('peek');fit(m.pts)});$('go').onclick=()=>{snap('peek');one?fly(one.x,one.y,2.2):fit(m.pts)};fit(m.pts)}
+function vspot(p,move){const m=p.m;
+  show('pin',m.n,p.a,`${top(p,m.cn)}${specs(m)}<p class="lead"><b>${esc(p.a)}</b></p>${p.f?`<p class="note">${NOTE[p.f]}</p>`:''}${cutOf(m)?hero(p):''}${finder(p)}${allSpots(m)}${alike(m)}${moreRows(p,m.n+' '+p.a.split(',')[0])}`,false,{pop:popOf(p),act:acts('Take me there',true),hash:'pin/'+p.key});
+  wire(p,{car:slug(m)});hints(p);$('go').onclick=()=>{snap('peek');fly(p.x,p.y,Math.max(2.4,cam.s*1.6))};if(!vlist)vlist=m.pts;back??=()=>{sel=null;hide()};
+  if(move)fly(p.x,p.y,Math.max(.7,Math.min(cam.s,3)));else nudge(p);dirty=true}
+$('tm').onclick=()=>{if(mode==='home')return snap(at==='peek'?'half':'peek');pick=null;dest=null;clear();sel=null;hide()};$('tg').onclick=()=>layer('play');
 $('bx').onclick=()=>{clear();sel=null;hide()};
 $('bv').onclick=()=>{if(M.length)vehs()};
 
 /* ---------- secrets guide and progress ---------- */
-function guides(){clear();sel=null;dirty=true;show('guide','Secrets guide','Each one opens its steps, so expect spoilers',GUIDE.map((g,i)=>{const d=g.pins.every(p=>found.has(p.key));return`<button class="row${d?' done':''}" data-gi="${i}">${lead(g.pins.find(p=>photo(p))||{g:'hidden'})}<span><b>${esc(g.t)}</b><small>${esc(g.w)} · ${esc(g.r)}</small></span></button>`}).join(''))}
-function guide(i){const g=GUIDE[i];if($('q').value)$('q').value='';$('clr').hidden=true;sel=null;hits=new Set(g.pins);route=g.o?g.pins:null;back=()=>guide(i);
+const GP={'Portal to 2002 Vice City':'Pelican Valley Observation Tower','Vercetti Estate':'Vercetti Estate','Code 7304 and the cabin':'The Monument of Leonidan Supremacy','Ghost ship and the Cursed Knife':'St. Lucia Lighthouse','UFO abduction':'Hoffman Observatory','Skunk Ape':"Swampy Sal's Sign"};
+const gphoto=g=>{const m=GP[g.t]&&MK.find(m=>m.n===GP[g.t]);if(m)return m.ph;const p=g.pins.find(p=>photo(p));return p?photo(p)[0]:near1(g.pins[0]||{x:0,y:0})?.ph||''},gkey=g=>g.pins.length>0&&g.pins.every(p=>found.has(p.key));
+function guides(){clear();sel=null;dirty=true;show('guide','Secrets','Only the titles. Every step stays hidden until you press it.',GUIDE.map((g,i)=>{const d=gkey(g);return`<button class="wide${d?' done':''}" data-gi="${i}"><img src="p/${esc(gphoto(g))}" alt="" loading="lazy"><span class="tx"><b>${esc(g.t)}</b><span>${esc(g.w)}</span></span><span class="ct num">${d?ic('tick'):g.h.length+'<small>steps</small>'}</span></button>`}).join(''))}
+function guide(i){const g=GUIDE[i],n=g.pins.length;if($('q').value)$('q').value='';$('clr').hidden=true;vlist=null;hits=new Set(g.pins);route=g.o?g.pins:null;back=()=>guide(i);sel=null;
   const pics=[...new Map(g.pins.map(p=>[photo(p,true)?.[0],p])).entries()].filter(e=>e[0]).map(e=>hero(e[1]));
-  show('gd',g.t,g.w,`${pics.length>1?`<div class="strip">${pics.join('')}</div>`:pics.join('')}<p class="kv"><b>You get:</b> ${esc(g.r)}</p><ol>${g.h.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="act"><button class="btn two" id="allg">All secrets</button></div><h3>${g.o?'Stops, in order':'On the map'}</h3>${g.pins.map((p,j)=>rowOf(p,(g.o?'Stop '+(j+1)+' · ':'')+p.a+(p.note?' · '+p.note:''))).join('')}`);
-  $('allg').onclick=guides;$('cls').focus?.({preventScroll:true});fit(g.pins)}
+  show('gd',g.t,g.w,`${top({n:g.t,ph:gphoto(g)},'Secret')}<p class="lead"><b>When:</b> ${esc(g.w)}</p><p style="margin-top:8px"><b>You get:</b> ${esc(g.r)}</p><div class="hh"><h3>Step by step</h3><button class="lk" id="all">Show all</button></div><div class="steps">${g.h.map(s=>seal('',[s],'step0','')).join('')}</div>${pics.length>1?`<h3>What to look for</h3><div class="strip">${pics.join('')}</div>`:''}<h3>${g.o?'Stops, in order':'On the map'}</h3>${g.pins.map((p,j)=>rowOf(p,(g.o?'Stop '+(j+1)+' · ':'')+p.a)).join('')}`,false,{act:acts(n>1?`See ${n} places`:'Take me there',n>0),hash:'secret/'+i,pop:gkey(g)?'<span class="stamp">Found</span>':''});
+  $('all').onclick=()=>{body.querySelectorAll('.steps .seal').forEach(b=>b.click());$('all').hidden=true};
+  const b=$('fnd');wire({n:g.t},{secret:{n:g.t,f:gphoto(g)||null,n_steps:g.h.length},hash:'secret/'+i},n>1?()=>{snap('peek');fit(g.pins)}:()=>wayTo(g.pins[0]));if(b){const L=()=>{const f=gkey(g);b.lastElementChild.textContent=f?'Found':'Found it?';b.setAttribute('aria-pressed',f)};L();b.onclick=()=>{const v=!gkey(g);g.pins.forEach(p=>mark(p.key,v));L();pop.innerHTML=v?'<span class="stamp">Found</span>':'';if(v)toast('Added to your finds')}}
+  fit(g.pins)}
 const uniq=l=>{const a=new Map();l.forEach(p=>a.set(p.n,(a.get(p.n)||found.has(p.key))));return[[...a.values()].filter(Boolean).length,a.size]};
 const NEED={'underwater':33,'waink-scans':100,'cocaine-flamingos':100,'kenton-treasures':5};
-function progress(){const cards=META.cats.map((c,i)=>[c,i]).filter(q=>q[0][2]==='cards').map(([c,i])=>[c,i,...uniq(P.filter(p=>p.c===i))]);
-  const got=cards.reduce((a,c)=>a+c[2],0),all=cards.reduce((a,c)=>a+c[3],0),full=cards.filter(c=>c[2]===c[3]).length;
-  const line=(n,i,a,b,x)=>`<button class="row" data-set="${i}"><span><b>${esc(n)}</b><small>${x}</small><div class="bar"><i style="width:${Math.min(100,100*a/b)}%"></i></div></span><u>${a}/${b}</u></button>`;
+const setsDone=()=>META.cats.map((c,i)=>[c,i]).filter(q=>q[0][2]==='cards').map(([c,i])=>[c,i,...uniq(P.filter(p=>p.c===i))]);
+function progress(){const cards=setsDone(),got=cards.reduce((a,c)=>a+c[2],0),all=cards.reduce((a,c)=>a+c[3],0),full=cards.filter(c=>c[2]===c[3]).length,lit=[...P,...VP].filter(p=>found.has(p.key));
+  const line=(n,i,a,b,x)=>`<button class="row nl" data-set="${i}"><span><b>${esc(n)}</b><small>${x}</small><span class="meter${a>=b?' f':''}" style="display:block"><i style="width:${Math.min(100,100*a/b)}%"></i></span></span><u class="num">${a}<small>of ${b}</small></u></button>`;
+  const cover0=i=>{const id=META.cats[i][0],f=CUT.sets[id];if(f)return f;const p=P.find(p=>p.c===i&&photo(p));return p?photo(p)[0]:''},wideSet=([c,i,a,b])=>`<button class="wide${a===b?' done':''}" data-set="${i}"><img src="p/${esc(cover0(i))}" alt="" loading="lazy"><span class="tx"><b>${esc(c[1])}</b><span>${a===b?'Complete':b-a+' to go'}</span></span><span class="ct num">${a}<small>of ${b}</small></span></button>`;
   const other=META.cats.map((c,i)=>[c,i]).filter(q=>q[0][2]==='hidden'||q[0][2]==='collect'||['stunt-jumps','safes','standout-vehicles'].includes(q[0][0])).map(([c,i])=>{const l=P.filter(p=>p.c===i);return[c,i,l.filter(p=>found.has(p.key)).length,l.length]});
-  const st=mode==='prog'?$('body').scrollTop:0;
-  show('prog','My progress',cloud?'Saved to your account':'Saved in this browser only',`<p class="big">${got} of ${all} cards</p><p style="margin:0 0 8px">${full} of 18 sets complete. You need 15 for 100%, and 3 for the trophy.</p><label class="cat"><input type="checkbox" id="hf" ${hideF?'checked':''}><span>Hide what I have found</span></label><h3>Card sets</h3>${cards.map(([c,i,a,b])=>line(c[1],i,a,b,a===b?'Complete':b-a+' to go')).join('')}<h3>Everything else</h3>${other.map(([c,i,a,b])=>line(c[1],i,a,b,NEED[c[0]]?NEED[c[0]]+' needed for 100%':b-a+' left')).join('')}`);
-  $('body').scrollTop=st;$('hf').onchange=e=>{hideF=e.target.checked;ls('lf-hide',hideF);dirty=true}}
-function setView(i){const c=META.cats[i],l=P.filter(p=>p.c===i).sort((a,b)=>found.has(a.key)-found.has(b.key)||a.n.localeCompare(b.n));clear();hits=new Set(l);back=()=>setView(i);
-  show('set',c[1],l.filter(p=>!found.has(p.key)).length+' still to find',`<div class="act"><button class="btn" id="sm">Show on the map</button><button class="btn two" id="sp">Back to progress</button></div>`+l.map(p=>rowOf(p,p.a)).join(''));
+  const st=mode==='prog'?body.scrollTop:0,near2=[...cards].sort((a,b)=>(a[2]===a[3])-(b[2]===b[3])||b[2]/b[3]-a[2]/a[3]||/dancers|hooker/i.test(a[0][1])-/dancers|hooker/i.test(b[0][1]));
+  show('prog','You',cloud?'Saved to your account':'Saved on this phone only',`<div class="isle"><canvas id="il" role="img" aria-label="Your finds as lights on the island"></canvas><div class="o"><b class="num">${lit.length.toLocaleString('en-US')}</b><span>${lit.length===1?'thing found':'things found'}</span></div></div>
+  <div class="act" style="margin-top:4px"><button class="btn" data-open="lights">${ic('share')}Share this</button><button class="btn two" data-open="film">${ic('film')}My poster</button></div>
+  ${lit.length?'':'<p class="note">Every time you press “Found it?”, a light goes on here.</p>'}<h3>${got} of ${all} cards</h3><p class="dimt" style="margin-bottom:12px">${full} of 18 sets complete. You need 15 for 100%, and 3 for the trophy.</p>${near2.map(wideSet).join('')}<h3>Everything else</h3>${other.map(([c,i,a,b])=>line(c[1],i,a,b,NEED[c[0]]?NEED[c[0]]+' needed for 100%':b-a+' left')).join('')}<label class="cat" style="margin-top:20px"><input type="checkbox" id="hf" ${hideF?'checked':''}><span>Hide what I have found on the map</span></label><button class="row ic0" id="ab" style="margin-top:14px">${ic('pin')}<span><b>About this map</b><small>Fan project, sources</small></span>${ic('go')}</button>`);
+  body.scrollTop=st;$('ab').onclick=$('cred').onclick;$('hf').onchange=e=>{hideF=e.target.checked;ls('lf-hide',hideF);dirty=true};lights(lit)}
+/* the island at night, with a warm light for every find */
+async function lights(l){const c=$('il');if(!c)return;let im;try{im=await pic('n/1_0_0.webp')}catch{return}if($('il')!==c)return;const[g,w,h]=sized(c),k=Math.min(w/9200,h/17600)*1.02,X=x=>w*.6+(x+3000)*k,Y=y=>h/2-(y-700)*k;g.fillStyle=SEAS.n;g.fillRect(0,0,w,h);g.drawImage(im,X(WX),Y(WY),WW*k,WH*k);g.fillStyle='#080b1870';g.fillRect(0,0,w,h);
+  g.globalCompositeOperation='lighter';const big=l.length<60?15:l.length<600?9:6,s=document.createElement('canvas');s.width=s.height=64;const q=s.getContext('2d'),r=q.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff0c8');r.addColorStop(.14,'#ffc04d');r.addColorStop(.4,'#ff7a2a55');r.addColorStop(1,'#ff5a2000');q.fillStyle=r;q.fillRect(0,0,64,64);for(const p of l)g.drawImage(s,X(p.x)-big,Y(p.y)-big,big*2,big*2);g.globalCompositeOperation='source-over'}
+function setView(i){const c=META.cats[i],l=P.filter(p=>p.c===i).sort((a,b)=>found.has(a.key)-found.has(b.key)||a.n.localeCompare(b.n));clear();hits=new Set(l);back=()=>setView(i);addr('');
+  show('set',c[1],l.filter(p=>!found.has(p.key)).length+' still to find',`<div class="act"><button class="btn" id="sm">Show on the map</button><button class="btn two" id="sp">All sets</button></div>`+(c[2]==='cards'?`<div class="grid g3">${l.map(pt).join('')}</div>`:l.map(p=>rowOf(p,p.a)).join('')));
   $('sm').onclick=()=>{hide();fit(l.filter(p=>!found.has(p.key)).length?l.filter(p=>!found.has(p.key)):l)};$('sp').onclick=progress}
 $('bg').onclick=()=>{if(META)guides()};$('bp').onclick=()=>{if(META){clear();sel=null;progress()}};
 
 /* ---------- where am I: match a photo of the game map, all on this device ---------- */
 const PX=1280,PHOTOTIPS='<h3>For a good match</h3><ul><li>Open the full map in the pause menu, not the small round one.</li><li>Fill the photo with the map and hold the phone straight.</li><li>Zoom the game map out a little, so roads and coast show.</li><li>Avoid reflections and glare on the screen.</li></ul><p>Areas you have not opened yet are fine, as long as some of the map shows.</p>';
 let job=0,wk=null;
-const SAFE='<p class="sub">Your photo stays on this device. It is never uploaded.</p>';
+const SAFE='<p class="dimt">Your photo stays on this device. It is never uploaded.</p>';
 function askPhoto(t,sub,x=''){clear();sel=null;t??=dest?'Route to '+dest.n:'Where am I?';sub??=dest?'Drawn on a photo of your own game map':'Works from a photo of the game map';show('ask',t,sub,`${x}<div class="act"><button class="btn" id="pk">Take or choose a photo</button>${dest?'<button class="btn two" id="np">No photo, use this map</button>':''}</div>${SAFE}${PHOTOTIPS}`);$('pk').onclick=()=>$('ph').click();if(dest)$('np').onclick=noPhoto}
 function worker(){if(wk)return wk;wk=new Worker('locate-worker.js');
   wk.onmessage=({data:d})=>{if(d.id!==job||mode!=='wait')return;
     if(d.progress!==undefined){$('wt').textContent='Comparing with the map';$('wb').style.width=Math.round(d.progress*100)+'%';return}
     if(d.error)return broken(d.error);
     if(!d.ok)return askPhoto('I could not find that spot','No match I can trust, so no guess. Another photo often works');
-    shot.H=d.H;const o=[[0,0],[shot.w,0],[shot.w,shot.h],[0,shot.h]].map(q=>place(...q));me={...place(shot.w/2,shot.h/2),px:shot.w/2,py:shot.h/2,area:o,sure:false};if(dest){hide();viewer()}else meSheet(true)};
+    shot.H=d.H;const o=[[0,0],[shot.w,0],[shot.w,shot.h],[0,shot.h]].map(q=>place(...q));me={...place(shot.w/2,shot.h/2),px:shot.w/2,py:shot.h/2,area:o,sure:false};if(dest)viewer();else meSheet(true)};
   wk.onerror=e=>{e.preventDefault?.();wk=null;if(mode==='wait')broken(e.message)};return wk}
 function broken(e){console.warn('Photo search:',e);askPhoto('The photo search did not start','Check your connection and try again','<p class="note">If it keeps failing, update your browser. iPhones need iOS 16.4 or later.</p>')}
 /* photo pixel to world metres */
 function place(x,y){const h=shot.H,z=h[6]*x+h[7]*y+h[8];return{x:(h[0]*x+h[1]*y+h[2])/z+WX,y:WY-(h[3]*x+h[4]*y+h[5])/z}}
 $('ph').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const id=++job;$('rv').hidden=true;me=null;shot=null;clear();sel=null;
-  show('wait','Looking for your photo','This takes a few seconds',`<p id="wt" style="margin:4px 0 8px">Loading the photo search, 4 MB the first time</p><div class="bar" style="margin-bottom:14px"><i id="wb" style="width:3%"></i></div>${SAFE}`,true);
+  show('wait','Looking for your photo','This takes a few seconds',`<p id="wt" style="margin:4px 0 8px">Loading the photo search, 4 MB the first time</p><div class="meter" style="margin-bottom:14px"><i id="wb" style="width:3%"></i></div>${SAFE}`,true);
   let c,x;try{const b=await createImageBitmap(f),k=Math.min(3,PX/Math.max(b.width,b.height));c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);b.close()}
   catch{if(id===job&&mode==='wait')askPhoto('That file did not open','Choose a photo or a screenshot');return}
   if(id!==job||mode!=='wait')return;shot={c,w:c.width,h:c.height};
@@ -478,7 +543,7 @@ function meList(){const l=(a,n,one)=>{const u=new Set();return a.map(p=>[p,Math.
   return part('Nearest cards',l(P.filter(p=>p.g==='cards'),4))+part('Nearest secrets',l(P.filter(p=>p.g==='hidden'),4))+part('Nearest vehicles',l(VP,4,true))}
 function meText(){const o=off(me);$('sh').dataset.at=Math.round(me.x)+','+Math.round(me.y);$('ttl').textContent=me.sure?(o?'That is off the map':'You are here'):'Found the area';$('sub').textContent=me.sure?(o?'Tap your arrow on the photo again':where(me)):'Now tap your arrow on the photo';$('ml').innerHTML=me.sure&&o?'':(me.sure?'':'<p class="note">Distances are from the middle of the photo until you tap your arrow.</p>')+meList()}
 function meSheet(first){clear();sel=null;back=()=>meSheet();dirty=true;
-  show('me','','',`<div class="shot" id="sh" tabindex="0" role="application" aria-label="Your photo. Tap your arrow, or move the ring with the arrow keys."><i id="sr"></i></div><div class="act"><button class="btn two" id="mn">New photo</button><button class="btn two" id="mx">Remove</button></div><div id="ml"></div>`);
+  show('me','','',`<div class="snap" id="sh" tabindex="0" role="application" aria-label="Your photo. Tap your arrow, or move the mark with the arrow keys."><i id="sr"></i></div><div class="act"><button class="btn two" id="mn">New photo</button><button class="btn two" id="mx">Remove</button></div><div id="ml"></div>`);
   const b=$('sh'),r=$('sr');b.prepend(shot.c);
   const ring=()=>{r.style.left=me.px/shot.w*100+'%';r.style.top=me.py/shot.h*100+'%'};
   const set=(x,y)=>{me.px=Math.min(shot.w,Math.max(0,x));me.py=Math.min(shot.h,Math.max(0,y));Object.assign(me,place(me.px,me.py));me.sure=true;ring();dirty=true};
@@ -486,46 +551,46 @@ function meSheet(first){clear();sel=null;back=()=>meSheet();dirty=true;
   let lp=null;const at=e=>{const q=shot.c.getBoundingClientRect();set((e.clientX-q.left)/q.width*shot.w,(e.clientY-q.top)/q.height*shot.h);
     if(!lp){lp=document.createElement('canvas');lp.className='loupe';lp.width=lp.height=260;b.append(lp)}
     lp.style.left=Math.min(innerWidth-134,Math.max(4,e.clientX-65))+'px';lp.style.top=(e.clientY<160?e.clientY+40:e.clientY-160)+'px';
-    const g=lp.getContext('2d'),k=q.width/shot.w,n=130/(k*3);g.fillStyle='#0d2230';g.fillRect(0,0,260,260);g.drawImage(shot.c,me.px-n/2,me.py-n/2,n,n,0,0,260,260);g.beginPath();g.arc(130,130,13,0,7);g.lineWidth=7;g.strokeStyle='#0d2230';g.stroke();g.lineWidth=3;g.strokeStyle='#fff';g.stroke()};
+    const g=lp.getContext('2d'),k=q.width/shot.w,n=130/(k*3);g.fillStyle='#0d2230';g.fillRect(0,0,260,260);g.drawImage(shot.c,me.px-n/2,me.py-n/2,n,n,0,0,260,260);poly(g,[[130,112],[148,130],[130,148],[112,130]]);g.lineWidth=7;g.strokeStyle='#080b18';g.stroke();g.lineWidth=3;g.strokeStyle='#fff';g.stroke()};
   const end=()=>{if(!lp)return;lp.remove();lp=null;go()};
   b.onpointerdown=e=>{if(e.button||lp)return;b.setPointerCapture(e.pointerId);at(e)};b.onpointermove=e=>{if(lp&&b.hasPointerCapture(e.pointerId))at(e)};b.onpointerup=b.onpointercancel=end;
   b.onkeydown=e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!k)return;e.preventDefault();set(me.px+k[0]*12,me.py+k[1]*12);go()};
   $('mn').onclick=()=>$('ph').click();$('mx').onclick=()=>{me=null;shot=null;back=null;hide()};
   ring();meText();lift();if(first)fit(me.area);else fly(me.x,me.y,Math.max(.45,Math.min(cam.s,3)))}
 function drawMe(){const X=sx(me.x),Y=sy(me.y);
-  cx.beginPath();me.area.forEach((p,i)=>cx[i?'lineTo':'moveTo'](sx(p.x),sy(p.y)));cx.closePath();cx.lineJoin='round';cx.lineWidth=5;cx.strokeStyle='#fff';cx.stroke();cx.lineWidth=2.5;cx.strokeStyle='#0d2230';cx.stroke();
-  for(const[r,c]of[[15,'#0d2230'],[13,'#fff'],[8,'#0d2230']]){cx.beginPath();cx.arc(X,Y,r,0,7);cx.fillStyle=c;cx.fill()}
-  const t=me.sure?'You are here':'Middle of your photo';cx.font='700 17px "Barlow Condensed",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.lineWidth=5;cx.strokeStyle='#fff';cx.strokeText(t,X,Y+27);cx.fillStyle='#0d2230';cx.fillText(t,X,Y+27);cx.textAlign='start'}
+  cx.beginPath();me.area.forEach((p,i)=>cx[i?'lineTo':'moveTo'](sx(p.x),sy(p.y)));cx.closePath();cx.lineJoin='miter';cx.lineWidth=5;cx.strokeStyle='#fff';cx.stroke();cx.lineWidth=2.5;cx.strokeStyle='#0d2230';cx.stroke();
+  startMark(cx,X,Y);
+  const t=me.sure?'You are here':'Middle of your photo';cx.font='800 19px "Big Shoulders",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.miterLimit=3;cx.lineWidth=5;cx.strokeStyle='#080b18';cx.strokeText(t,X,Y+31);cx.fillStyle='#fff';cx.fillText(t,X,Y+31);cx.textAlign='start'}
 $('bw').onclick=()=>{dest=null;if(META)me?meSheet():askPhoto()};
 
 /* ---------- route: on the player's own photo, or on this map ---------- */
-const ARR=(d,l)=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg><span style="position:absolute;clip-path:inset(50%)">${l}</span>`;
-function wayTo(p){if(me&&shot?.H){dest=p;trip=null;hide();viewer();return}dest=p;askPhoto()}
+const ARR=(d,l)=>`${ic(d)}<span class="sr">${l}</span>`;
+function wayTo(p){if(me&&shot?.H){dest=p;trip=null;viewer();return}dest=p;askPhoto()}
 function noPhoto(){const d=dest;clear();vlist=null;hits=new Set(d.m?[]:[d]);sel=d;show('pick','Where are you?','Tap your position on the map','<p style="margin:4px 0">Drag and zoom the map first if you need to. The route starts where you tap.</p>',true);if(me?.sure)fly(me.x,me.y,.5);else fly(d.x,d.y,.16);pick=q=>go(q)}
 /* works out the route, then shows it on this map */
 async function go(from){const d=dest;try{const t=await ask({route:[[from.x,from.y],[d.x,d.y]]});if(dest!==d)return;trip={...t,from,to:d,i:-1};onMap()}catch(e){console.warn('Route:',e);show('trip','The route did not load','Check your connection and try again','',true)}}
 const total=()=>(trip.road?'About ':'')+dist(trip.metres)+(trip.road?` by road, ${trip.steps.length} steps`:' in a straight line, no road goes there');
-function stepBar(){const i=trip.i,n=trip.steps.length,s=trip.steps[i];return`<div class="step"><button id="s0" ${i<0?'disabled':''}>${ARR('M15 5l-7 7 7 7','Previous step')}</button><div aria-live="polite"><b>${i<0?'Ready to go':esc(s.t)}</b><small>${i<0?total():`${i+1} of ${n}${s.d>=10?' · for '+dist(s.d):''}`}</small></div><button id="s1" ${i>=n-1?'disabled':''}>${ARR('M9 5l7 7-7 7','Next step')}</button></div>`}
+function stepBar(){const i=trip.i,n=trip.steps.length,s=trip.steps[i];return`<div class="step"><button id="s0" ${i<0?'disabled':''}>${ARR('back','Previous step')}</button><div aria-live="polite"><b>${i<0?'Ready to go':esc(s.t)}</b><small>${i<0?total():`${i+1} of ${n}${s.d>=10?' · for '+dist(s.d):''}`}</small></div><button id="s1" ${i>=n-1?'disabled':''}>${ARR('go','Next step')}</button></div>`}
 function onMap(){const d=dest,t=trip;clear();trip=t;dest=d;sel=d;hits=new Set(d.m?[]:[d]);dirty=true;
-  const put=()=>{show('trip','To '+d.n,'Our roads are close to the game, but its own GPS may turn elsewhere',`${stepBar()}<div class="act" style="margin-top:12px">${shot?.H?'<button class="btn" id="tp">Show on my photo</button>':'<button class="btn" id="tq">Use a photo of my map</button>'}<button class="btn two" id="tn">New start</button></div><details><summary>All steps</summary>${trip.steps.map((s,i)=>`<button class="row" data-st="${i}"><span><b>${esc(s.t)}</b></span><u>${s.d>=10?dist(s.d):''}</u></button>`).join('')}</details>`,true);
+  const put=()=>{show('trip','To '+d.n,'Our roads are close to the game, but its own GPS may turn elsewhere',`${stepBar()}<div class="act" style="margin-top:12px">${shot?.H?'<button class="btn" id="tp">Show on my photo</button>':'<button class="btn" id="tq">Use a photo of my map</button>'}<button class="btn two" id="tn">New start</button></div><details><summary>All steps</summary>${trip.steps.map((s,i)=>`<button class="row nl" data-st="${i}"><span><b style="font:600 17px/1.25 Barlow,sans-serif;text-transform:none">${esc(s.t)}</b></span><u style="font-size:20px">${s.d>=10?dist(s.d):''}</u></button>`).join('')}</details>`,true);
     const mv=i=>{trip.i=i;put();const s=trip.steps[i];s?fly(s.x,s.y,1.1):fit(trip.path.map(q=>({x:q[0],y:q[1]})))};
-    $('s0').onclick=()=>mv(trip.i-1);$('s1').onclick=()=>mv(trip.i+1);$('tn').onclick=noPhoto;if($('tp'))$('tp').onclick=()=>{hide();viewer()};if($('tq'))$('tq').onclick=()=>askPhoto();
-    $('body').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>mv(+b.dataset.st))};
+    $('s0').onclick=()=>mv(trip.i-1);$('s1').onclick=()=>mv(trip.i+1);$('tn').onclick=noPhoto;if($('tp'))$('tp').onclick=()=>viewer();if($('tq'))$('tq').onclick=()=>askPhoto();
+    body.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>mv(+b.dataset.st))};
   put();fit(trip.path.map(q=>({x:q[0],y:q[1]})))}
 /* draws the route with any world-to-screen function. at: how far along the player has stepped */
 function trail(g,put){const P=trip.path,s=trip.steps[trip.i],runs=[];let k=0;if(s){let b=1e9;P.forEach((p,i)=>{const d=Math.hypot(p[0]-s.x,p[1]-s.y);if(d<b){b=d;k=i}})}
   let run=null;for(let i=1;i<P.length;i++){const a=put(P[i-1][0],P[i-1][1]),b=put(P[i][0],P[i][1]);if(!a||!b){run=null;continue}const free=P[i][2]===4||P[i-1][2]===4,old=i<=k,key=free+'|'+old;if(!run||run.key!==key)runs.push(run={key,free,old,p:[a]});run.p.push(b)}
-  g.lineJoin=g.lineCap='round';for(const[w,c]of[[10,'#fff'],[5.5,'#d4124f']])for(const r of runs){g.beginPath();r.p.forEach((q,i)=>g[i?'lineTo':'moveTo'](q[0],q[1]));g.setLineDash(r.free?[2,11]:[]);g.globalAlpha=r.old?.45:1;g.lineWidth=w;g.strokeStyle=c;g.stroke()}
+  g.lineJoin='miter';g.miterLimit=3;g.lineCap='butt';for(const[w,c]of[[10,'#fff'],[5.5,'#d4124f']])for(const r of runs){g.beginPath();r.p.forEach((q,i)=>g[i?'lineTo':'moveTo'](q[0],q[1]));g.setLineDash(r.free?[8,7]:[]);g.globalAlpha=r.old?.45:1;g.lineWidth=w;g.strokeStyle=c;g.stroke()}
   g.setLineDash([]);g.globalAlpha=1;
-  if(s){const q=put(s.x,s.y);if(q){g.beginPath();g.arc(q[0],q[1],13,0,7);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(q[0],q[1],9,0,7);g.fillStyle='#d4124f';g.fill()}}}
-function startMark(g,x,y){for(const[r,c]of[[15,'#0d2230'],[13,'#fff'],[8,'#0d2230']]){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill()}}
+  if(s){const q=put(s.x,s.y);if(q){diamond(g,q[0],q[1],16,'#fff');diamond(g,q[0],q[1],11,'#d4124f')}}}
+function startMark(g,x,y){diamond(g,x,y,20,'#080b18');diamond(g,x,y,17,'#fff');diamond(g,x,y,10,'#080b18')}
 function drawTrip(){trail(cx,(x,y)=>[sx(x),sy(y)]);startMark(cx,sx(trip.from.x),sy(trip.from.y))}
 
 /* the photo, full screen: pan, pinch, tap where you are, drag the start */
-const rc=$('rc'),rg=rc.getContext('2d');let V={x:0,y:0,s:1},I=null,rq=0,drag=null,moving=false;
+const rc=$('rc'),rg=rc.getContext('2d');let V={x:0,y:0,s:1},IV=null,rq=0,drag=null,moving=false;
 /* world metres to photo pixel, or null when it lies behind the edge of a tilted photo */
-function unplace(x,y){const X=x-WX,Y=WY-y,w=I[6]*X+I[7]*Y+I[8];return w*I[9]<=1e-9*Math.abs(I[9])?null:[(I[0]*X+I[1]*Y+I[2])/w,(I[3]*X+I[4]*Y+I[5])/w]}
-function invert(){const[a,b,c,d,e,f,g,h,i]=shot.H,A=[e*i-f*h,c*h-b*i,b*f-c*e,f*g-d*i,a*i-c*g,c*d-a*f,d*h-e*g,b*g-a*h,a*e-b*d],m=place(shot.w/2,shot.h/2);const w=A[6]*(m.x-WX)+A[7]*(WY-m.y)+A[8];I=A.map(v=>v/w);I[9]=1}
+function unplace(x,y){const X=x-WX,Y=WY-y,w=IV[6]*X+IV[7]*Y+IV[8];return w*IV[9]<=1e-9*Math.abs(IV[9])?null:[(IV[0]*X+IV[1]*Y+IV[2])/w,(IV[3]*X+IV[4]*Y+IV[5])/w]}
+function invert(){const[a,b,c,d,e,f,g,h,i]=shot.H,A=[e*i-f*h,c*h-b*i,b*f-c*e,f*g-d*i,a*i-c*g,c*d-a*f,d*h-e*g,b*g-a*h,a*e-b*d],m=place(shot.w/2,shot.h/2);const w=A[6]*(m.x-WX)+A[7]*(WY-m.y)+A[8];IV=A.map(v=>v/w);IV[9]=1}
 function viewer(){invert();$('rv').hidden=false;$('rh').textContent='To '+dest.n;moving=!me.sure;drag=null;rsize();fitPhoto();panel();if(me.sure)calc();$('rc').focus({preventScroll:true})}
 function rsize(){rc.width=W*D;rc.height=H*D;redraw()}
 addEventListener('resize',()=>{if(!$('rv').hidden){rsize();fitPhoto()}});
@@ -544,17 +609,17 @@ function panel(){const end=unplace(dest.x,dest.y);
   if($('vm'))$('vm').onclick=()=>{moving=true;panel()};if($('vc'))$('vc').onclick=()=>{moving=false;panel()};$('vp').onclick=()=>$('ph').click();if($('vo'))$('vo').onclick=()=>{$('rv').hidden=true;onMap()};
   if($('s0')){const mv=i=>{trip.i=i;panel();const s=trip.steps[i],q=s&&unplace(s.x,s.y);if(!s)return fitPhoto(trip.path.map(p=>unplace(p[0],p[1])).filter(inPhoto));if(q){const r=room(),k=Math.max(V.s,1.3*Math.max(.6,W/shot.w));V.s=k;V.x=r.l+(W-r.l)/2-q[0]*k;V.y=r.t+(H-r.t-r.b)/2-q[1]*k}redraw()};$('s0').onclick=()=>mv(trip.i-1);$('s1').onclick=()=>mv(trip.i+1)}
   redraw()}
-let rd=false;function redraw(){if(rd)return;rd=true;requestAnimationFrame(()=>{rd=false;if(!$('rv').hidden&&shot&&I)paint()})}
+let rd=false;function redraw(){if(rd)return;rd=true;requestAnimationFrame(()=>{rd=false;if(!$('rv').hidden&&shot&&IV)paint()})}
 function paint(){const g=rg,S=(x,y)=>{const q=unplace(x,y);return q&&[q[0]*V.s+V.x,q[1]*V.s+V.y]};
   g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);g.imageSmoothingQuality='high';g.drawImage(shot.c,V.x,V.y,shot.w*V.s,shot.h*V.s);
   if(trip)trail(g,S);
   /* the goal: a pin, or an arrow at the edge when it is outside the picture */
-  const e=S(dest.x,dest.y),r=room(),L=r.l+26,R=W-26,T=r.t+26,B=H-r.b-26,name=dest.n;g.font='700 18px "Barlow Condensed",sans-serif';g.textBaseline='middle';
-  const tag=(x,y,t)=>{const w=g.measureText(t).width/2+9;x=Math.min(W-w-6,Math.max(r.l+w,x));g.fillStyle='#0d2230e6';g.beginPath();g.roundRect(x-w,y-14,w*2,28,8);g.fill();g.fillStyle='#fff';g.textAlign='center';g.fillText(t,x,y+1);g.textAlign='start'};
-  if(e&&e[0]>=L-20&&e[0]<=R+20&&e[1]>=T-20&&e[1]<=B+20){g.save();g.translate(e[0],e[1]);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-6,-14,-21,-20,-21,-36);g.arc(0,-36,21,Math.PI,0);g.bezierCurveTo(21,-20,6,-14,0,0);g.fillStyle=colOf(dest);g.fill();g.lineWidth=3;g.strokeStyle='#fff';g.stroke();g.translate(-12,-49);g.scale(1.05,1.05);g.fillStyle='#fff';g.fill(pathOf(dest));g.restore();tag(e[0],e[1]+20,name)}
+  const e=S(dest.x,dest.y),r=room(),L=r.l+26,R=W-26,T=r.t+26,B=H-r.b-26,name=dest.n;g.font='800 19px "Big Shoulders",sans-serif';g.textBaseline='middle';
+  const tag=(x,y,t)=>{const w=g.measureText(t).width/2+9;x=Math.min(W-w-6,Math.max(r.l+w,x));g.fillStyle='#080b18e6';g.fillRect(x-w,y-14,w*2,28);g.fillStyle='#fff';g.textAlign='center';g.fillText(t,x,y+1);g.textAlign='start'};
+  if(e&&e[0]>=L-20&&e[0]<=R+20&&e[1]>=T-20&&e[1]<=B+20){tagPin(g,e[0],e[1],'#d4124f',pathOf(dest),1.15);tag(e[0],e[1]+20,name)}
   else{const m=S(me.x,me.y)||[W/2,H/2];let dx,dy;if(e){dx=e[0]-m[0];dy=e[1]-m[1]}else{const q=S(me.x+(dest.x-me.x)*.02,me.y+(dest.y-me.y)*.02)||[m[0]+1,m[1]];dx=q[0]-m[0];dy=q[1]-m[1]}
     const X=Math.min(R,Math.max(L,m[0])),Y=Math.min(B,Math.max(T,m[1])),k=Math.min(dx>0?(R-X)/dx:dx<0?(L-X)/dx:1e9,dy>0?(B-Y)/dy:dy<0?(T-Y)/dy:1e9),x=X+dx*k,y=Y+dy*k;
-    g.save();g.translate(x,y);g.rotate(Math.atan2(dy,dx));g.beginPath();g.moveTo(20,0);g.lineTo(-13,-17);g.lineTo(-6,0);g.lineTo(-13,17);g.closePath();g.lineWidth=7;g.lineJoin='round';g.strokeStyle='#fff';g.stroke();g.fillStyle=colOf(dest);g.fill();g.restore();tag(x,y>H/2?y-36:y+36,me.sure?name+', '+dist(Math.hypot(dest.x-me.x,dest.y-me.y)):name)}
+    g.save();g.translate(x,y);g.rotate(Math.atan2(dy,dx));g.beginPath();g.moveTo(20,0);g.lineTo(-13,-17);g.lineTo(-6,0);g.lineTo(-13,17);g.closePath();g.lineWidth=7;g.lineJoin='miter';g.strokeStyle='#fff';g.stroke();g.fillStyle='#d4124f';g.fill();g.restore();tag(x,y>H/2?y-36:y+36,me.sure?name+', '+dist(Math.hypot(dest.x-me.x,dest.y-me.y)):name)}
   if(me.sure||drag){const x=me.px*V.s+V.x,y=me.py*V.s+V.y;startMark(g,x,y);if(!trip||drag)tag(x,y+30,'You')}}
 const rp=new Map();let tapd=null;
 function setStart(X,Y,done){me.px=Math.min(shot.w,Math.max(0,(X-V.x)/V.s));me.py=Math.min(shot.h,Math.max(0,(Y-V.y)/V.s));Object.assign(me,place(me.px,me.py));if(done){me.sure=true;moving=false;trip=null;panel();calc()}else redraw()}
@@ -576,23 +641,25 @@ $('rx').onclick=()=>{$('rv').hidden=true;const d=dest;dest=null;trip=null;rq++;i
 
 
 /* ---------- start ---------- */
-size();requestAnimationFrame(loop);cam.s=minS()/.6;cam.x=-4000;cam.y=900;
+let want='';size();home();requestAnimationFrame(loop);whole(true);
 const DULL=new Set('meteorites cocaine-flamingos scoop-containers doubloons safes towable-atms atms ev-chargers bus-stops basketball pool arcade loot-boxes payphones'.split(' '));
 // a file can fail once on a weak connection: try again twice before giving up
 const grab = async (f, n = 2) => { try { const r = await fetch(f); if (!r.ok) throw new Error(f + ' did not load: ' + r.status); return r; } catch (e) { if (!n) throw e; await new Promise(a => setTimeout(a, n > 1 ? 1200 : 3500)); return grab(f, n - 1); } };
 Promise.all(['meta.json','places.json','guide.json','vehicle-models.json','vehicles.json'].map(f=>grab(f).then(r=>r.json()))).then(([m,l,gd,vm,vp])=>{GUIDE=gd;
   META=m;const gn=Object.fromEntries(m.groups);m.cats.forEach(c=>c[3]=0);
   P=l.map((r,i)=>{const c=m.cats[r[1]];c[3]++;const n=r[0],a=m.areas[r[4]];return{i,n,c:r[1],cn:c[1],g:c[2],x:r[2],y:r[3],a,note:r[5],key:r[6]||c[0]+':'+r[2]+':'+r[3],dull:DULL.has(c[0]),nn:norm(n),h:norm(n+' '+c[1]+' '+gn[c[2]]+' '+a+' '+(r[5]||''))}});
-  T=m.towns.map((t,i)=>{const county=/County/.test(t[0]);return{i:'t'+i,n:t[0],x:t[1],y:t[2],g:'town',cn:'Place',a:'',county,r:county?1800:t[3]>150?700:t[3]>40?560:420,nn:norm(t[0]),h:norm(t[0]+' town area place')}});
+  T=m.towns.map((t,i)=>{const county=/County/.test(t[0]);return{i:'t'+i,w:t[3],n:t[0],x:t[1],y:t[2],g:'town',cn:'Place',a:'',county,r:county?1800:t[3]>150?700:t[3]>40?560:420,nn:norm(t[0]),h:norm(t[0]+' town area place')}});
   M=vm.map((v,i)=>({i:'m'+i,mod:true,g:'veh',n:v[0],cn:v[1],spd:v[2],acc:v[3],han:v[4],off:v[5],tr:v[6],reg:v[7],st:!!v[8],est:!!v[9],ic:VIC(v[1]),a:'',pts:[],nn:norm(v[0].replace('Ü','U')),h:norm(v[0].replace('Ü','U')+' '+v[1]+' vehicle car '+(v[6]==='N'?'no tracker':TR[v[6]][0]+' tracker')+(v[8]?' standout special':''))}));
   VP=vp.pts.map((v,i)=>{const q=M[v[0]],p={i:'v'+i,m:q,n:q.n,cn:q.cn,g:'cars',ic:q.ic,col:TR[q.tr][1],x:v[1],y:v[2],a:vp.areas[v[3]],f:v[4],key:'veh:'+v[0]+':'+v[1]+':'+v[2]};p.key='veh:'+q.nn.replace(/ /g,'-')+':'+v[1]+':'+v[2];q.pts.push(p);return p});
   const by=new Map(P.map(p=>[p.key,p]));GUIDE.forEach((g,i)=>{g.pins=g.p.map(k=>by.get(k)).filter(Boolean);g.pins.forEach(p=>{p.gi??=i;p.h+=' '+norm(g.t)})});
   VOC=[...new Set([...P,...T,...M].flatMap(p=>p.h.split(' ')))];
   let st;try{st=JSON.parse(localStorage.getItem('lf-on'))}catch{}
-  on=new Set(m.cats.map((c,i)=>i).filter(i=>st?st.includes(m.cats[i][0]):m.groups.find(g=>g[0]===m.cats[i][2])[2]));
-  chips();dirty=true;if($('q').value)results();
+  on=new Set(m.cats.map((c,i)=>i).filter(i=>st?.includes(m.cats[i][0])));TOWNS=T.filter(t=>!t.county).sort((a,b)=>b.w-a.w);
+  dirty=true;if($('q').value)results();else{want=first;if(byHash())want='';else home(at)}
   grab('tips.json').then(r=>r.json()).then(d=>{TIPS={...d,names:Object.fromEntries(Object.entries(d.names).map(([n,t])=>[norm(n),t]))}}).catch(e=>console.warn('Tips:',e));
-  grab('photos.json').then(r=>r.json()).then(d=>{PH=d;if(mode==='res')results();else if(mode==='pin'&&sel)open(sel,false);else if(mode==='veh')vehs(1)}).catch(e=>console.warn('Photos:',e));
+  Promise.all([grab('photos.json').then(r=>r.json()),grab('cuts.json').then(r=>r.json()).catch(()=>CUT)]).then(([d,c])=>{PH=d;CUT=c;const by=new Map(d.marks.map(m=>[m[3],m]));
+    MK=c.marks.map(f=>by.get(f)).filter(Boolean).map((m,i)=>({i:'k'+i,n:m[2],x:m[0],y:m[1],g:'build',cn:'Landmark',a:'',note:'',ph:m[3],key:'mark:'+m[0]+':'+m[1],nn:norm(m[2]),h:norm(m[2]+' landmark place')}));
+    VOC=[...new Set([...VOC,...MK.flatMap(p=>p.h.split(' '))])];dirty=true;if(mode==='res')results();else if(mode==='pin'&&sel)open(sel,false);else if(mode==='veh')vehs(1);else if(mode==='vm')back?.();else if(mode==='home'&&!(want&&(first=want,byHash())))home(at)}).catch(e=>console.warn('Photos:',e));
 }).catch(()=>show('err','The pins did not load','Check your connection, then try again.','<div class="act"><button class="btn" onclick="location.reload()">Try again</button></div>',true));
 document.fonts?.ready.then(()=>dirty=true);
 }

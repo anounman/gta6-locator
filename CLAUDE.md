@@ -44,7 +44,14 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 
 | Path | What it is |
 |---|---|
-| `site/index.html` | The whole app: CSS, HTML and one script. **Edit this file directly**, it is not generated |
+| `site/index.html` | The app: HTML and one script. **Edit this file directly**, it is not generated |
+| `site/style.css` | All styles of the app |
+| `site/play.js`, `play.css` | "Where in Leonida?", the daily five-photo game, and Dare a friend. Loaded only when opened |
+| `site/share.js`, `share.css` | Pictures to share: film poster, car, card and secret pictures, the lights map, the game result. Loaded only when opened |
+| `site/cuts.json`, `site/car/` | Cut-out vehicles: `cuts` by name `[file, width, height, hue/2, saturation]`, `best` for Ride of the day, `marks` (landmark photos on the map), `sets` (cover photo per card set) |
+| `site/th/` | Small versions of the landmark photos. From `tools/8_small_pictures.py` |
+| `site/n/` | Night version of `site/g/`, same file names. From `tools/7_night_tiles.py` |
+| `site/fonts/` | Barlow and Big Shoulders (Google Fonts, open licence) |
 | `site/meta.json` | Pin groups, pin types, area names, towns |
 | `site/places.json` | 8,440 pins: `[name, typeIndex, x, y, areaIndex, note, key?]` |
 | `site/guide.json` | Secrets guide: `t` title, `w` when, `h` steps, `r` reward, `p` pin keys, `o` 1 if the stops have an order |
@@ -74,7 +81,10 @@ Tracker codes: `N` none, `S` standard, `A` advanced, `V` varies or guides disagr
 - **Map:** a small custom canvas engine (pan, pinch, wheel, inertia, tile cache, pins). No Leaflet. Small pins are drawn in batches by colour so thousands stay smooth.
 - **Search:** `search()` matches word starts across name, type, group and area, then falls back to edit distance for misspellings, then to partial matches. A town in the query boosts pins in that town.
 - **What is drawn:** `vlist` (vehicle view) wins over `hits` (search or guide), which wins over `on` (chosen pin types).
-- **Sheets:** one bottom sheet (left panel on desktop) driven by `show(mode, ...)`. `back` holds what the close button returns to.
+- **First screen:** with nothing chosen (`plain()`), the map shows photos of landmarks instead of thousands of dots.
+- **Sheets:** one bottom sheet (left panel on desktop) driven by `show(mode, title, sub, html, small, options)`. It stops at `peek`, `half` or `full` (`snap()`). Pages about one thing (`det()`) show a picture on top (`top()`, `popOf()`) and four buttons at the bottom (`acts()`, `wire()`). `back` and `ret` hold what the close button returns to. The phone's back button closes one page.
+- **Links:** `#car/<name>`, `#pin/<key>`, `#place/<key>`, `#secret/<number>`, `#play`, `#dare/...`, `#film` open that page (`byHash()`). Always build them from the page's own address: the site has more than one.
+- **Game and share pictures:** `layer(what, argument)` loads the file and hands it `api()`. They never touch the page's own variables.
 - **Found list:** on claude.ai it is saved to the viewer's private database through `window.claude.use('db')`. Anywhere else it falls back to localStorage without any change. If you host it elsewhere and want syncing, replace that one block. Keys look like `type:x:y` and `veh:name:x:y`: **do not change them**, or people lose their ticks.
 
 ## Photo locator
@@ -127,7 +137,11 @@ To fetch the base map repo without its 5 GB: `git clone --depth 1 --filter=blob:
 
 ## Design rules used
 
-Barlow and Barlow Condensed. White or deep sea-blue panels over the map, raspberry (#d4124f) as the only accent, soft yellow for notes. Light and dark both work. Touch targets are at least 44 px. Plain words, no jargon.
+Look: film posters. Huge condensed names (Big Shoulders 700 to 900, capitals), Barlow for reading, cut-out cars over sunset colours, a map that glows at night. Deep navy or pale grey-blue panels, raspberry (#d4124f) for actions, signal yellow (#ffd23f) for tips and stamps.
+
+**Everything is square-cut: no circles, no pills, no rounded corners, also on the map and in shared pictures.** The smoke test checks it. A 14 px cut corner is the only ornament. Icons are 24 px, 2.2 px lines, square ends.
+
+Layout: thumb first. Main actions sit at the bottom, a tapped car shows speed, tracker and price at once with the map still visible above. Never lead with a dark or blurry photo when a cut-out exists; without any picture, show the name in big type. Light and dark both work. Touch targets are at least 44 px, text at least 14 px (captions 13). Tips and secret steps stay hidden until pressed. Plain words, no jargon.
 
 ## Hosting on Vercel
 
