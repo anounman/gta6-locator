@@ -16,7 +16,7 @@ def one(a):
         v = o[:9].reshape(3, 3) @ [i['px'][0] * k, i['px'][1] * k, 1]; v = v[:2] / v[2]
         right = bool(np.hypot(v[0] - (i['cx'] + 12288), v[1] - (12288 - i['cy'])) < max(60, .03 * i['wm']))
     return dict(kind=kind, seed=seed, right=right, n=int(c), o=[float(v) for v in o], w=im.shape[1] * k, h=im.shape[0] * k)
-JS = """const fs=require('fs'),trust=new Function('let onmessage;'+fs.readFileSync(process.argv[1],'utf8')+';return trust')();let bad=0;
+JS = """const fs=require('fs'),trust=new Function('let onmessage;const self={};'+fs.readFileSync(process.argv[1],'utf8')+';return trust')();let bad=0;
 const r=JSON.parse(fs.readFileSync(0)).map(x=>({...x,ok:x.n>0&&trust(x.n,x.o[9],x.o.slice(0,9),x.o[11],x.w,x.h)}));
 for(const k of ['map','mirrored']){const a=r.filter(x=>x.kind===k),y=a.filter(x=>x.ok),wrong=y.filter(x=>!x.right);bad+=wrong.length;console.log(k+':',a.length,'photos,',y.length-wrong.length,'found,',a.length-y.length,'refused,',wrong.length,'WRONG',wrong.map(x=>x.seed).join(' '))}
 process.exit(bad?1:0)"""

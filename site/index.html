@@ -374,7 +374,7 @@ function broken(e){console.warn('Photo search:',e);askPhoto('The photo search di
 /* photo pixel to world metres */
 function place(x,y){const h=shot.H,z=h[6]*x+h[7]*y+h[8];return{x:(h[0]*x+h[1]*y+h[2])/z+WX,y:WY-(h[3]*x+h[4]*y+h[5])/z}}
 $('ph').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const id=++job;me=null;shot=null;clear();sel=null;
-  show('wait','Looking for your photo','This takes a few seconds',`<p id="wt" style="margin:4px 0 8px">Loading the photo search, 3 MB the first time</p><div class="bar" style="margin-bottom:14px"><i id="wb" style="width:3%"></i></div>${SAFE}`,true);
+  show('wait','Looking for your photo','This takes a few seconds',`<p id="wt" style="margin:4px 0 8px">Loading the photo search, 4 MB the first time</p><div class="bar" style="margin-bottom:14px"><i id="wb" style="width:3%"></i></div>${SAFE}`,true);
   let c,x;try{const b=await createImageBitmap(f),k=Math.min(1,PX/Math.max(b.width,b.height));c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(b,0,0,c.width,c.height);b.close()}
   catch{if(id===job&&mode==='wait')askPhoto('That file did not open','Choose a photo or a screenshot');return}
   if(id!==job||mode!=='wait')return;shot={c,w:c.width,h:c.height};

@@ -1,12 +1,14 @@
 """Quick check of the main flows on a phone-size screen. Start with: python3 tools/smoke.py"""
-import asyncio, functools, http.server, os, threading
+import asyncio, base64, functools, http.server, json, os, threading
 from playwright.async_api import async_playwright
 SITE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site')
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=SITE))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-for f in ('locate-worker.js', 'loc.wasm', 'ref.bin'):
+LOC = os.path.join(SITE, '..', 'locator')
+assert base64.b64decode(json.load(open(os.path.join(SITE, 'ref.json')))['base64']) == open(os.path.join(LOC, 'ref.bin'), 'rb').read(), 'site/ref.json differs from locator/ref.bin: see CLAUDE.md'
+for f in ('locate-worker.js', 'loc.wasm'):
     assert open(os.path.join(SITE, f), 'rb').read() == open(os.path.join(SITE, '..', 'locator', f), 'rb').read(), f'site/{f} differs from locator/{f}: copy it over'
 async def main():
     errors = []

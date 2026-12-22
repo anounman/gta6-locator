@@ -1,12 +1,20 @@
-// Web Worker: finds where a photo of the in-game map was taken. No network calls apart from loc.wasm and ref.bin.
+// Web Worker: finds where a photo of the in-game map was taken. No network calls apart from loc.wasm and the reference.
+// The reference is ref.json in the page: ref.bin as base64, because claude.ai refuses .bin files. locate-worker.js?ref.bin loads the raw file.
 // in:  {id, rgba: ArrayBuffer, w, h}   (photo scaled so that its longest side is about 1280 px)
 // out: {id, progress: 0..1}  then  {id, ok, inliers, cells, matches, H, ms}  or {id, error}
 // H is a 3x3 row-major matrix: photo pixel -> [X, Y] with world x = X - 12288 and world y = 12288 - Y (metres).
 let ex, ready;
+const REF = self.location?.search.slice(1) || 'ref.json';
 const get = async f => { const r = await fetch(f); if (!r.ok) throw new Error(f + ' did not load: ' + r.status); return r.arrayBuffer(); };
+async function reference() {
+  const b = await get(REF); if (!REF.endsWith('.json')) return b;
+  const s = atob(JSON.parse(new TextDecoder().decode(b)).base64), a = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+  return a.buffer;
+}
 async function init() {
   const none = () => 0;
-  const [mod, ref] = await Promise.all([get('loc.wasm'), get('ref.bin')]);
+  const [mod, ref] = await Promise.all([get('loc.wasm'), reference()]);
   const { instance } = await WebAssembly.instantiate(mod, { wasi_snapshot_preview1: { fd_close: none, fd_seek: none, fd_write: none } });
   ex = instance.exports; ex._initialize();
   const p = ex.alloc(ref.byteLength); new Uint8Array(ex.memory.buffer).set(new Uint8Array(ref), p);

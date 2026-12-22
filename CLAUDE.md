@@ -49,7 +49,7 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | `tools/1_places.py`, `2_secrets.py`, `3_vehicles.py` | Regenerate all JSON. **Always run all three, in order**: each builds on the last. Checked: they reproduce the current files exactly |
 | `tools/stitch_base_map.py`, `cut_tiles.py` | Regenerate the tiles. Needs the GTADB repo, see below. Rarely needed |
 | `sources/` | Raw input data |
-| `site/locate-worker.js`, `loc.wasm`, `ref.bin` | The photo locator, copied from `locator/`. **Change them in `locator/`, then copy**. The smoke test fails if they differ |
+| `site/locate-worker.js`, `loc.wasm`, `ref.json` | The photo locator, copied from `locator/`. **Change them in `locator/`, then copy**. `ref.json` is `ref.bin` as `{"base64":"..."}`. The smoke test fails if they differ |
 | `locator/` | The photo locator: source, tests |
 | `tools/photo-map.jpg`, `photo-not-map.jpg` | Simulated photos for the smoke test. The second is the first one mirrored |
 
@@ -73,7 +73,7 @@ Tracker codes: `N` none, `S` standard, `A` advanced, `V` varies or guides disagr
 - **Not tested:** real photos, real phones, the look of the game's own unexplored areas, or the round minimap. It is meant for the full pause-menu map.
 - `ok` is decided by `trust()` in `locate-worker.js`: at least 10 agreeing features, in at least 8 parts of the photo, **and** a believable shape (not folded, mirrored, squashed or stretched). Counting alone is not enough: without the shape check, about 4 in 10 mirrored maps were accepted as certain.
 - `locator/test_trust.py` checks this with map photos and mirrored ones. Run it after any change to the engine or the rule. Last result on samples not used for tuning: 128 of 130 map photos found, 2 refused, 0 wrong; 0 of 190 mirrored maps accepted. 100 unrelated pictures and crops: 0 accepted.
-- **In the page:** "Where am I?" opens a sheet with tips, then the photo is matched in the worker (loaded on first use, 3 MB). The result shows the photo; the player taps their arrow, with a magnifier while pressing. Until they tap, the pin says "Middle of your photo", not "You are here". A refused photo gives tips, never a guess. The photo is never uploaded or stored.
+- **In the page:** "Where am I?" opens a sheet with tips, then the photo is matched in the worker (loaded on first use, 4 MB). The result shows the photo; the player taps their arrow, with a magnifier while pressing. Until they tap, the pin says "Middle of your photo", not "You are here". A refused photo gives tips, never a guess. The photo is never uploaded or stored.
 - Rebuild the module:
 
 ```
@@ -114,4 +114,4 @@ Barlow and Barlow Condensed. White or deep sea-blue panels over the map, raspber
 
 ## If you republish to claude.ai
 
-Artifact slug `c4db7aff-5639-431c-a94f-4ec2af3af8f9`. It declares `db` and `user`. Files load only from the artifact itself, cdnjs, jsDelivr, unpkg and Google Fonts. Remote images are blocked, which is why the tiles are included. Check that `.wasm` and `.bin` files are accepted before relying on them. If they are not, store them as base64 in JSON.
+Artifact slug `c4db7aff-5639-431c-a94f-4ec2af3af8f9`. It declares `db` and `user`. Files load only from the artifact itself, cdnjs, jsDelivr, unpkg and Google Fonts. Remote images are blocked, which is why the tiles are included. `.wasm` works. `.bin` files do not: the page's fetch gets a 415, so the reference is base64 in `ref.json`.
