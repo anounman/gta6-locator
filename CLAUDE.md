@@ -28,6 +28,11 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | 6 | Filter vehicles by tracker, speed, bikes and so on, "as many filters as we can" | Done: tracker, 21 types, one-offs, minimum speed, 7 sort orders, 9 presets. More filters are welcome |
 | 7 | Take information from Reddit and X | **Partly.** Data came from open datasets and guide sites. Reddit and X threads were not read directly |
 | 8 | **Lowest priority:** "Where am I": take or upload a photo of the in-game map and find the position. No API, no LLM, in the browser with WebAssembly. Must cope with players who have not opened the whole map | **In the page**, tested with simulated photos only. Needs real ones. See below |
+| 9 | Hints on where to look when that part of the in-game map is still locked | Done: whole-map view as locked, unlocked close-up, highway, coast and landmark hints |
+| 10 | Photo of the player's own map, with an interactive route drawn on it | Done: by road, step by step, also on the big map without a photo |
+| 11 | Photos everywhere, not text only | 5,894 of 8,440 pins and 368 of 439 vehicles have one. The rest still need a source |
+| 12 | Tips for cards, secrets and so on, hidden until a button is pressed | Button done, about 3,400 tips from open map data. **Reddit tips not added yet** |
+| 13 | Host it on Vercel and keep updating it | `vercel.json` is ready. Not live yet |
 
 ## What to do next
 
@@ -47,6 +52,11 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | `site/vehicles.json` | `areas`, and `pts`: `[modelIndex, x, y, areaIndex, flag?]`. Flag 1 Randy's Wish List, 2 Moses, 3 approximate |
 | `site/t/` | Base map tiles, 2048 px WebP, `{zoom}_{x}_{y}` |
 | `tools/1_places.py`, `2_secrets.py`, `3_vehicles.py` | Regenerate all JSON. **Always run all three, in order**: each builds on the last. Checked: they reproduce the current files exactly |
+| `site/photos.json`, `site/p/` | Photos and tips. `pins` by pin key: `[file, tip, near?]`, `models`, `spots`, `marks` (landmark buildings). From `tools/4_photos.py` |
+| `site/roads.json`, `site/route-worker.js` | Road network and the route finder. From `tools/5_roads.py`; add `--trace` to redo `sources/openmap/links.json` from `sources/day.npy` (about 70 s) |
+| `site/g/` | Second map style, close to the in-game look. From `tools/6_game_tiles.py` |
+| `sources/openmap/` | Roads, land and place list from Leonida-Map, landmarks from GTADB |
+| `vercel.json`, `.vercelignore` | Hosting: serves `site/` as it is, no build |
 | `tools/stitch_base_map.py`, `cut_tiles.py` | Regenerate the tiles. Needs the GTADB repo, see below. Rarely needed |
 | `sources/` | Raw input data |
 | `site/locate-worker.js`, `loc.wasm`, `ref.json` | The photo locator, copied from `locator/`. **Change them in `locator/`, then copy**. `ref.json` is `ref.bin` as `{"base64":"..."}`. The smoke test fails if they differ |
@@ -99,7 +109,11 @@ Keep the credits in the page ("Fan map, sources").
 
 To fetch the base map repo without its 5 GB: `git clone --depth 1 --filter=blob:none --no-checkout https://github.com/rolux/gtadb.org sources/gtadb`, then use sparse checkout for `maps/tiles/6/yanis,18/*`.
 
+**Pictures:** game screenshots belong to Rockstar Games and Take-Two; the page credits them. Never use pictures from before the release on 19 November 2026: GTADB also holds leaked development footage, and `tools/4_photos.py` filters it out by date and size. Keep that filter.
+
 ## Known limits
+
+- Routes follow roads traced from the community map, so the game's own GPS may choose others. A few roads are not joined.
 
 - The base map is drawn by the community, so some streets differ from the game. Pin positions are the game's.
 - Eight one-off cars have approximate spots (flag 3): Black Widow Emerus, Splattered Vitello, Status RSX, Tsunami Zorrusso, Valiant Tempesta, Gold Rope Infernus, Enforcer Coquette, Class Act Comet.
