@@ -43,6 +43,9 @@ async def main():
         # Break-in tips: closed at first, on vehicles and robbery targets
         for q, word in (("andrew node's thrax", '8554013'), ('kowalski', 'Snap Gun')):
             await pg.click('#cls'); await pg.fill('#q', q); await pg.press('#q', 'Enter'); await pg.wait_for_selector('.tip'); assert not await pg.is_visible('.tip p'), q; await pg.click('.tip summary'); assert word in await pg.inner_text('.tip'), q
+        # Every kind of car pin shows its ratings, also when tapped on the map
+        await pg.click('#cls'); await pg.fill('#q', 'pegassi tempesta'); await pg.wait_for_selector('.row[data-i^=m]'); await pg.click('.row[data-i^=m] >> nth=0'); await pg.wait_for_selector('#body .st'); await pg.click('.row[data-i^=v] >> nth=0'); await pg.wait_for_selector('#rte'); assert 'Speed' in await pg.inner_text('#body') and 'racker' in await pg.inner_text('#body')
+        await pg.fill('#q', 'randy vehicle pegassi tempesta'); await pg.press('#q', 'Enter'); await pg.wait_for_selector('#rte'); assert (await title()).startswith('Randy Vehicle') and 'Speed' in await pg.inner_text('#body'), await title()
         # Route on the player's own photo, then on the big map
         await pg.fill('#q', 'mojito tempesta'); await pg.press('#q', 'Enter'); await pg.click('#rt1'); await pg.set_input_files('#ph', os.path.join(here, 'photo-map.jpg')); await pg.wait_for_selector('#rv', timeout=60000)
         await pg.mouse.click(195, 420); await pg.wait_for_selector('#s1'); assert 'by road' in await pg.inner_text('#rb'); await pg.click('#s1'); assert '1 of' in await pg.inner_text('#rb')
