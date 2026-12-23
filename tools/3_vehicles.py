@@ -284,6 +284,9 @@ for c in json.load(open(J+'native-contact-vehicles.json')):
         name=nm(m['key']); name={"Annis Hellion":"'95 Annis Hellion"}.get(name,name)
         if name in kind: raw[name].append((m['x'],m['y']));wish[name].add((round(m['x']),round(m['y']),c['key'][:5]))
         else: kind[name]='Off-road';raw[name].append((m['x'],m['y']));wish[name].add((round(m['x']),round(m['y']),c['key'][:5]))
+# what was found later: sources/finds/ (one-offs, ratings and trackers, faster cars, places). Each file says where it comes from
+J2=lambda f:json.load(open(ROOT+'/sources/finds/'+f+'.json'))
+ONES,RATE=J2('standouts'),J2('ratings')['cars'];NEWC={q['name']:q for q in ONES['cars']};MOVED=ONES['moved'];assert not set(NEWC)&(set(raw)|set(kind))
 P0=json.load(open(S+'places.json'));m0=json.load(open(S+'meta.json'));ci={c[0]:i for i,c in enumerate(m0['cats'])}
 for p in P0:   # standouts only in the earlier dataset
     if p[1]==ci['standout-vehicles'] and n(p[0]) not in {n(q) for q in raw}: raw[p[0]].append((p[2],p[3]));stand.add(p[0])
@@ -291,6 +294,9 @@ tw={t[0]:t for t in m0['towns']}
 APX={'Black Widow Emerus':('Port Vice City',160,120),'Splattered Vitello':('Capri',-60,430),'Status RSX':('Gellhorn International Raceway',0,0),'Tsunami Zorrusso':('Peacock Bay',80,-80),'Valiant Tempesta':('Washington Beach',0,-350),'Gold Rope Infernus':('Ambrosia',0,350),'Enforcer Coquette':('Capri',0,0),'Class Act Comet':('Starfish Island',-120,-120)}
 for k,(t,dx,dy) in APX.items():
     raw[k].append((tw[t][1]+dx,tw[t][2]+dy));stand.add(k)
+for k,q in ONES['second'].items(): assert k in raw,k;raw[k].append(tuple(q))
+for k,q in NEWC.items():
+    raw[k]=([(q['x'],q['y'])] if q['x'] is not None else [])+[(x,y) for x,y,_ in q.get('more',[])];stand.add(k)
 last={}
 for k,v in kind.items():
     for t in n(k).split()[1:]:
@@ -313,12 +319,17 @@ for name in sorted(raw):
     s=1 if name in stand else 0;k=kind.get(name);est=0;st=stats.get(n(name))
     if s:
         k=next((v for t,v in FIX.items() if t in n(name)),None);b=base(name)
-        k=k or (b and b[1])
+        k=NEWC[name]['class'] if name in NEWC else k or (b and b[1])
         if k is None: miss.append(name);k='Other'
-        if (st is None or st[0] is None) and b and stats.get(n(b[0])):
+        if name in NEWC: st=NEWC[name]['stats']
+        elif (st is None or st[0] is None) and b and stats.get(n(b[0])):
             q=stats[n(b[0])];st=[q[0],q[1],q[2],q[3],st[4] if st else '?',st[5] if st else None];est=1
     st=st or [None,None,None,None,'?',None]
     if st[4]=='D': st=st[:4]+['V']+st[5:]
+    st=list(st);q=RATE.get(name,{})        # fills what is empty. The own ratings of a one-off replace those of its regular version
+    if est and q.get('own'): st[:4]=q['own'];est=0
+    for i,t in enumerate(('speed','acceleration','handling','offroad','tracker','register')):
+        if st[i] in (None,'?') and t in q: st[i]=q[t]
     if k is None: print('none class',name);k='Other'
     got=[]
     for X,Y in raw[name]:
@@ -329,7 +340,12 @@ for name in sorted(raw):
         a,dd=nr(X,Y); a=a if dd<1200 else 'Off the coast, nearest: '+a
         if a not in ai: ai[a]=len(areas);areas.append(a)
         w=next((q[2] for q in wish.get(name,()) if abs(q[0]-X)<3 and abs(q[1]-Y)<3),None)
-        pts.append([mi,round(X),round(Y),ai[a]]+([{'randy':1,'moses':2}[w]] if w else [3] if name in APX else []))
+        pt=[mi,round(X),round(Y),ai[a]]+([{'randy':1,'moses':2}[w]] if w else [3] if NEWC.get(name,{}).get('approx') else [])
+        if name in MOVED:                  # the exact place is known now. The old one stays as the key, or people lose their ticks
+            X1,Y1=MOVED[name];a,dd=nr(X1,Y1);assert dd<1200
+            if a not in ai: ai[a]=len(areas);areas.append(a)
+            pt=[mi,X1,Y1,ai[a],0,f'{pt[1]}:{pt[2]}']
+        pts.append(pt)
 print('unclassed',miss);print(len(models),len(pts),collections.Counter(m[1] for m in models));print(collections.Counter(m[6] for m in models))
 un=[k for k in stats if k not in {n(q[0]) for q in models}];print('stats unused',un)
 print('no speed',[m[0] for m in models if m[2] is None and m[1] not in('Boats','Planes','Helicopters','Work vehicles','Trucks & buses','Bicycles & scooters')])
@@ -363,6 +379,25 @@ for m in load('native-keypad-doors')[0]['markers']:
 for q in load('native-yellow-loot-boxes'):
     b='loot' in q['key'];c=cat('loot-boxes' if b else 'payphones','Yellow loot boxes' if b else 'Yellow payphones','collect')
     for m in q['markers']: put('Yellow loot box' if b else 'Yellow payphone',c,m['x'],m['y'])
+F=J2('pins')
+for k,t,g in F['types']: cat(k,t,g)
+for t,name,X,Y,note,_ in F['pins']:
+    if t!='stash': put(name,ci[t],X,Y,note)      # the stashes go to money.json, see 9_money.py
+KEYS=[(q[6] if len(q)>6 else f'{m0["cats"][q[1]][0]}:{q[2]}:{q[3]}') for q in P0]
+two=[k for k,c in collections.Counter(KEYS).items() if c>1];assert len(two)<=3,two
+G=json.load(open(S+'guide.json'));bad=[(g['t'],k) for g in G for k in g['p']+([g['e']] if 'e' in g else []) if k not in KEYS];assert not bad,bad
+# ---- extra.json: what the page shows about single cars, loaded after the first screen. ones: name -> what is known (s set, t where, n needs, c code, ed edition, x can be missed, g its secret), tuned: faster with parts, needs: what finding things gives
+ones={k:{'s':v} for k,v in ONES['sets'].items()}
+for k,q in NEWC.items(): ones[k]={'s':q['set'],'t':q['note'],**{a:q[b] for a,b in (('c','code'),('n','needs'),('sp','spoiler'),('ed','edition')) if b in q},**({'m':[[x,y,t] for x,y,t in q['more']]} if 'more' in q else {})}
+for k,q in ONES['how'].items(): ones[k]|={'t':q['note'],'n':q['needs']}      # one-offs we had, with what guides say about getting them
+for q in ONES['cars']:
+    if q.get('miss'): ones[q['name']]['x']=1      # guides say it can be missed for good
+LED={"Vanessa's Growler":"Vanessa's laptop and the pink Growler","Nancy's Crawler":'The voice on the cell tower','Beast Chino':'Code 7304 and the cabin','Circles of Hell Youga':'Circles of Hell','Pixel Elegy':'Free Pixel Elegy in Capri'}   # one-offs with a secret of their own
+for k,t in LED.items(): assert t in [g['t'] for g in G];ones[k]['g']=t
+T=J2('tuned');need=[]
+for q in J2('needs')['needs']:
+    l=q.get('p') or [k for k in KEYS if k.startswith(q['cat']+':')];assert len(l)>=q['n'] and set(l)<=set(KEYS),q;need.append({k:q[k] for k in ('id','c','k','n','cat','p','d') if k in q})
+json.dump({'ones':ones,'kit':T['kit'],'tuned':[[c.get('show') or c['name'],c['from'],c['to'],c['way'],c['price'],c['handling'],c['sure'],c.get('with','')] for c in T['cars']],'needs':need},open(S+'extra.json','w'),ensure_ascii=False,separators=(',',':'))
 json.dump(m0,open(S+'meta.json','w'),ensure_ascii=False,separators=(',',':'))
 open(S+'places.json','w').write('[\n'+',\n'.join(json.dumps(q,ensure_ascii=False,separators=(',',':')) for q in P0)+'\n]')
 print('places',len(P0))

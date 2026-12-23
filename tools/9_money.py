@@ -13,7 +13,9 @@ WHERE = {'Bank': (['banks'], 60), "Smash 'n' Grab": (['jewelry-stores', 'pawn-sh
          'Cocaine Flamingo': (['cocaine-flamingos'], 15), 'Garage': (['garages'], 40), 'Luxury Watch': (['luxury-watches'], 60)}
 picture_name = lambda shot: shot.rsplit('.', 1)[0].replace('gta6-', 'g-') + '.webp'
 num = lambda s: int(s.replace(',', '').rstrip('.')); by = collections.defaultdict(list); out = {}; lost = []; more = []; NEW = {'Hidden package': 'stash', 'Bank': 'banks', "Smash 'n' Grab": 'jewelry-stores', 'Safe': 'safes'}
-for p in P: by[CATS[p[1]]].append(p)
+FIND = load('sources/finds/pins.json')['pins']; later = {(q[1], q[2], q[3]) for q in FIND}
+for p in P:
+    if (p[0], p[2], p[3]) not in later: by[CATS[p[1]]].append(p)      # places from sources/finds/ take no amounts, so the keys below stay the same
 def picture(shot):
     out = shot.rsplit('.', 1)[0].replace('gta6-', 'g-') + '.webp'
     if not shot: return ''
@@ -38,6 +40,7 @@ for i, t, n, x, y, d, shot in load('sources/openmap/locations.json'):
     if k in out and out[k][2] in 'kt' and v[2] == 'v': pass            # the vault says more than the teller
     elif k in out: lost.append(('twice', n, v, out[k])); continue
     out[k] = v
+more += [[t, n, x, y, d, None, None, '', '', picture(shot)] for t, n, x, y, d, shot in FIND if t == 'stash']      # nobody wrote down an amount
 res = {'pins': out, 'more': more}
 # sources/money/: amounts from guides, each checked against a second one (`sure`). The page gets the short form:
 # cars name -> [least, most, sure, who buys (index into buyers), cost to register if vehicle-models.json has none]; `typical` = first sale, clean car, Chapter 3 or later
@@ -49,6 +52,14 @@ for n, c in C['cars'].items():
     r = [a, b, int(c['sure']), who.index(c['buyer'])]; s = c.get('registerSeen')
     if not reg.get(n) and isinstance(s, int) and c['sure']: r.append(s)
     res['cars'][n] = r
+# prices of cars the guides had none for: one car database saw them, so they stay marked as not sure
+V = {m[0]: m for m in load('site/vehicle-models.json')}; TOY = ('Boats', 'Planes', 'Helicopters'); seen = {n: q['sell'] for n, q in load('sources/finds/ratings.json')['cars'].items() if q.get('sell')} | {q['name']: q['sell'] for q in load('sources/finds/standouts.json')['cars'] if q.get('sell')}
+res['nobody'] = sorted({*res['nobody'], *(q['name'] for q in load('sources/finds/standouts.json')['cars'] if V[q['name']][1] in TOY)})
+for n, a in seen.items():
+    if n not in res['cars'] and n not in res['nobody'] and V[n][1] not in TOY: res['cars'][n] = [a, a, 0, 0]
+# who buys follows from the tracker wherever we know it: all prices checked twice agree with this
+for n, r in res['cars'].items():
+    if r[3] == 0 and n in V: r[3] = {'N': 1, 'S': 2, 'A': 4}.get(V[n][6], 0)
 SELL = 'cards doubloons kenton-treasures meteorites cocaine-flamingos rare-animals'.split(); res['types'] = {}
 for k, t in [*J['types'].items(), *B['types'].items(), ('vault', B['other']['bank-vaults'])]:
     if not t['max'] or k in ('pool', 'contact-cars'): continue

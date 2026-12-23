@@ -11,10 +11,11 @@ I had Claude build this for fun while I was playing. If you find it helpful, you
 ## What it does
 
 - Type anything, even misspelled, and the map flies there
-- 19 secrets with steps that stay hidden until you ask
+- 41 secrets with steps that stay hidden until you ask
 - What heists, robberies, hidden cash and cars pay
 - All 480 collectible cards, treasure, safes, keypad codes, stunt jumps and more
-- 437 vehicles and where they stand, with speed, tracker and price where known
+- 542 vehicles and where they stand, with speed, tracker and price where known, and the kits that make some of them the fastest in the game
+- What finding things unlocks: the Cheetah 1010 behind five murals, the Ahol Blista behind the street art, and more
 - Routes by road, step by step
 - "Where am I?": take a photo of your map and it looks for your position. The photo never leaves your phone
 - A daily photo game: guess where in Leonida a picture was taken
@@ -27,7 +28,7 @@ These help most right now:
 
 - Photos of a TV or monitor with the full in-game map open, to test "Where am I?" with real pictures
 - Trackers and prices of vehicles that still say "not known"
-- Pictures of the 79 vehicles that have none
+- Pictures of the 80 vehicles that have none
 
 ## Run it
 

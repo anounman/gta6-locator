@@ -1,19 +1,22 @@
 """Give pins and vehicles a photo and a finder's note. Run after 3_vehicles.py. Writes site/photos.json and site/p/.
 python3 tools/4_photos.py <Leonida-Map>/public/screenshots <gtadb.org>/map/photos/6 <sharpened photos from tools/sharpen.py>        Needs: pip install pillow
+Pictures that are there already stay as they are; add --all to draw every one again.
 sources/photo-review.json: what people saw when they looked at every picture: star, weak, drop, wrong (not that vehicle), game, adult. drop, wrong and adult are never used.
 Notes and which photo belongs where: Open GTA 6 Map (CC BY 4.0) and GTADB (CC BY 4.0). The pictures show game footage of Rockstar Games.
-photos.json: pins {key: [file, note, near?]}, models {name: [file, kind]}, spots {vehicle key: [file, note]}, marks [[x, y, name, file]]
-near: the photo shows this building next to the pin. kind: 0 the vehicle, 1 its regular version, 2 a customised one."""
+photos.json: pins {key: [file, note, near?]}, models {name: [file, kind, other?]}, spots {vehicle key: [file, note]}, marks [[x, y, name, file]]
+near: the photo shows this building next to the pin. kind: 0 the vehicle, 1 its regular version (other: no, a one-off with this name), 2 a customised one."""
 import collections, json, math, os, re, sys, unicodedata
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image, ImageStat
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SHOTS, BUILD, SHARP = sys.argv[1:4]; OUT = ROOT + '/site/p/'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SHOTS, BUILD, SHARP = [a for a in sys.argv[1:] if a != '--all'][:3]; OUT = ROOT + '/site/p/'
 load = lambda f: json.load(open(ROOT + '/' + f))
 def norm(s):
     s = unicodedata.normalize('NFD', s.replace('Ü', 'U')).encode('ascii', 'ignore').decode().lower().replace("'", '').replace('.', '')
     return re.sub(r'[^a-z0-9]+', ' ', s).strip()
 C = [dict(id=i, type=t, name=n, x=x * 32 - 16384, y=16384 - y * 32, note=d, shot=s) for i, t, n, x, y, d, s in load('sources/openmap/locations.json')]
 P, META, V, VP = load('site/places.json'), load('site/meta.json'), load('site/vehicle-models.json'), load('site/vehicles.json')
+# later finds (sources/finds/) name their own photo
+FOUND = {f'{t}:{x}:{y}': f for t, _, x, y, _, f in load('sources/finds/pins.json')['pins']}; NEWC = load('sources/finds/standouts.json')['cars']; ONES = {q['name']: q.get('photo') for q in NEWC}; BASE = {q['name']: q['base'] for q in NEWC}
 CARD = {'jack-of-hearts': 'Jack Of Hearts', 'nine1nine': 'Nine1nine', 'delights': 'Delights', 'hooker': 'Americas Next Top Hooker', 'ratface': 'Legends Of Ratface', 'eduni': 'Ed Comics', 'amhero': 'Right Wing', 'bywrestling': 'Backyard Wrestling', 'clubfutbol': 'Vice City Club De Futbol', 'flamingos': 'Vice City Flamingos', 'manatees': 'Vice City Manatees', 'narcos': 'Vice City Narcos', 'penetrators': 'Liberty City Penetrators', 'swingers': 'Liberty City Swingers', 'wrath': 'Liberty City Wrath', 'corkers': 'Los Santos Corkers', 'panic': 'Los Santos Panic', 'pounders': 'Los Santos Pounders'}
 CLOTHES, VEH = ['Clothes shop', 'Clothing Pickups'], {'Standout vehicle', 'Vehicle request', 'Vehicle spawn', 'Wyman Car'}
 TYPES = {'cards-' + k: [v + ' card', 'Collectible card'] for k, v in CARD.items()} | {
@@ -80,18 +83,25 @@ def place_shot(c, cat):   # dancer cards: only pictures of the place, not close-
     if cat not in ('cards-jack-of-hearts', 'cards-nine1nine', 'cards-delights', 'cards-hooker'): return True
     w, h = Image.open(f"{SHOTS}/{c['shot']}").size
     return w / h > 1.5 and c['shot'] not in CLOSE
+# looked at by hand: the row of the open map that belongs to this pin, and what to say
+HAND = {'unique-weapons:-2610:1391': ('gta6-weapon-spawn-050.webp', 'In the safe. The door and the safe both need a code: 789987 for the door, 031462 for the safe. Both come from an open player map, we could not check them.'),
+        'unique-weapons:-2623:1371': ('gta6-weapon-spawn-020.webp', 'In the cage inside the warehouse. A stack of boxes blocks it: move them with the forklift.'),
+        'easter-eggs:-2550:-2335': (None, 'Climb the mast to the top platform and throw an egg from the nest. A short scene follows.')}
 pins = {}; own = collections.Counter(); tot = collections.Counter()
 for p in P:
     cat = META['cats'][p[1]][0]; key = p[6] if len(p) > 6 and p[6] else f'{cat}:{p[2]}:{p[3]}'; tot[cat] += 1; f = n = ''; near = 0
     if cat == 'landmark' or META['cats'][p[1]][2] == 'build':
         b = building(p[2], p[3], 12)
         if b: f = keep(b[1][4], 'b-' + b[1][3] + '.webp', 1280)
-    if not f and cat in TYPES:
+    if not f and key in FOUND:
+        if FOUND[key] and out_name(FOUND[key]) not in NO | WRONG: f = keep(f"{SHOTS}/{FOUND[key]}", out_name(FOUND[key]), 960)
+    elif not f and cat in TYPES:
         q = [c for d, c in around(p[2], p[3], WIDE.get(cat, 40)) if c['type'] in TYPES[cat]]
         if cat.startswith('cards-'): who = set(norm(p[0]).split()); q.sort(key=lambda c: -len(who & set(norm(c['name']).split())))
         if q:
             n = next((t for t in (note(c, p[0]) for c in q[:1]) if t), ''); s = next((c for c in q[:3] if usable(c) and out_name(c['shot']) not in WRONG and place_shot(c, cat)), None)
             if s: f = shot(s)
+    if key in HAND: h, n = HAND[key]; f = keep(f'{SHOTS}/{h}', out_name(h), 960) if h else f
     if f: own[cat] += 1
     else:
         b = building(p[2], p[3], 70)
@@ -110,6 +120,9 @@ at = collections.defaultdict(list)
 for q in VP['pts']: at[q[0]].append(q)
 regular = {norm(v[0]): v[0] for v in V if not v[8]}
 for i, v in enumerate(V):
+    if v[0] in ONES:                     # looked at one by one: its own photo or none
+        if ONES[v[0]] and out_name(ONES[v[0]]) not in NO | WRONG: models[v[0]] = [keep(f"{SHOTS}/{ONES[v[0]]}", out_name(ONES[v[0]]), 1280), 0]
+        continue
     w = set(norm(v[0]).split()); yr = {t for t in w if YEAR.match(t)}; core = w - yr; best = None
     for c in cars:
         if (v[0], c['shot']) in BAD or out_name(c['shot']) in WRONG: continue
@@ -123,28 +136,30 @@ for i, v in enumerate(V):
             for d, c in around(q[1], q[2], 45):
                 if c in cars and (c['w'] & core) - MAKES: best = (0, c, 0); break
     if best: models[v[0]] = [shot(best[1], 1280), best[2]]
+SPECIAL = {models[v[0]][0]: v[0] for v in V if v[8] and v[0] in models}      # pictures of a one-off, never to be called the regular version
 for v in V:                              # still nothing: the regular version of a one-off, or its closest relative
     if v[0] in models: continue
-    w = [t for t in norm(v[0]).split() if not YEAR.match(t)]; tail = w[-1]; make = w[0]; cand = []
+    w = [t for t in norm(v[0]).split() if not YEAR.match(t)]; tail = w[-1]; make = w[0]; cand = []; two = set(w[-2:]) if tail.isdigit() else {tail}
     for o in V:
         if o[0] == v[0] or o[0] not in models or models[o[0]][1] == 1: continue
         ow = [t for t in norm(o[0]).split() if not YEAR.match(t)]
-        if o[1] == v[1] and len(tail) > 3 and tail in ow and (make == ow[0] or v[8]): cand.append((models[o[0]][1], len(ow), o[0]))
-    if cand: models[v[0]] = [models[min(cand)[2]][0], 1]
+        if o[1] == v[1] and len(tail) > 3 and two <= set(ow) and (make == ow[0] or v[8]) or o[0] == BASE.get(v[0]): cand.append((models[o[0]][0] in SPECIAL, o[0] != BASE.get(v[0]), models[o[0]][1], len(ow), o[0]))
+    if cand: f = models[min(cand)[-1]][0]; models[v[0]] = [f, 1] + ([SPECIAL[f]] if f in SPECIAL else [])
 print('vehicles', len(V), 'with photo', len(models), 'by kind', collections.Counter(m[1] for m in models.values())); print('none:', [v[0] for v in V if v[0] not in models])
 spots = {}
 for q in VP['pts']:
     v = V[q[0]]; core = {t for t in norm(v[0]).split() if not YEAR.match(t)} - MAKES
     for d, c in around(q[1], q[2], 40):
         if c in cars and c['w'] & core and out_name(c['shot']) not in WRONG:
-            spots[f"veh:{norm(v[0]).replace(' ', '-')}:{q[1]}:{q[2]}"] = [shot(c), note(c, v[0])]; break
+            spots[f"veh:{norm(v[0]).replace(' ', '-')}:{q[5] if len(q) > 5 else f'{q[1]}:{q[2]}'}"] = [shot(c), note(c, v[0])]; break
 # ---- buildings to steer by: named, with a photo, thinned to one per 220 m
 marks = []; BIG = {'stadium', 'airport', 'bridge', 'hotel', 'casino', 'tower', 'church', 'lighthouse', 'mall', 'museum', 'theater', 'monument', 'hospital', 'prison', 'marina', 'park', 'attraction', 'landmark', 'gas', 'restaurant', 'motel'}
 for b in sorted(B, key=lambda b: -len(BIG & set(b[5]))):
     if not b[2] or 'nnamed' in b[2] or b[2].lower().startswith('unknown') or any(math.hypot(b[0] - m[0], b[1] - m[1]) < 220 for m in marks): continue
     marks.append([round(b[0]), round(b[1]), b[2], keep(b[4], 'b-' + b[3] + '.webp', 1280)])
 json.dump(dict(pins=pins, models=models, spots=spots, marks=marks), open(ROOT + '/site/photos.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-list(pool.map(write, used.items(), chunksize=40))
+list(pool.map(write, [j for j in used.items() if '--all' in sys.argv or not os.path.exists(OUT + j[0])], chunksize=40))
+money = {q[9] for q in load('site/money.json')['more']} if os.path.exists(ROOT + '/site/money.json') else set()       # pictures of 9_money.py
 for f in os.listdir(OUT):
-    if f not in used: os.remove(OUT + f)
+    if f not in used and f not in money: os.remove(OUT + f)
 print('spots', len(spots), 'marks', len(marks), 'files', len(used), sum(os.path.getsize(OUT + f) for f in used) // 1048576, 'MB, photos.json', os.path.getsize(ROOT + '/site/photos.json') // 1024, 'KB')

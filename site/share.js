@@ -57,7 +57,7 @@ let api;
 const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
 const near=(l,x,y)=>l.reduce((b,t)=>{const d=Math.hypot(t.x-x,t.y-y);return d<b[1]?[t,d]:b},[null,1e9]);
 const towns=min=>api.towns.filter(t=>!/County|Raceway|Airport|Retreat|Links|District/.test(t[0])&&(t[3]||0)>=min).map(t=>({n:t[0],x:t[1],y:t[2]}));
-function findIt(x,y){if(x==null)return null;const[t,d]=near(towns(0),x,y);return t&&[d<1300?'Find it in':'Find it near',t.n]}
+function findIt(x,y,a=''){if(x==null)return null;a=a.split(',')[0];if(a&&!/County|^Off |\?/.test(a))return['Find it in',a];const[t,d]=near(towns(0),x,y);return t&&[d<1300?'Find it in':'Find it near',t.n]}
 const GROUND=["Hank's Waffles",'Lucky Plucker','Mart Nouveau','Vercetti Estate',"Lou's Restaurant",'Down the Hatch',"Captain O'Malley Marina","William's Sportswear",'Key Lento Kahuna',"Redshaw's Gas & General Store",'Wiener Club',"Frank's Waffles",'Genesis Motel','Fontana Motorsports','Tisha-Wocka Flea Market','Casas del Sol','City Hall','Bao Hound','Wonder Whale Statue','Pearl Hotel & Restaurant','Tallaloko Lakeside Resort',"Merlin's Palace Casino","Tucker's Farmshop"],
   WATER=['Shoreline Market','Bocamar Bridge','Dock Ring','Bitehouse','Bobcat Key Experimental Home','La Costa','Train Bridge','Emerald Bridge'],
   SKY=['Coral Wharf Hotel & Marina','Bocamar Bridge','The Sumerian','Hamlet Water Tower','Dock Ring','The Monument of Leonidan Supremacy','Pelican Valley Observation Tower','Heathcliff Heights'];
@@ -98,7 +98,7 @@ function strip(g,y,h,small,big,more){g.fillStyle=SIG;shape(g,[[0,y],[W-60,y],[W-
 function facts(g,y,h,c){const L=[];if(c.spd!=null)L.push(['Speed out of 10',c.spd.toFixed(1),1.35]);L.push(['Tracker',...TRACK[c.tr]||TRACK['?']]);if(c.reg)L.push(['To register','$'+num(c.reg)]);if(L.length<3&&c.han!=null)L.push(['Handling',c.han.toFixed(1)]);if(L.length<3&&c.spots>1)L.push(['Places to look',num(c.spots)]);
   const n=L.length,w=(W-120-(n-1)*24)/n;L.forEach((q,i)=>{const x=60+i*(w+24),tr=q[0]==='Tracker';g.fillStyle=tr?q[2]:'#ffffff40';g.fillRect(x,y,w,6);say(g,q[0],x,y+46,29,SOFT,{wt:500,fam:B,max:w});if(tr){const ph=h-66;g.fillStyle=q[2];cut(g,x,y+64,w,ph,18);g.fill();say(g,q[1],x+18,y+64+ph*.5+Math.min(72,ph*.62)*.36,Math.min(72,ph*.62),q[3],{wt:900,max:w-42})}else say(g,q[1],x,y+h,i===0&&q[2]?(h-56)*1.24:Math.min(100,(h-56)*1.1),'#fff',{wt:900,max:w})})}
 const mark=p=>p.mark!=null||/build|landmark|^place|station|terminal|airport|marina|golf/i.test(p.kind||'')&&!/gas/i.test(p.kind)||api.marks.some(m=>m.f===p.f&&m.n===p.n);
-async function drawCard(g,H,o){const S=H>1700,T=S?170:0,F=S?H-250:H-92,c=o.car,p=o.place,s=o.secret,q=c||p||s,x=c?c.x:p?.x??s?.x,y=c?c.y:p?.y??s?.y,where=!o.hide&&findIt(x,y);
+async function drawCard(g,H,o){const S=H>1700,T=S?170:0,F=S?H-250:H-92,c=o.car,p=o.place,s=o.secret,q=c||p||s,x=c?c.x:p?.x??s?.x,y=c?c.y:p?.y??s?.y,where=!o.hide&&findIt(x,y,(c||p)?.a);
   const stripH=112,sy=F-stripH-34,info=c&&(c.tr!=='?'||c.spd!=null),fh=info?172:0,fy=sy-fh-(info?32:0);const hide1=s?'I know how. Do you?':'I found it. Can you?',kind=p&&/^(.*\S)\s+-\s+(.*)$/.exec(o.name),tint=kind&&COLOUR.test(kind[2]),nm=(tint?kind[1]:o.name).replace(/\s+-\s+/g,' ');
   g.fillStyle=INK;g.fillRect(0,0,W,H);
   const bar=()=>where?strip(g,sy,stripH,where[0],where[1],c&&c.spots>1&&`and ${num(c.spots-1)} more ${c.spots===2?'spot':'spots'}`):strip(g,sy,stripH,'',hide1);

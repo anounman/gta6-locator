@@ -536,7 +536,7 @@
   {
    "name": "Tyrone: Kitty Litter labs",
    "min": 2000,
-   "max": 2500,
+   "max": 3000,
    "note": "For each lab you destroy.",
    "from": "Tyrone",
    "confidence": "good",

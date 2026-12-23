@@ -22,24 +22,24 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 |---|---|---|
 | 1 | Interactive GTA 6 map with search: enter a name, see where it is | Done |
 | 2 | Find all collectible cards (Capri construction site was only an example) | Done: all 18 sets, 480 cards |
-| 3 | Add other hidden things from the internet | Done: 19 step-by-step secrets, plus treasure, scans, keypad codes, unique weapons and more |
+| 3 | Add other hidden things from the internet | Done: 41 step-by-step secrets, plus treasure, scans, keypad codes, unique weapons and more |
 | 4 | Publish the basic locator first, then keep adding features | Done, three versions so far |
-| 5 | **Top priority:** find cars, including those with advanced trackers | Done: 437 vehicles, 8,751 spots. The data also holds two rental places as vehicles; `real()` leaves them out |
+| 5 | **Top priority:** find cars, including those with advanced trackers | Done: 542 vehicles, 8,858 spots, 282 of them one-offs with their in-game set. The data also holds two rental places as vehicles; `real()` leaves them out |
 | 6 | Filter vehicles by tracker, speed, bikes and so on, "as many filters as we can" | Done: tracker, 21 types, one-offs, minimum speed, 7 sort orders, 9 presets. More filters are welcome |
 | 7 | Take information from Reddit and X | **Partly.** Data came from open datasets and guide sites. Reddit and X threads were not read directly |
 | 8 | **Lowest priority:** "Where am I": take or upload a photo of the in-game map and find the position. No API, no LLM, in the browser with WebAssembly. Must cope with players who have not opened the whole map | **In the page**, tested with simulated photos only. Needs real ones. See below |
 | 9 | Hints on where to look when that part of the in-game map is still locked | Done: whole-map view as locked, unlocked close-up, highway, coast and landmark hints |
 | 10 | Photo of the player's own map, with an interactive route drawn on it | Done: by road, step by step, also on the big map without a photo |
-| 11 | Photos everywhere, not text only | About 5,600 of 8,440 pins and 360 of 437 vehicles have one, 206 vehicles as a clean cut-out. The rest still need a source |
+| 11 | Photos everywhere, not text only | About 5,900 of 8,950 pins and 462 of 542 vehicles have one, 206 vehicles as a clean cut-out. The rest still need a source |
 | 12 | Tips for cards, secrets and so on, hidden until a button is pressed | Done: about 3,400 tips from open map data, plus break-in and robbery tips from guide sites in `site/tips.json`. Not from Reddit, see below |
-| 14 | Show what a robbery, heist or car pays | Done: takes from open map data; car prices (211 of 437), heists, side jobs, collectibles and secrets from guides, each checked against a second one. "What pays best" page |
-| 15 | Things to find before a car can be taken (Thrax: 10 of 15 No Flusher tags), on the map, only when asked for | Done for the Thrax, the only such car we know |
+| 14 | Show what a robbery, heist or car pays | Done: takes from open map data; car prices (357 of 542, about half checked against a second source, the rest marked as one source only), heists, side jobs, collectibles and secrets from guides, each checked against a second one. "What pays best" page |
+| 15 | Things to find before a car can be taken (Thrax: 10 of 15 No Flusher tags), on the map, only when asked for | Done: 4 secrets and 13 more lists (`sources/finds/needs.json`): the Thrax, Cheetah 1010, Ahol Blista, Wyman's and Papa Audacity's vehicles, cheats |
 | 13 | Host it on Vercel and keep updating it | Done: https://www.vicefinder.site (the user's own domain), updated by every push to the publishing branch |
 
 ## What to do next
 
 1. Test the locator with **real** photos. So far it has only seen simulated ones (details below). Ask the user for two or three.
-2. Reddit refuses Claude's web tools, so its tips can only come from threads or screenshots the user shares. Use guide sites otherwise, for vehicle spots, trackers and corrections (request 7), and fill the 219 vehicles whose tracker is unknown. Most of those are boats, work vehicles and one-offs.
+2. Reddit refuses Claude's web tools, so its tips can only come from threads or screenshots the user shares. Use guide sites otherwise, for vehicle spots, trackers and corrections (request 7), and fill the 18 vehicles whose tracker is unknown.
 3. More vehicle filters if data allows: number of seats, trunk slots, drivetrain, Key Cloner needed, chapter available, sell price.
 
 ## Files
@@ -57,21 +57,23 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | `site/n/` | Night version of `site/g/`, same file names. From `tools/7_night_tiles.py` |
 | `site/fonts/` | Barlow and Big Shoulders (Google Fonts, open licence) |
 | `site/meta.json` | Pin groups, pin types, area names, towns |
-| `site/places.json` | 8,440 pins: `[name, typeIndex, x, y, areaIndex, note, key?]` |
-| `site/guide.json` | Secrets guide: `t` title, `w` when, `h` steps, `r` reward, `p` pin keys, `o` 1 if the stops have an order, `n` and `k`: how many of what must be found before the car opens (`needs()` in the page) |
+| `site/places.json` | 8,901 pins: `[name, typeIndex, x, y, areaIndex, note, key?]` |
+| `site/guide.json` | Secrets guide: `t` title, `w` when, `h` steps, `r` reward, `p` pin keys, `o` 1 if the stops have an order, `n` and `k`: how many of what must be found before the car opens (`needs()` in the page), `c` what you get, `e` the pin where you get it, `d` what to do with each. New secrets go to the end: links hold the number |
 | `site/vehicle-models.json` | `[name, class, speed, accel, handling, offroad, tracker, registerCost, oneOff, ratingsAreFromBaseModel]` |
-| `site/vehicles.json` | `areas`, and `pts`: `[modelIndex, x, y, areaIndex, flag?]`. Flag 1 Randy's Wish List, 2 Moses, 3 approximate |
+| `site/vehicles.json` | `areas`, and `pts`: `[modelIndex, x, y, areaIndex, flag?, oldPlace?]`. Flag 1 Randy's Wish List, 2 Moses, 3 approximate. `oldPlace` (`x:y`) stays in the key of a spot whose place was corrected, so nobody loses a tick |
+| `site/extra.json` | Loaded with the photos, after the first screen: `ones` (one-offs: set, how to get it, what it needs, code, edition, secret), `kit` and `tuned` (faster with parts), `needs` (what finding things gives). From `tools/3_vehicles.py` |
+| `sources/finds/` | Found in December 2026, with sources in each file: `standouts.json` (one-offs, exact places, sets), `ratings.json`, `tuned.json`, `pins.json`, `secrets.json`, `needs.json`. Read by tools 2, 3, 4 and 9. Edit these, not the files in `site/` |
 | `site/t/` | Base map tiles, 2048 px WebP, `{zoom}_{x}_{y}` |
 | `tools/1_places.py`, `2_secrets.py`, `3_vehicles.py` | Regenerate all JSON. **Always run all three, in order**: each builds on the last. Checked: they reproduce the current files exactly |
-| `site/photos.json`, `site/p/` | Photos and tips. `pins` by pin key: `[file, tip, near?]`, `models`, `spots`, `marks` (landmark buildings). From `tools/4_photos.py` |
+| `site/photos.json`, `site/p/` | Photos and tips. `pins` by pin key: `[file, tip, near?]`, `models` by name `[file, kind, other?]` (kind 1: borrowed from the regular version or, with `other`, from that other one-off; the page and the read pages say so), `spots`, `marks` (landmark buildings). From `tools/4_photos.py` |
 | `site/og.jpg`, `icon-*.png`, `app.webmanifest` | Preview picture for shared links, home screen icon. From `tools/10_preview.py`. The address of `og.jpg` in `index.html` is fixed: change it if the site moves |
-| `site/cars/`, `cards/`, `secrets/`, `banks/` and the other folders with an `index.html` | 259 pages to read, for search engines, shared links and people without JavaScript. **Made by `tools/11_pages.py`, never edit them by hand.** Also made by it: `site/m/` (small maps, and in `m/r/` small copies of the photos for the lists), `site/og/` (preview pictures), `move.js` (copy of the script at the top of `index.html`), `sitemap.xml`, `robots.txt`, `404.html`, and the text between `<!--pages:start-->` and `<!--pages:end-->` in `index.html` |
+| `site/cars/`, `cards/`, `secrets/`, `banks/` and the other folders with an `index.html` | 453 pages to read, for search engines, shared links and people without JavaScript. **Made by `tools/11_pages.py`, never edit them by hand.** Also made by it: `site/m/` (small maps, and in `m/r/` small copies of the photos for the lists), `site/og/` (preview pictures), `move.js` (copy of the script at the top of `index.html`), `sitemap.xml`, `robots.txt`, `404.html`, and the text between `<!--pages:start-->` and `<!--pages:end-->` in `index.html` |
 | `site/page.css` | The one style sheet of those pages. Edit it directly |
 | `tools/11_pages.py`, `pages.json` | Makes them from the JSON files. Run it **last, after `9_money.py`, and after every change to the data, to `page.css` or to the sources panel in `index.html`**: `python3 tools/11_pages.py` (Playwright and Pillow; a full run takes about two minutes, later runs only do what changed). `--text` skips the preview pictures, a number such as `45` stops drawing them after so many seconds and goes on next time. `pages.json` remembers what the script made: it removes only those files, and a page gets a new date only when its content changed |
 | `tools/sharpen.py` | Enlarges the small 320x180 photos four times. Run it before `4_photos.py`, which takes its output folder as third argument. Takes about an hour, can be stopped and started again. Give the same folder to `9_money.py` as second argument |
-| `sources/photo-review.json` | What reviewers said about each photo. `4_photos.py` never uses `drop`, `wrong` and `adult`, prefers `star` and avoids `weak`. `game` marks photos fit for a guessing game |
+| `sources/photo-review.json` | What reviewers said about each photo. `4_photos.py` never uses `drop`, `wrong` and `adult`, prefers `star` and avoids `weak`. Photos that are there already are kept, `--all` draws every one again. `game` marks photos fit for a guessing game |
 | `site/tips.json` | Hand-written tips: `types` by pin type, `names` by vehicle or pin name, `vehicle` for any locked car. Only facts that guides agree on |
-| `site/money.json` | What places pay: `pins` by pin key `[least, most, how, security]`, `cars` (name, least, most, sure, buyer, cost to register), `types`, `heists`, `work`, `secrets`, `fences`, `more` = 40 places with money that `places.json` does not have (hidden cash, two banks, some safes). From `tools/9_money.py` (run last), which also explains the codes; the guide figures and their sources are in `sources/money/`. The page adds `more` to its pins as it loads |
+| `site/money.json` | What places pay: `pins` by pin key `[least, most, how, security]`, `cars` (name, least, most, sure, buyer, cost to register), `types`, `heists`, `work`, `secrets`, `fences`, `more` = 48 places with money that `places.json` does not have (hidden cash, two banks, some safes). From `tools/9_money.py` (run last), which also explains the codes; the guide figures and their sources are in `sources/money/`. The page adds `more` to its pins as it loads |
 | `site/roads.json`, `site/route-worker.js` | Road network and the route finder. From `tools/5_roads.py`; add `--trace` to redo `sources/openmap/links.json` from `sources/day.npy` (about 70 s) |
 | `site/g/` | Second map style, close to the in-game look. From `tools/6_game_tiles.py` |
 | `sources/openmap/` | Roads, land and place list from Leonida-Map, landmarks from GTADB |
@@ -89,9 +91,11 @@ Tracker codes: `N` none, `S` standard, `A` advanced, `V` varies or guides disagr
 - **Coordinates:** the game's own metres, x east, y north. The tiles cover x -12288..4096 and y 12288..-9216. Zoom 4 is 1 px per metre.
 - **Map:** a small custom canvas engine (pan, pinch, wheel, inertia, tile cache, pins). No Leaflet. Small pins are drawn in batches by colour so thousands stay smooth.
 - **Search:** `search()` matches word starts across name, type, group and area, then falls back to edit distance for misspellings, then to partial matches. A town in the query boosts pins in that town.
+- **Also found by search:** secrets, lists to tick off and pages such as Fastest cars (`xtra()`). A number such as `9.2` is taken as a speed.
+- **Lists to tick off** (`needs()`): the order is made when the list opens and stays while it is open. A route started there comes back to it, and "Done, next one" goes on to the nearest one left.
 - **What is drawn:** `vlist` (vehicle view) wins over `hits` (search or guide), which wins over `on` (chosen pin types).
 - **First screen:** with nothing chosen (`plain()`), the map shows photos of landmarks instead of thousands of dots.
-- **Sheets:** one bottom sheet (left panel on desktop) driven by `show(mode, title, sub, html, small, options)`. It stops at `peek`, `half` or `full` (`snap()`). Pages about one thing (`det()`) show a picture on top (`top()`, `popOf()`) and four buttons at the bottom (`acts()`, `wire()`). `back` and `ret` hold what the close button returns to. The phone's back button closes one page.
+- **Sheets:** one bottom sheet (left panel on desktop) driven by `show(mode, title, sub, html, small, options)`. It stops at `peek`, `half` or `full` (`snap()`). Pages about one thing (`det()`) show a picture on top (`top()`, `popOf()`) and four buttons at the bottom (`acts()`, `wire()`). `back` and `ret` hold what the close button returns to. The phone's back button closes one page, in the same way as Close (`closeIt()`): every page that opens over another one has its own step in the history (`steps()`, `deep`, `lvl`), and a list comes back where it was left (`left`).
 - **Links:** `#car/<name>`, `#pin/<key>`, `#place/<key>`, `#secret/<number>`, `#need/<number>`, `#cash`, `#play`, `#dare/...`, `#film`, `#cars`, `#cars/<preset number, tracker code or all>`, `#secrets`, `#set/<pin types or groups, with commas>` open that page (`byHash()`). Build them with `link()`: it uses the page's own address, except on any `vercel.app` address, where it gives `https://www.vicefinder.site/`: some of those ask visitors to log in.
 - **Pages to read:** every secret, and every vehicle with a picture and two of rating, tracker and price, has its own page. The rule is `paged()` in `index.html` and `page` in `tools/11_pages.py`; the smoke test compares them. Share buttons give out that page, everything else a `#` link. All old `#` links keep working. A visitor who comes from such a page gets back to it with one Back (`enter()`, `land`).
 - **Rules for those pages:** facts only from the JSON files, unknown stays "not known", steps and story missions stay in `<details>` with `data-nosnippet`, "all" only where our count is the usual one (cards, stunt jumps, doubloons, No Flusher tags), codes and mission names never outside `<details>` (the smoke test checks the ones we know), and we say what we do not know, not what nobody knows, addresses never change once published.
@@ -128,7 +132,7 @@ Keep the credits in the page ("Fan map, sources").
 | Collectibles, vehicles, weapons, loot boxes | https://jeanropke.github.io/GTAVIMap/ | Its data may be reused, its source code may not |
 | Stores, notes, sorting | https://gta6help.com/map/data/ | CC BY 4.0 |
 | Ratings | https://meowdb.com/gta6/best-cars and guide sites | Facts, credited in the page |
-| Trackers and fees | gtacarclub.app, conquestcapped.com, howtovideogame.com | Facts, credited in the page |
+| Trackers and fees, one-off sets, tuned speeds | gtacarclub.app, conquestcapped.com, howtovideogame.com, gtaboss.gg, gtabase.com, allthings.how | Facts, credited in the page |
 | Money | Robbery takes: Leonida-Map (CC BY 4.0). Prices and payouts: guide sites named in `sources/money/` | Facts, credited in the page |
 | Secret steps | sixshore.com, strategyguides.app, rarethief.com, grandtheft.fyi | Rewritten in our own words |
 
@@ -141,8 +145,9 @@ To fetch the base map repo without its 5 GB: `git clone --depth 1 --filter=blob:
 - Routes follow roads traced from the community map, so the game's own GPS may choose others. A few roads are not joined.
 
 - The base map is drawn by the community, so some streets differ from the game. Pin positions are the game's.
-- Eight one-off cars have approximate spots (flag 3): Black Widow Emerus, Splattered Vitello, Status RSX, Tsunami Zorrusso, Valiant Tempesta, Gold Rope Infernus, Enforcer Coquette, Class Act Comet.
-- Lustrous Toros and Cheetah 1010 have ratings but no position, so they are missing.
+- One one-off has an approximate spot (flag 3): KD's SFB 1000. Four come from a job and have no place at all: AudaCity Sanchez, AudaCity Sandking, Cellerica Caddy, Yago's Elegy.
+- Many of the newer ratings, trackers and prices come from one vehicle database only. Where it disagreed with what we had, ours stayed.
+- Tuned speeds (`tuned.json`) are only the ones somebody tested or saw. Do not calculate others.
 - Regular cars are possible spawn points, not guaranteed.
 - Guides disagree on some trackers and ratings. The '96 Infernus is listed at both 7.1 and 8.6 speed; the page uses 7.1.
 - The secrets came from guides, not from playing.
