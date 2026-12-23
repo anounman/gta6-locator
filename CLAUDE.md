@@ -2,9 +2,9 @@
 
 Formerly "Leonida Finder", then "GTA 6 Locator" (the repository and the Vercel project still carry that name). An unofficial, fan-made interactive GTA 6 map. Type any name (town, card, car, shop, secret) and the map flies there. This folder is the full project, moved here from a Claude chat. Read this file first, then continue from "What to do next". Do not rebuild from scratch.
 
-- Live page (private to the owner): https://claude.ai/artifact/RJukX1zuWyxs6MUsxYABSp
+- Live: https://www.vicefinder.site. Code: https://github.com/anounman/gta6-locator (public, so write nothing here that is not for everybody)
 - Main user device: a phone, used beside the game. Design for about 390 px wide first, then desktop.
-- How the user likes to work: ship early, then keep adding features. They name things by voice or from YouTube, so spelling is often off.
+- Ship early, then keep adding features. People type names as they heard them, so search has to forgive spelling. It is a hobby project made for fun, not a product.
 
 ## Run it
 
@@ -46,6 +46,7 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 
 | Path | What it is |
 |---|---|
+| `README.md`, `CONTRIBUTING.md`, `docs/` | For visitors on GitHub |
 | `site/index.html` | The app: HTML and one script. **Edit this file directly**, it is not generated |
 | `site/style.css` | All styles of the app |
 | `site/play.js`, `play.css` | "Where in Leonida?", the daily five-photo game, and Dare a friend. Loaded only when opened |
@@ -151,7 +152,7 @@ Layout: thumb first. Main actions sit at the bottom, a tapped car shows speed, t
 
 ## Hosting on Vercel
 
-Project `gta6-locator`, linked to this GitHub repo. Domains: `www.vicefinder.site` is the main one, `vicefinder.site` forwards to it. Ticks are stored per address, so the two old addresses, `gta6-locator.vercel.app` and `gta6guru.vercel.app`, serve the same page: its first script packs their ticks into the link (`#move/...`) and passes them on. Do not turn them into plain redirects in Vercel, or people lose their ticks. Visits: Vercel Web Analytics (Analytics tab of the project); the page drops everything after `#` before it is sent. A push to its production branch (set in the Vercel project, currently `claude/blissful-mccarthy-hj2bfz`, because `master` only holds the README) goes live by itself. So run `tools/smoke.py` before every push. If you deploy with the command-line tool instead, use `--archive=tgz`: thousands of separate uploads trip Vercel's security check.
+Project `gta6-locator`, linked to this GitHub repo. Domains: `www.vicefinder.site` is the main one, `vicefinder.site` forwards to it. Ticks are stored per address, so the two old addresses, `gta6-locator.vercel.app` and `gta6guru.vercel.app`, serve the same page: its first script packs their ticks into the link (`#move/...`) and passes them on. Do not turn them into plain redirects in Vercel, or people lose their ticks. Visits: Vercel Web Analytics (Analytics tab of the project); the page drops everything after `#` before it is sent. A push to its production branch (set in the Vercel project, currently `claude/blissful-mccarthy-hj2bfz`, which `master` follows: push to both) goes live by itself. So run `tools/smoke.py` before every push. If you deploy with the command-line tool instead, use `--archive=tgz`: thousands of separate uploads trip Vercel's security check.
 
 ## If you republish to claude.ai
 
