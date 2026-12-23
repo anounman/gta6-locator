@@ -5,6 +5,6 @@
   "buildCommand": "",
   "outputDirectory": "site",
   "headers": [
-    { "source": "/(p|t|g|n|car|th|fonts)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }] }
+    { "source": "/(p|t|g|n|car|th|m|og|fonts)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }] }
   ]
 }

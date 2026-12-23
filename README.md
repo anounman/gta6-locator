@@ -14,7 +14,7 @@ I had Claude build this for fun while I was playing. If you find it helpful, you
 - 19 secrets with steps that stay hidden until you ask
 - What heists, robberies, hidden cash and cars pay
 - All 480 collectible cards, treasure, safes, keypad codes, stunt jumps and more
-- 439 vehicles with speed, tracker, price and where they stand
+- 437 vehicles and where they stand, with speed, tracker and price where known
 - Routes by road, step by step
 - "Where am I?": take a photo of your map and it looks for your position. The photo never leaves your phone
 - A daily photo game: guess where in Leonida a picture was taken

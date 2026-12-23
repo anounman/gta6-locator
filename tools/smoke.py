@@ -1,5 +1,5 @@
 """Quick check of the main flows on a phone-size screen. Start with: python3 tools/smoke.py"""
-import asyncio, base64, functools, http.server, json, os, re, threading, traceback
+import asyncio, base64, functools, html, http.server, json, os, re, threading, traceback, unicodedata
 from playwright.async_api import async_playwright
 SITE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site')
 class H(http.server.SimpleHTTPRequestHandler):
@@ -18,6 +18,46 @@ page = open(os.path.join(SITE, 'index.html')).read(); css = open(os.path.join(SI
 assert not re.search(r'border-radius:(?!0)', css + page) and '.arc(' not in page and '<circle' not in page
 cuts = json.load(open(os.path.join(SITE, 'cuts.json'))); assert {c[0] + '.webp' for c in cuts['cuts'].values()} == set(os.listdir(os.path.join(SITE, 'car'))); assert set(cuts['marks']) <= {m[3] for m in PH['marks']} and set(cuts['marks']) <= set(os.listdir(os.path.join(SITE, 'th')))
 for d in 'tgn': assert set(re.search(d.replace('n', 'g') + r":new Set\('([^']+)'", page)[1].split()) == {f[:-5] for f in os.listdir(os.path.join(SITE, d))} - {'1_0_0'}, d
+def written():
+    """The pages from tools/11_pages.py: every link and picture leads somewhere, and each page says once and clearly what it is about."""
+    WEB = 'https://www.vicefinder.site'; note = json.load(open(os.path.join(SITE, '..', 'tools', 'pages.json'))); at = lambda u: os.path.join(SITE, u.strip('/'), 'index.html') if u.endswith('/') else os.path.join(SITE, u.strip('/'))
+    gone = [f for f in note['files'] if not os.path.isfile(os.path.join(SITE, f))]; assert not gone, ('run tools/11_pages.py', gone[:5])
+    assert sorted(re.findall('<loc>(.*?)</loc>', open(os.path.join(SITE, 'sitemap.xml')).read())) == sorted(WEB + u for u in note['pages'])
+    folders = {'/' + os.path.relpath(d, SITE) + '/' for d, _, f in os.walk(SITE) if 'index.html' in f and d != SITE}; assert folders == set(note['pages']) - {'/'}, folders ^ (set(note['pages']) - {'/'})
+    assert WEB + '/sitemap.xml' in open(os.path.join(SITE, 'robots.txt')).read(); sheet = open(os.path.join(SITE, 'page.css')).read(); assert not re.search(r'border-radius:(?!0)', sheet) and 'light-dark(' not in sheet
+    head = re.search(r'<script>\n?(/\* The site moved.*?)</script>', page, re.S)[1].strip(); assert head in open(os.path.join(SITE, 'move.js')).read(), 'site/move.js is out of date: run tools/11_pages.py'
+    # codes from the tips, and the missions that open a robbery: never outside something closed. The door codes page is about codes, and 7304 is the name of a secret
+    tips, money = (json.load(open(os.path.join(SITE, f))) for f in ('tips.json', 'money.json')); said = json.dumps([[g['h'] for g in json.load(open(os.path.join(SITE, 'guide.json')))], tips['names'], [v[2] for v in money['secrets'].values()], [q[1:5] for q in money['more']]])
+    secret = set(re.findall(r'(?:code|password)s?\D{0,14}?\b(\d{4,9}|[A-Z]{6,})\b', said)) - {'7304'} | {'Credit Check', 'Coffee Break', "Where the Money Is", "Clonin' Keys", 'Twist Wrist'}; assert {'0212', '0072', '8554013', 'CLEAVES'} <= secret, secret
+    titles, texts, linked, cats = {}, {}, set(), json.load(open(os.path.join(SITE, 'meta.json')))['cats']
+    ids = {u: set(re.findall(r'\sid="([^"]+)"', open(at(u)).read())) for u in note['pages']}; cars = {re.sub('.*/cars/', '', u).strip('/') for u in folders if u.startswith('/cars/') and u != '/cars/'}; groups = {c[0] for c in cats} | {c[2] for c in cats} | {'stash'}
+    for u in [*note['pages'], '/404.html']:
+        t = open(at(u)).read(); one = lambda r: (re.findall(r, t, re.S) + [''])[0]
+        for l in set(re.findall(r'\s(?:href|src)="([^"]+)"', t)) | set(re.findall(r'url\(\'?(/[^)\']+)', t)):
+            l = html.unescape(l)
+            if u == '/' and not l.startswith('/'): continue
+            if l.startswith(('data:', 'http')) and not l.startswith(WEB): continue
+            path, _, h = l.replace(WEB, '').partition('#'); path = path or u; assert path.startswith('/') and os.path.isfile(at(path)), (u, l)
+            if path != u: linked.add(path)
+            if not h: continue
+            if path != '/': assert h in ids[path], (u, l); continue
+            k, _, v = h.partition('/'); assert k in ('play', 'cash', 'secrets', 'cars', 'car', 'secret', 'need', 'pin', 'set'), (u, l)
+            if k == 'set': assert set(v.split(',')) <= groups, (u, l)
+            if k in ('secret', 'need'): assert int(v) < 19
+            if k == 'cars': assert not v or v in ('all', *'NSAVM') or int(v) < 10, (u, l)
+        if u == '/404.html': assert 'noindex' in t; continue
+        n, d = html.unescape(one('<title>(.*?)</title>')), html.unescape(one('<meta name="description" content="(.*?)"')); assert 20 <= len(n) <= 65 and 70 <= len(d) <= 160, (u, len(n), n, len(d), d)
+        assert n not in titles and d not in texts, (u, n, titles.get(n), texts.get(d)); titles[n] = texts[d] = u
+        assert f'<link rel="canonical" href="{WEB}{u}">' in t and f'<meta property="og:url" content="{WEB}{u}">' in t and 'noindex' not in t, u
+        for j in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S): json.loads(j)
+        if u == '/': continue
+        assert len(re.findall('<h1[ >]', t)) == 1 and 'nofficial' in t and not re.search(r'>\s*(nan|null|undefined)\s*<', t) and 'border-radius' not in t, u
+        out = html.unescape(re.sub('<details.*?</details>', '', t, flags=re.S)); told = [w for w in secret if re.search(r'\b' + w + r'\b', out)]; assert u == '/door-codes/' or not told, (u, told); assert '…' not in out and '100% of the' not in out, u
+        for i in re.findall('<img [^>]*>', t): assert all(f' {a}=' in i for a in ('alt', 'width', 'height')), (u, i)
+        b = open(os.path.join(SITE, re.search('og:image" content="' + WEB + '/([^"]+)', t)[1]), 'rb').read(); assert b[:2] == b'\xff\xd8' and len(b) < 100000, (u, len(b))
+    assert folders <= linked, folders - linked
+    return cars
+CARPAGES = written(); V = json.load(open(os.path.join(SITE, 'vehicle-models.json'))); slug = lambda s: re.sub('[^a-z0-9]+', '-', re.sub("['’.]", '', re.sub('[\u0300-\u036f]', '', unicodedata.normalize('NFD', s)).lower())).strip('-')
 HERE = os.path.dirname(os.path.abspath(__file__)); URL = f'http://127.0.0.1:{srv.server_port}/index.html'; errors = []
 class Phone:
     """One phone-size page with the steps the checks share."""
@@ -108,7 +148,7 @@ async def moved(s):
     # The old addresses hand their ticks to the new one, and links to a page still open it
     pg = s.pg; old, mid, new = 'gta6-locator.vercel.app', 'gta6guru.vercel.app', 'www.vicefinder.site'; site = os.path.join(os.path.dirname(HERE), 'site')
     async def serve(r):
-        f = os.path.join(site, r.request.url.split('/', 3)[3].split('?')[0].split('#')[0] or 'index.html')
+        f = os.path.join(site, r.request.url.split('/', 3)[3].split('?')[0].split('#')[0]); f = os.path.join(f, 'index.html') if os.path.isdir(f) else f
         await (r.fulfill(path=f) if os.path.isfile(f) else r.fulfill(status=404))
     async def seed(host, data):
         await pg.goto(f'https://{host}/tips.json'); await pg.evaluate('d=>{for(const k in d)localStorage.setItem(k,JSON.stringify(d[k]))}', data)
@@ -122,6 +162,32 @@ async def moved(s):
     bad = base64.urlsafe_b64encode(json.dumps({'found': ['<img src=x>:1:2', 5, 'safes:1:2'], 'name': '<b>x', 'streak': {'n': 'a'}, 'veh': 1}).encode()).decode().rstrip('=')
     await pg.goto('about:blank'); await pg.goto(f'https://{new}/#move/{bad}~'); await pg.wait_for_selector('.vt.lead'); g = await pg.evaluate("[localStorage.getItem('lf-found'),localStorage.getItem('lf-name'),localStorage.getItem('lf-veh'),location.hash]")
     assert set(json.loads(g[0])) == {*k, 'safes:1:2'} and '<' not in g[1] and g[2] is None and not g[3], g
+    # a page of its own on an old address: the same page on the new one, and the ticks come along
+    await seed(old, {'lf-found': ['safes:7:7']}); await pg.goto(f'https://{old}/cars/purple-drank-emerus/'); await pg.wait_for_url(f'https://{new}/**'); await pg.wait_for_function("!location.hash&&localStorage.getItem('lf-found').includes('safes:7:7')")
+    assert pg.url == f'https://{new}/cars/purple-drank-emerus/' and await pg.text_content('h1') == 'Purple Drank Emerus', pg.url
+async def written_pages(s):
+    # From a page to the same thing on the live map, and back
+    pg = s.pg; root = URL.replace('index.html', ''); shown = "document.getElementById('ttl')?.textContent === "
+    for path, title in (('cars/purple-drank-emerus/', 'Purple Drank Emerus'), ('secrets/skunk-ape/', 'Skunk Ape'), ('secrets/', 'Secrets'), ('one-off-cars/', 'Cars')):
+        await pg.goto(root + path); assert await pg.evaluate('document.documentElement.scrollWidth <= innerWidth'), path; await pg.click('.bar .btn'); await pg.wait_for_function(shown + json.dumps(title)); await pg.go_back(); await pg.wait_for_url(root + path)
+    # steps are closed until asked for
+    await pg.goto(root + 'secrets/giant-crab/'); assert not await pg.is_visible('text=CLEAVES'); await pg.click('details.tip summary'); assert await pg.is_visible('text=CLEAVES')
+    # a set opens as pins on the map
+    await pg.goto(root + 'cards/vice-city-narcos/'); await pg.click('.bar .btn'); await pg.wait_for_selector('#bx', state='visible')
+    # the address keeps the set, so a reload or a copied link shows it again; one tap ends it; Back still leads to the page
+    assert pg.url.endswith('#set/cards-narcos'), pg.url; await pg.reload(); await pg.wait_for_selector('#bx', state='visible'); assert pg.url.endswith('#set/cards-narcos'), pg.url
+    await pg.click('#bx'); assert '#' not in pg.url; await pg.go_back(); await pg.wait_for_url(root + 'cards/vice-city-narcos/')
+    # a list opens as the page promised it: best price first, and as many without a tracker as the page counts
+    await pg.goto(root + 'best-cars-to-sell/'); await pg.click('.bar .btn'); await pg.wait_for_selector('#vg .vt'); top = max(c[1] for c in MONEY['cars'].values()); name = await pg.text_content('#vg .vt >> nth=0'); assert f'{top:,}' in name or f'{top // 1000}k' in name, (name, top)
+    await pg.click('#vg .vt >> nth=0'); await pg.wait_for_selector('#body .st'); await pg.go_back(); await pg.wait_for_function("document.getElementById('ttl').textContent === 'Cars'"); assert pg.url.endswith('#cars/7'), pg.url; await pg.go_back(); await pg.wait_for_url(root + 'best-cars-to-sell/')
+    await pg.goto(root + 'cars-without-tracker/'); n = re.match(r'(\d+) vehicles', await pg.text_content('.lead'))[1]; await pg.click('.bar .btn'); await pg.wait_for_function(shown + '"Cars"'); assert (await pg.text_content('#sub')).startswith(n + ' models'), (n, await pg.text_content('#sub'))
+    # the app knows which vehicles have a page: the same ones as the folders. Lists are a quiet link in the map's own panels
+    await pg.goto('about:blank'); await pg.goto(URL); await pg.wait_for_selector('.vt.lead'); rule = re.search(r'paged=(m=>.*?>1);', page)[1]
+    assert set(await pg.evaluate('''async rule=>{const j=f=>fetch(f).then(r=>r.json()),[V,CUT,PH,N]=await Promise.all(['vehicle-models.json','cuts.json','photos.json','money.json'].map(j)),paged=new Function('CUT','PH','return '+rule)(CUT,PH);
+      return V.filter(v=>paged({n:v[0],spd:v[2],tr:v[6],sell:N.cars[v[0]]||null})).map(v=>v[0])}''', rule)) == {n for n, *_ in V if slug(n) in CARPAGES}
+    for u in await pg.eval_on_selector_all('.reads a', 'l=>l.map(a=>a.getAttribute("href"))'): assert os.path.isfile(os.path.join(SITE, u.replace(root, '').strip('/'), 'index.html')), u
+    # without JavaScript the start page still says what this is
+    c = await pg.context.browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 800}); q = await c.new_page(); await q.goto(URL); assert await q.is_visible('#body a[href="/cars/"]') and await q.is_visible('#body a[href="/about/"]'); await c.close()
 async def pins(n):
     m, l = (json.load(open(os.path.join(os.path.dirname(HERE), 'site', f))) for f in ('meta.json', 'places.json')); return [{'k': r[6] if len(r) > 6 and r[6] else f'{m["cats"][r[1]][0]}:{r[2]}:{r[3]}'} for r in l[:n]]
 async def broken(s):
@@ -139,7 +205,7 @@ async def main():
                 c = await b.new_context(viewport={'width': 390, 'height': 800}, has_touch=True); pg = await c.new_page(); pg.set_default_timeout(12000); pg.on('pageerror', lambda e: errors.append(f'{f.__name__}: {e}'))
                 try: await f(Phone(pg)); print('ok', f.__name__)
                 finally: await c.close()
-        res = await asyncio.gather(*(run(f) for f in (photo, search, pages, route, moved, broken)), return_exceptions=True); await b.close()
+        res = await asyncio.gather(*(run(f) for f in (photo, search, pages, route, moved, broken, written_pages)), return_exceptions=True); await b.close()
     bad = [r for r in res if isinstance(r, BaseException)]
     for r in bad: traceback.print_exception(r)
     assert not errors, errors; assert not bad; print('All good')
