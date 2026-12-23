@@ -472,7 +472,7 @@ function search(q){
   const opts=tk.map(w=>{if(VOC.some(v=>v.startsWith(w)))return[w];const m=w.length>6?2:w.length>3?1:0;const near=m?VOC.filter(v=>lev(w,v,m)<=m||v.length>w.length&&lev(w,v.slice(0,w.length),1)<=1):[];if(near.length)loose=true;return near.length?near.slice(0,8):[w]});
   const flat=opts.map(o=>o[0]).join(' ');TOWNQ=T.filter(t=>(' '+flat+' ').includes(' '+t.nn+' ')).map(t=>t.n);
   const score=(e,need)=>{let s=0,n=0;const h=' '+e.h,nm=' '+e.nn;for(const o of opts){let b=0;for(const w of o){if((nm+' ').includes(' '+w+' '))b=Math.max(b,8);else if(nm.includes(' '+w))b=Math.max(b,6);else if(h.includes(' '+w))b=Math.max(b,3)}if(b){n++;s+=b}}if(n<need&&!(e.g==='town'&&TOWNQ.includes(e.n)))return 0;if(e.g==='page'){if(n<opts.length)return 0;s+=6}if(e.nn===raw)s+=20;if(e.g==='town')s+=e.nn===opts.map(o=>o[0]).join(' ')?30:n===tk.length?6:-2;if(e.g==='build')s-=e.ph?-1:1.5;if(e.mod)s+=2;if(e.g==='cards'||e.g==='hidden')s+=1.5;if(e.g!=='town'&&TOWNQ.some(t=>e.a.includes(t)||e.note&&e.note.includes(t)))s+=7;if(e.nn.startsWith(raw))s+=5;return Math.max(.1,s)};
-  const run=need=>[...T,...M,...P,...MK,...xtra()].map(e=>[e,score(e,need)]).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]||a[0].n.localeCompare(b[0].n)).map(e=>e[0]);
+  const run=need=>[...T,...M,...P,...MK,...xtra()].map(e=>[e,score(e,need)]).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]||!!b[0].mod-!!a[0].mod||a[0].mod&&(b[0].spd??-1)-(a[0].spd??-1)||a[0].n.localeCompare(b[0].n)).map(e=>e[0]); // equal matches: vehicles first, fastest on top
   let l=run(tk.length);if(tk.length>1&&l.every(e=>e.g==='town'&&e.nn!==flat)){loose=true;l=run(tk.length-1);if(!l.length)l=run(1)}
   return{list:l,loose};
 }
