@@ -22,7 +22,7 @@ CARD = f"""<base href="/"><style>{FONT}body{{width:1200px;height:630px;overflow:
 h1{{position:absolute;left:56px;top:98px;font:900 146px/.84 BS;letter-spacing:-.01em}}h1 i{{font-style:normal;color:#ffd23f}}
 .tag{{position:absolute;left:0;top:34px;background:#d4124f;padding:9px 34px 10px 56px;font:800 34px/1 BS;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)}}
 .f{{position:absolute;left:56px;bottom:36px;display:flex;gap:12px}}.f b{{background:#12162eee;border-top:6px solid #ffd23f;padding:10px 18px 12px;font:900 46px/.9 BS}}.f small{{display:block;font:700 22px/1 BS;color:#c9cde4;margin-top:6px}}</style>
-<div class="sky"></div><div class="map">{tiles}</div><div class="low"></div><img class="car" src="car/mojito-tempesta.webp"><div class="tag">GTA 6 Locator, unofficial fan map</div>
+<div class="sky"></div><div class="map">{tiles}</div><div class="low"></div><img class="car" src="car/mojito-tempesta.webp"><div class="tag">ViceFinder, unofficial fan map</div>
 <h1>Find<br><i>anything</i><br>in GTA 6</h1><div class="f"><b>439<small>cars &amp; more</small></b><b>480<small>cards</small></b><b>Cash<small>&amp; secrets</small></b></div>"""
 ICON = f"""<style>*{{margin:0}}body{{width:512px;height:512px;background:#d4124f;display:grid;place-items:center}}</style><svg width="300" height="300" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="square" stroke-miterlimit="8"><path d="{PIN}"/></svg>"""
 with sync_playwright() as p:

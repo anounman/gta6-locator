@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>GTA 6 Locator</title>
+<title>ViceFinder: GTA 6 map</title>
 <meta name="description" content="Find any car, card, secret or place in GTA 6. An unofficial fan map for the phone beside your game.">
 <meta name="theme-color" content="#080b18">
 <meta name="claude:search" content="An unofficial fan-made interactive map of Leonida, the state in GTA 6 (GTA VI). Type the name of a town, card, shop or secret and the map flies to it. Pins for collectible cards, easter eggs, safes, stunt jumps and more on a full-screen pan and zoom map, like MapGenie. A vehicle finder filters cars, bikes, boats and aircraft by tracker, type and speed. Tick off what you find, follow card set progress and read how to trigger the big secrets.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="GTA 6 Locator"><meta property="og:title" content="GTA 6 Locator: find anything in GTA 6">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ViceFinder"><meta property="og:title" content="ViceFinder: find anything in GTA 6">
 <meta property="og:description" content="Every car with speed, tracker and price, 480 cards, secrets, hidden cash. Take a photo of your map and it finds you. Unofficial fan map.">
-<meta property="og:image" content="https://gta6guru.vercel.app/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Find anything in GTA 6: 439 vehicles, 480 cards, cash and secrets"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-title" content="GTA 6 Locator">
+<meta property="og:image" content="https://www.vicefinder.site/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Find anything in GTA 6: 439 vehicles, 480 cards, cash and secrets"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="app.webmanifest"><meta name="apple-mobile-web-app-title" content="ViceFinder">
 <link rel="preload" href="fonts/bs.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>{const r=document.documentElement,q=matchMedia('(prefers-color-scheme:dark)');let t='';try{t=JSON.parse(localStorage.getItem('lf-theme')||'""')}catch{}if(t)r.dataset.theme=t;(window.mood=()=>r.toggleAttribute('data-dark',r.dataset.theme?r.dataset.theme==='dark':q.matches))();q.addEventListener?.('change',mood)}</script>
 </head>
 <body>
 <canvas id="map" aria-label="Map of Leonida. Drag to move, pinch or scroll to zoom, tap a pin for details." tabindex="0"></canvas>
-<button id="brand" aria-label="GTA 6 Locator. Show the whole map"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5H16L19 5.5V13L12 21.5L5 13ZM9 10H15M12 7V13"/></svg></span><span><b>GTA 6 Locator</b><small>Unofficial fan map</small></span></button>
+<button id="brand" aria-label="ViceFinder. Show the whole map"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5H16L19 5.5V13L12 21.5L5 13ZM9 10H15M12 7V13"/></svg></span><span><b>ViceFinder</b><small>Unofficial GTA 6 map</small></span></button>
 <nav id="zoom" aria-label="Map tools">
   <button id="zf" aria-label="Show the whole map"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4H9M20 9V4H15M4 15V20H9M20 15V20H15"/></svg></button>
   <button id="zi" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V20M4 12H20"/></svg></button>
@@ -35,7 +35,7 @@
       <button class="sq" id="clr" aria-label="Clear search" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
       <button class="sq" id="bw" aria-label="Where am I? Find your spot from a photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7H8L10 4H14L16 7H21V20H3ZM9 10H15V16H9Z"/></svg></button>
     </div>
-    <header id="hd"><div aria-live="polite"><h1 id="ttl" tabindex="-1">GTA 6 Locator</h1><p id="sub"></p></div><button class="sq" id="cls" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button></header>
+    <header id="hd"><div aria-live="polite"><h1 id="ttl" tabindex="-1">ViceFinder</h1><p id="sub"></p></div><button class="sq" id="cls" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button></header>
     <div id="body"></div>
   </div>
   <div id="pop" aria-hidden="true"></div>
@@ -268,7 +268,7 @@ el.addEventListener('wheel',e=>{if(!wide()&&at!=='full'&&e.deltaY>0)snap('full')
 body.addEventListener('focusin',e=>{if(!wide()&&at!=='full'&&e.target.matches(':focus-visible')&&e.target.getBoundingClientRect().bottom>H-70)snap('full');if(e.target.matches(':focus-visible')&&(wide()||at==='full')){const r=e.target.getBoundingClientRect(),b=body.getBoundingClientRect();if(r.top<b.top+60||r.bottom>H-80)body.scrollTop+=r.top-b.top-(H-b.top)/3}})}
 let toastT;function toast(t,b,f){$('toast')?.remove();const e=document.createElement('div');e.id='toast';e.setAttribute('role','status');e.innerHTML=`<span>${esc(t)}</span>${b?`<button>${esc(b)}</button>`:''}`;if(b)e.lastChild.onclick=()=>{e.remove();f()};document.body.append(e);clearTimeout(toastT);toastT=setTimeout(()=>e.remove(),b?7000:2800)}
 /* links people send each other */
-const HOST=/^gta6-locator-.*\.vercel\.app$/.test(location.hostname)?'https://gta6-locator.vercel.app/':location.origin+location.pathname,link=h=>HOST+(h?'#'+h:''),slug=m=>m.nn.replace(/ /g,'-');
+const HOST=/\.vercel\.app$/.test(location.hostname)?'https://www.vicefinder.site/':location.origin+location.pathname,link=h=>HOST+(h?'#'+h:''),slug=m=>m.nn.replace(/ /g,'-');
 let first=location.hash; // the link this page was opened with
 function byHash(){const lh=first||location.hash;let h=lh.slice(1);try{h=decodeURIComponent(h)}catch{}first='';const i=h.indexOf('/'),k=(i<0?h:h.slice(0,i)).toLowerCase(),v=i<0?undefined:h.slice(i+1);if(!k)return false;
   const p=k==='car'?M.find(m=>slug(m)===v):k==='pin'?[...P,...VP].find(p=>p.key===v):k==='place'?MK.find(p=>p.key===v):null;
@@ -337,7 +337,7 @@ body.addEventListener('click',e=>{const b=e.target.closest('[data-seal]');if(!b|
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 function chips(){const c=$('chips');if(!c)return;c.innerHTML=['cards','hidden','collect','loot'].map(g=>{const l=META.cats.map((c,i)=>i).filter(i=>META.cats[i][2]===g),k=l.some(i=>on.has(i));return`<button class="chip" data-g="${g}" aria-pressed="${k}" style="--c:${LOOK[g][0]}">${ic(LOOK[g][1])}${{cards:'Cards',hidden:'Secrets',collect:'Treasure',loot:'Safes'}[g]}</button>`}).join('')+`<button class="chip" id="lay" style="--c:#4d5a78" aria-label="Choose what the map shows">${ic('layers')}More</button>`;$('lay').onclick=()=>{clear();sel=null;layers()}}
 function home(a){ret=null;const pick1=CUT.best.map(n=>M.find(m=>m.n===n)).filter(Boolean),ride=pick1.length?pick1[today()%pick1.length]:null,easy=M.filter(m=>CARS.includes(m.cn)&&m.tr==='N'&&m.spd>=7&&(cutOf(m)||photo(m))).sort((a,b)=>!!cutOf(b)-!!cutOf(a)||b.spd-a.spd).slice(0,10),five=MK.length?MK[today()*7%MK.length]:null;
-  show('home','GTA 6 Locator','',META?`<div id="chips" role="group" aria-label="Show on the map"></div>
+  show('home','ViceFinder','',META?`<div id="chips" role="group" aria-label="Show on the map"></div>
   <button class="wide pl" data-open="play">${five?`<img src="p/${esc(five.ph)}" alt="">`:''}<span class="tx"><b>Where in Leonida?</b><span>Five photos a day. Find them on the map.</span></span><span class="ct">Play</span></button>
   <button class="row ic0" id="wh">${ic('cam')}<span><b>Where am I?</b><small>Take a photo of your game map</small></span>${ic('go')}</button>
   ${MON.heists?`<button class="row ic0" id="pb">${ic('cash')}<span><b>What pays best</b><small>Heists, robberies, hidden cash, cars</small></span>${ic('go')}</button>`:''}

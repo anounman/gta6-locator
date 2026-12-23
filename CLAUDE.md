@@ -1,6 +1,6 @@
-# GTA 6 Locator: handoff
+# ViceFinder: handoff
 
-Formerly "Leonida Finder". An unofficial, fan-made interactive GTA 6 map. Type any name (town, card, car, shop, secret) and the map flies there. This folder is the full project, moved here from a Claude chat. Read this file first, then continue from "What to do next". Do not rebuild from scratch.
+Formerly "Leonida Finder", then "GTA 6 Locator" (the repository and the Vercel project still carry that name). An unofficial, fan-made interactive GTA 6 map. Type any name (town, card, car, shop, secret) and the map flies there. This folder is the full project, moved here from a Claude chat. Read this file first, then continue from "What to do next". Do not rebuild from scratch.
 
 - Live page (private to the owner): https://claude.ai/artifact/RJukX1zuWyxs6MUsxYABSp
 - Main user device: a phone, used beside the game. Design for about 390 px wide first, then desktop.
@@ -34,7 +34,7 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 | 12 | Tips for cards, secrets and so on, hidden until a button is pressed | Done: about 3,400 tips from open map data, plus break-in and robbery tips from guide sites in `site/tips.json`. Not from Reddit, see below |
 | 14 | Show what a robbery, heist or car pays | Done: takes from open map data; car prices (211 of 439), heists, side jobs, collectibles and secrets from guides, each checked against a second one. "What pays best" page |
 | 15 | Things to find before a car can be taken (Thrax: 10 of 15 No Flusher tags), on the map, only when asked for | Done for the Thrax, the only such car we know |
-| 13 | Host it on Vercel and keep updating it | Done: https://gta6-locator.vercel.app, updated by every push to the publishing branch |
+| 13 | Host it on Vercel and keep updating it | Done: https://www.vicefinder.site (the user's own domain), updated by every push to the publishing branch |
 
 ## What to do next
 
@@ -88,7 +88,7 @@ Tracker codes: `N` none, `S` standard, `A` advanced, `V` varies or guides disagr
 - **What is drawn:** `vlist` (vehicle view) wins over `hits` (search or guide), which wins over `on` (chosen pin types).
 - **First screen:** with nothing chosen (`plain()`), the map shows photos of landmarks instead of thousands of dots.
 - **Sheets:** one bottom sheet (left panel on desktop) driven by `show(mode, title, sub, html, small, options)`. It stops at `peek`, `half` or `full` (`snap()`). Pages about one thing (`det()`) show a picture on top (`top()`, `popOf()`) and four buttons at the bottom (`acts()`, `wire()`). `back` and `ret` hold what the close button returns to. The phone's back button closes one page.
-- **Links:** `#car/<name>`, `#pin/<key>`, `#place/<key>`, `#secret/<number>`, `#need/<number>`, `#cash`, `#play`, `#dare/...`, `#film` open that page (`byHash()`). Build them with `link()`: it uses the page's own address, except on the long address of a single Vercel deployment, which asks visitors to log in.
+- **Links:** `#car/<name>`, `#pin/<key>`, `#place/<key>`, `#secret/<number>`, `#need/<number>`, `#cash`, `#play`, `#dare/...`, `#film` open that page (`byHash()`). Build them with `link()`: it uses the page's own address, except on any `vercel.app` address, where it gives `https://www.vicefinder.site/`: some of those ask visitors to log in.
 - **Game and share pictures:** `layer(what, argument)` loads the file and hands it `api()`. They never touch the page's own variables.
 - **Found list:** on claude.ai it is saved to the viewer's private database through `window.claude.use('db')`. Anywhere else it falls back to localStorage without any change. If you host it elsewhere and want syncing, replace that one block. Keys look like `type:x:y` and `veh:name:x:y`: **do not change them**, or people lose their ticks.
 
@@ -151,7 +151,7 @@ Layout: thumb first. Main actions sit at the bottom, a tapped car shows speed, t
 
 ## Hosting on Vercel
 
-Project `gta6-locator`, linked to this GitHub repo. A push to its production branch (set in the Vercel project, currently `claude/blissful-mccarthy-hj2bfz`, because `master` only holds the README) goes live by itself. So run `tools/smoke.py` before every push. If you deploy with the command-line tool instead, use `--archive=tgz`: thousands of separate uploads trip Vercel's security check.
+Project `gta6-locator`, linked to this GitHub repo. Domains: `www.vicefinder.site` is the main one, `vicefinder.site` forwards to it. Ticks are stored per address, so a change of address loses them. A push to its production branch (set in the Vercel project, currently `claude/blissful-mccarthy-hj2bfz`, because `master` only holds the README) goes live by itself. So run `tools/smoke.py` before every push. If you deploy with the command-line tool instead, use `--archive=tgz`: thousands of separate uploads trip Vercel's security check.
 
 ## If you republish to claude.ai
 

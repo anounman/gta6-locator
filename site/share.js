@@ -4,7 +4,7 @@ const BASE=new URL('.',import.meta.url),url=p=>new URL(p,BASE).href;
 const D='"Big Shoulders","Arial Narrow",sans-serif',B='Barlow,sans-serif',W=1080;
 const INK='#080b18',RASP='#d4124f',SIG='#ffd23f',SOFT='#c3c6de';
 const num=n=>Number(n||0).toLocaleString('en-US'),wait=ms=>new Promise(r=>setTimeout(r,ms));
-const host=()=>/^(localhost|127\.|0\.0\.0\.0|\[::1\])|^$/.test(location.host)?'gta6-locator.vercel.app':location.host;
+const host=()=>/^(localhost|127\.|0\.0\.0\.0|\[::1\])|^$|\.vercel\.app$/.test(location.host)?'vicefinder.site':location.host.replace(/^www\./,'');
 const TRACK={N:['None','#1f9d57','#fff'],S:['Standard','#e39a08','#1a1200'],A:['Advanced','#e0243c','#fff'],V:['Varies','#8460e6','#fff'],M:['Military','#7d879c','#fff'],'?':['Not known yet','#5b6582','#fff']};
 
 /* ---------- pictures and fonts ---------- */
