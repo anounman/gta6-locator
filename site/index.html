@@ -600,11 +600,11 @@ function meSheet(first){clear();sel=null;back=()=>meSheet();dirty=true;
   const set=(x,y)=>{me.px=Math.min(shot.w,Math.max(0,x));me.py=Math.min(shot.h,Math.max(0,y));Object.assign(me,place(me.px,me.py));me.sure=true;ring();dirty=true};
   const go=()=>{meText();lift();if(!off(me))fly(me.x,me.y,Math.max(.45,Math.min(cam.s,3)))};
   let lp=null;const at=e=>{const q=shot.c.getBoundingClientRect();set((e.clientX-q.left)/q.width*shot.w,(e.clientY-q.top)/q.height*shot.h);
-    if(!lp){lp=document.createElement('canvas');lp.className='loupe';lp.width=lp.height=260;b.append(lp)}
+    if(!lp){lp=document.createElement('canvas');lp.className='loupe';lp.width=lp.height=260;document.body.append(lp)}
     lp.style.left=Math.min(innerWidth-134,Math.max(4,e.clientX-65))+'px';lp.style.top=(e.clientY<160?e.clientY+40:e.clientY-160)+'px';
     const g=lp.getContext('2d'),k=q.width/shot.w,n=130/(k*3);g.fillStyle='#0d2230';g.fillRect(0,0,260,260);g.drawImage(shot.c,me.px-n/2,me.py-n/2,n,n,0,0,260,260);poly(g,[[130,112],[148,130],[130,148],[112,130]]);g.lineWidth=7;g.strokeStyle='#080b18';g.stroke();g.lineWidth=3;g.strokeStyle='#fff';g.stroke()};
   const end=()=>{if(!lp)return;lp.remove();lp=null;go()};
-  b.onpointerdown=e=>{if(e.button||lp)return;b.setPointerCapture(e.pointerId);at(e)};b.onpointermove=e=>{if(lp&&b.hasPointerCapture(e.pointerId))at(e)};b.onpointerup=b.onpointercancel=end;
+  b.onpointerdown=e=>{if(e.button||lp)return;b.setPointerCapture(e.pointerId);at(e)};b.onpointermove=e=>{if(lp&&b.hasPointerCapture(e.pointerId))at(e)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=end;
   b.onkeydown=e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!k)return;e.preventDefault();set(me.px+k[0]*12,me.py+k[1]*12);go()};
   $('mn').onclick=()=>$('ph').click();$('mx').onclick=()=>{me=null;shot=null;back=null;hide()};
   ring();meText();lift();if(first)fit(me.area);else fly(me.x,me.y,Math.max(.45,Math.min(cam.s,3)))}

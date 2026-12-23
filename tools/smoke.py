@@ -63,7 +63,10 @@ async def photo(s):
     pg = s.pg; await s.fresh(); await pg.click('#bw'); assert await s.title() == 'Where am I?'
     async with pg.expect_file_chooser() as fc: await pg.click('#pk')
     await (await fc.value).set_files(os.path.join(HERE, 'photo-map.jpg')); await pg.wait_for_selector('#sh', timeout=60000); assert await s.title() == 'Found the area'; await s.full()
-    q = await pg.locator('#sh canvas').bounding_box(); await pg.mouse.click(q['x'] + 569.6 / 1280 * q['width'], q['y'] + 496.2 / 960 * q['height'])
+    q = await pg.locator('#sh canvas').bounding_box(); fx, fy = q['x'] + 569.6 / 1280 * q['width'], q['y'] + 496.2 / 960 * q['height']
+    # the magnifier stands right above the finger
+    await pg.mouse.move(fx, fy); await pg.mouse.down(); l = await pg.locator('.loupe').bounding_box(); await pg.mouse.up(); assert l['y'] + l['height'] < fy < l['y'] + 200 and l['x'] < fx < l['x'] + l['width'] and not await pg.query_selector('.loupe'), (l, fx, fy)
+    await pg.mouse.click(q['x'] + 569.6 / 1280 * q['width'], q['y'] + 496.2 / 960 * q['height'])
     assert await s.title() == 'You are here'; x, y = map(int, (await pg.get_attribute('#sh', 'data-at')).split(',')); assert abs(x + 5088) < 60 and abs(y - 7136) < 60, (x, y)
     await pg.click('#ml .row >> nth=0'); await s.close(); assert await s.title() == 'You are here'
     await pg.set_input_files('#ph', os.path.join(HERE, 'photo-not-map.jpg')); await pg.wait_for_selector('#pk', timeout=60000); assert 'could not find' in await s.title()
