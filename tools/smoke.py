@@ -78,6 +78,8 @@ async def pages(s):
     await pg.wait_for_function("document.querySelectorAll('#hl li').length > 1"); await pg.evaluate("document.getElementById('body').scrollTop = 0"); await pg.click('#body .hero'); assert await pg.is_visible('#big img'); await pg.click('#big')
     # What a robbery pays, and a place that only money.json has
     await pg.goto('about:blank'); await pg.goto(URL + '#pin/banks:-6934:272'); await pg.wait_for_selector('.f3.pay'); assert '$10k–30k' in await pg.text_content('.f3.pay') and await s.title() == 'Gibson Brothers Bank'; await s.close()
+    # A card never claims its set's top price as its own
+    await pg.goto('about:blank'); await pg.goto(URL + '#pin/cards-clubfutbol:150:3564'); await pg.wait_for_selector('.f3.pay'); assert 'Cards in this set' in await pg.text_content('.f3.pay'); await s.close()
     # What a car sells for, and what pays best
     await pg.goto('about:blank'); await pg.goto(URL + '#car/royal-ruby-emerus'); await pg.wait_for_selector('.f3.f4'); assert '$30,000' in await pg.text_content('.f3.f4')
     await pg.goto('about:blank'); await pg.goto(URL + '#cash'); await pg.wait_for_selector('.jb'); assert '$250,000' in await pg.text_content('.jb') and await pg.locator('.row .pr').count() > 10
