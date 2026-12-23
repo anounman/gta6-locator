@@ -46,7 +46,7 @@ pip install playwright && playwright install chromium && python3 tools/smoke.py 
 
 | Path | What it is |
 |---|---|
-| `README.md`, `CONTRIBUTING.md`, `docs/` | For visitors on GitHub |
+| `README.md`, `CONTRIBUTING.md`, `LICENSE`, `docs/` | For visitors on GitHub. MIT for the code only; `README.md` lists what it does not cover |
 | `site/index.html` | The app: HTML and one script. **Edit this file directly**, it is not generated |
 | `site/style.css` | All styles of the app |
 | `site/play.js`, `play.css` | "Where in Leonida?", the daily five-photo game, and Dare a friend. Loaded only when opened |

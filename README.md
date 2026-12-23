@@ -37,6 +37,16 @@ python3 -m http.server 8000 -d site     # then open http://localhost:8000
 
 No build step, no framework, no keys. How everything works is written down in [CLAUDE.md](CLAUDE.md).
 
+## License
+
+The code is under the [MIT license](LICENSE): `site/*.html`, `*.js` and `*.css`, `site/loc.wasm`, `tools/` and `locator/`.
+
+It does **not** cover the rest, which keeps the terms of its owners:
+
+- Game screenshots and vehicle pictures (`site/p`, `site/th`, `site/car`, `site/og.jpg`, `docs/`): the game belongs to Rockstar Games and Take-Two
+- Map tiles, positions, roads and notes (`site/t`, `site/g`, `site/n`, `site/*.json`, `sources/`, `locator/ref.bin`): see the credits below
+- Fonts (`site/fonts`): Barlow and Big Shoulders, SIL Open Font License
+
 ## Credits
 
 The map, positions and notes come from other fans. Thank you to [GTADB.org](https://map.gtadb.org) (CC BY 4.0), [Open GTA 6 Map](https://github.com/M2AF/Leonida-Map) (CC BY 4.0), [GTAVIMap by jeanropke](https://jeanropke.github.io/GTAVIMap/) and [GTA6Help](https://gta6help.com/map/data/) (CC BY 4.0). Prices, ratings and secrets were compared across the guide sites named in [CLAUDE.md](CLAUDE.md) and in the app under "Fan map, sources".

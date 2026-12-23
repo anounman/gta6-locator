@@ -22,3 +22,4 @@ Thanks for looking in. This is a hobby project, so keep it easy and friendly.
 - **Do not change the keys** of pins and vehicles (`type:x:y`), or people lose what they ticked.
 - Everything on screen is square-cut: no circles, no rounded corners.
 - Keep the credits.
+- Code you send in is shared under the MIT license, like the rest of the code.
