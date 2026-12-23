@@ -102,6 +102,26 @@ async def route(s):
     await pg.click('#vo'); assert await s.title() == 'To Mojito Tempesta'; await pg.click('#tp'); assert await pg.is_visible('#rv'); await pg.click('#rx'); assert await s.title() == 'Mojito Tempesta'
     # No photo: tap the start on the map
     await s.fresh(); await s.find('skunk ape'); await pg.click('#rte'); await pg.click('#np'); await pg.wait_for_timeout(1300); await pg.mouse.click(200, 300); await pg.wait_for_selector('#s1'); await s.close()
+async def moved(s):
+    # The old addresses hand their ticks to the new one, and links to a page still open it
+    pg = s.pg; old, mid, new = 'gta6-locator.vercel.app', 'gta6guru.vercel.app', 'www.vicefinder.site'; site = os.path.join(os.path.dirname(HERE), 'site')
+    async def serve(r):
+        f = os.path.join(site, r.request.url.split('/', 3)[3].split('?')[0].split('#')[0] or 'index.html')
+        await (r.fulfill(path=f) if os.path.isfile(f) else r.fulfill(status=404))
+    async def seed(host, data):
+        await pg.goto(f'https://{host}/tips.json'); await pg.evaluate('d=>{for(const k in d)localStorage.setItem(k,JSON.stringify(d[k]))}', data)
+    for h in (old, mid, new): await pg.route(f'https://{h}/**', serve)
+    k = [p['k'] for p in await pins(3)]
+    await seed(old, {'lf-found': [k[0]], 'lf-streak': {'n': 4, 'd': 40}, 'lf-name': 'Zoë'}); await seed(mid, {'lf-found': [k[1]]}); await seed(new, {'lf-found': [k[2]]})
+    await pg.goto(f'https://{old}/#car/mojito-tempesta'); await pg.wait_for_url(f'https://{new}/**'); await pg.wait_for_function("document.getElementById('ttl').textContent === 'Mojito Tempesta'")
+    assert pg.url.startswith(f'https://{new}/') and 'move' not in pg.url, pg.url; t = await pg.text_content('#toast'); assert t.startswith('2 finds'), t
+    g = await pg.evaluate("['found','streak','name'].map(k=>JSON.parse(localStorage.getItem('lf-'+k)))"); assert set(g[0]) == set(k) and g[1] == {'n': 4, 'd': 40} and g[2] == 'Zoë', g
+    # a made-up link brings nothing in but plain ticks
+    bad = base64.urlsafe_b64encode(json.dumps({'found': ['<img src=x>:1:2', 5, 'safes:1:2'], 'name': '<b>x', 'streak': {'n': 'a'}, 'veh': 1}).encode()).decode().rstrip('=')
+    await pg.goto('about:blank'); await pg.goto(f'https://{new}/#move/{bad}~'); await pg.wait_for_selector('.vt.lead'); g = await pg.evaluate("[localStorage.getItem('lf-found'),localStorage.getItem('lf-name'),localStorage.getItem('lf-veh'),location.hash]")
+    assert set(json.loads(g[0])) == {*k, 'safes:1:2'} and '<' not in g[1] and g[2] is None and not g[3], g
+async def pins(n):
+    m, l = (json.load(open(os.path.join(os.path.dirname(HERE), 'site', f))) for f in ('meta.json', 'places.json')); return [{'k': r[6] if len(r) > 6 and r[6] else f'{m["cats"][r[1]][0]}:{r[2]}:{r[3]}'} for r in l[:n]]
 async def broken(s):
     # A file that fails is tried again; if it keeps failing, the page says so and offers a button
     pg = s.pg; n = {'x': 0}
@@ -117,7 +137,7 @@ async def main():
                 c = await b.new_context(viewport={'width': 390, 'height': 800}, has_touch=True); pg = await c.new_page(); pg.set_default_timeout(12000); pg.on('pageerror', lambda e: errors.append(f'{f.__name__}: {e}'))
                 try: await f(Phone(pg)); print('ok', f.__name__)
                 finally: await c.close()
-        res = await asyncio.gather(*(run(f) for f in (photo, search, pages, route, broken)), return_exceptions=True); await b.close()
+        res = await asyncio.gather(*(run(f) for f in (photo, search, pages, route, moved, broken)), return_exceptions=True); await b.close()
     bad = [r for r in res if isinstance(r, BaseException)]
     for r in bad: traceback.print_exception(r)
     assert not errors, errors; assert not bad; print('All good')

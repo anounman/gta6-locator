@@ -151,7 +151,7 @@ Layout: thumb first. Main actions sit at the bottom, a tapped car shows speed, t
 
 ## Hosting on Vercel
 
-Project `gta6-locator`, linked to this GitHub repo. Domains: `www.vicefinder.site` is the main one, `vicefinder.site` forwards to it. Ticks are stored per address, so a change of address loses them. A push to its production branch (set in the Vercel project, currently `claude/blissful-mccarthy-hj2bfz`, because `master` only holds the README) goes live by itself. So run `tools/smoke.py` before every push. If you deploy with the command-line tool instead, use `--archive=tgz`: thousands of separate uploads trip Vercel's security check.
+Project `gta6-locator`, linked to this GitHub repo. Domains: `www.vicefinder.site` is the main one, `vicefinder.site` forwards to it. Ticks are stored per address, so the two old addresses, `gta6-locator.vercel.app` and `gta6guru.vercel.app`, serve the same page: its first script packs their ticks into the link (`#move/...`) and passes them on. Do not turn them into plain redirects in Vercel, or people lose their ticks. Visits: Vercel Web Analytics (Analytics tab of the project); the page drops everything after `#` before it is sent. A push to its production branch (set in the Vercel project, currently `claude/blissful-mccarthy-hj2bfz`, because `master` only holds the README) goes live by itself. So run `tools/smoke.py` before every push. If you deploy with the command-line tool instead, use `--archive=tgz`: thousands of separate uploads trip Vercel's security check.
 
 ## If you republish to claude.ai
 
